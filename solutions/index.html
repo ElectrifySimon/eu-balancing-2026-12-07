@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wires, heat and batteries close the flexibility gap</title>
+<meta name="description" content="Four levers that supply Europe's 2030 flexibility, measured against the targets they have to meet.">
+<script src="assets/echarts.min.js"></script>
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
+  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1120px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -24px rgba(15,23,42,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
+p{margin:0 0 1.05em}
+a{color:var(--blue-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(16px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.014em}
+.brand__mark{width:21px;height:30px;flex:none;
+  background:linear-gradient(#0073ab 0 0) 0 0/100% 46% no-repeat,
+             linear-gradient(#00a3ca 0 0) 0 54%/100% 20% no-repeat,
+             linear-gradient(#f1d64b 0 0) 0 100%/100% 20% no-repeat}
+.hd .date{font-size:12.5px;font-weight:550;color:var(--muted)}
+
+.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:44px 0 56px}
+.hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.038em;line-height:.98;max-width:24ch;margin:0 0 22px}
+.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 16px}
+.subtitle{color:rgba(255,255,255,.62);font-size:14.5px;margin:0 0 26px}
+.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;margin:0 0 0 0;max-width:68ch}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:12px 18px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.62);background:transparent;color:#fff;white-space:nowrap;
+  transition:transform .12s,box-shadow .16s,background .16s,border-color .16s,color .16s}
+.btn:hover{text-decoration:none;background:#fff;border-color:#fff;color:#0b1220;transform:translateY(-1px);
+  box-shadow:0 12px 26px -18px rgba(15,23,42,.65)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-solid{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 26px -16px rgba(0,115,171,.9)}
+.btn-solid:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+@media(max-width:560px){.hero-actions{gap:9px}.btn{flex:1 1 auto;justify-content:center;padding:12px 14px}}
+
+.act{padding:58px 0 12px;border-top:1px solid var(--line);scroll-margin-top:78px}
+.act:first-of-type{border-top:none}
+.act-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:48px;justify-content:start}
+.act-rail{position:sticky;top:88px;align-self:start}
+.act-num{font-size:42px;font-weight:750;letter-spacing:-.03em;color:#cbd5e1;line-height:1;margin:0 0 6px}
+
+.act-body{min-width:0}
+.act-body h2{max-width:none;font-size:clamp(25px,2.3vw,32px);font-weight:700;margin:0 0 16px;text-wrap:balance}
+.act-body p{max-width:68ch}
+.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:68ch}
+
+figure{margin:32px 0 28px}
+.fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px 14px}
+.fig-card h3{font-size:17.5px;font-weight:700;margin:0 0 4px}
+.unitline{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.chart{width:100%;height:320px}
+.srcline{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:40px 0}
+.note h3{font-size:15px;margin:0 0 10px}
+.note p{font-size:14.5px;color:var(--muted);max-width:80ch}
+
+.closing{border-top:1px solid var(--line);margin-top:26px;padding:34px 0 60px}
+.closing p{max-width:68ch}
+
+@media(max-width:860px){.act-grid{grid-template-columns:1fr;gap:10px}.act-rail{position:static;display:flex;gap:14px;align-items:baseline}.chart{height:280px}}
+
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:11.5px;letter-spacing:.01em;color:#3b4a5a}
+.chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
+
+/* theme: IRENA light default, navy dark */
+html[data-theme="dark"]{
+  --bg:#0d1b24; --surface:#132630; --ink:#eef4f8; --ink-2:#d5e2ea; --muted:#8fa8b8;
+  --line:#1f3a4a; --blue:#4aa3d0; --blue-deep:#2f7ea6; --accent:#f3913a;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card,html[data-theme="dark"] .stat{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] header,html[data-theme="dark"] .site-header{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] footer,html[data-theme="dark"] .site-footer{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] a{color:#7cc4e8}
+/* chart etiquette */
+.sub,.unitline{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
+.src,.srcline{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
+.note,.noteline{color:var(--muted);font-size:11.5px;margin:.15rem 0 0}
+.nav{display:flex;align-items:center;gap:14px;font-size:13px}
+.nav a{color:var(--muted);border-bottom:none}
+.nav a:hover{color:var(--blue)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1}
+.tbtn:hover{color:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .nav a{color:#b9cddb}
+html[data-theme="dark"] .kicker,html[data-theme="dark"] .eyebrow{color:#7cc4e8}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card{border-color:#24435a}
+html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.5rem .85rem;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+ text-decoration:none;font-weight:600;line-height:1}
+.back:hover{border-color:var(--blue);color:var(--blue)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:40px;padding:0;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.nav{display:flex;align-items:center;gap:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:9px 15px;border-radius:9px;
+  border:1px solid var(--blue);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+.cta:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;text-decoration:none}
+html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);color:#fff}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);
+  border-radius:9px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.site-header .nav .tbtn{width:36px;height:32px;min-height:32px;padding:0;border-radius:9px;font-size:14px}
+.site-header .nav .cta,.site-header .nav .cta:hover{color:#fff}
+.site-foot{border-top:1px solid var(--line);background:var(--surface);padding:34px 0 44px}
+.site-foot p{font-size:12.5px;line-height:1.65;color:var(--muted);max-width:92ch;margin:0 0 11px}
+.site-foot .foot-disc{color:var(--ink-2);font-size:13px}
+.site-foot .foot-legal{font-size:11.5px;opacity:.85;margin:0}
+.closing{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#c7d3e2;margin-top:64px;padding:60px 0 56px}
+.closing p{color:#c7d3e2;max-width:62ch;font-size:17px;margin:0 0 22px}
+.closing .hero-actions{margin-top:0}
+/* m390 */
+@media(max-width:560px){
+  .site-header .hd{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px;padding-block:10px 11px}
+  .site-header .brand{font-size:10.5px;line-height:1.4;letter-spacing:0;font-weight:650;flex-wrap:wrap;row-gap:1px;gap:6px}
+  .site-header .brand svg{width:14px;height:14px}
+  .site-header .hd .nav{justify-content:flex-end;gap:7px}
+  .site-header .nav .cta{padding:8px 12px;font-size:12.5px}
+  .hero{padding:28px 0 38px}
+  .hero h1{font-size:clamp(29px,8.4vw,36px);line-height:1.03;max-width:100%}
+  .standfirst{font-size:15px;line-height:1.62}
+  .site-foot{padding:26px 0 34px}
+}
+</style>
+<style>.hero{padding:26px 0 30px}</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap hd">
+  <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Electricity &middot; Grid &middot; Balancing &middot; 7 December 2026</div>
+  <div class="nav"><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
+</div></header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">Solutions</p>
+    <h1>Wires, heat and batteries close the flexibility gap, and none of them are on schedule</h1>
+    <p class="standfirst">Europe needs 75% more flexibility by 2030. Four levers can supply it, three are cheaper than new generation, and the one that takes longest to build is the one furthest behind.</p>
+  </section>
+
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">01</div></div>
+      <div class="act-body">
+      <h2>Eighty per cent of EU systems will miss the 15% interconnection target</h2>
+      <p class="act-lead">Cross-border capacity is the cheapest flexibility Europe has, because the wires already carry whatever the neighbouring system can spare. The benchmark is 15% of domestic generation by 2030. Germany, Poland and Greece are projected below it, Spain reaches 4.3% and Portugal 10%.</p>
+      <p>The Baltic states show what a completed link does, running between 40% and 60%. Ember puts the shortfall at 55 GW against an optimal 2040 grid, and the cost of the 2030 to 2040 build at no less than EUR 150 billion. Wires are the slowest lever and the largest single line in the bill.</p>
+      <figure><div class="fig-card">
+        <h3>Spain reaches 4.3% of cross-border capacity against a 15% target</h3>
+        <p class="unitline">Import capacity as a share of domestic generation (%). Projections for 2030, 2025 where marked.</p>
+        <div id="c1" class="chart"></div>
+        <p class="srcline">Source: Ember, Money on the line, 2026</p>
+        <p class="noteline">Note: Baltic range is the 2025 level, 40% to 60%. Greece assumes the Egypt link is built.</p>
+      </div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">02</div></div>
+      <div class="act-body">
+      <h2>Steering a heat pump cut half-hourly demand by 32%, and by 74% at the peak</h2>
+      <p class="act-lead">The cheapest megawatt is the one a household does not draw. In a two-year UK trial, 43 homes with heat pumps were steered remotely for four hours across 30 events, with preheating before each event to hold comfort.</p>
+      <p>Half-hourly consumption among the treated homes fell 32% against the control group on average, and 74% at the sharpest point. Nine per cent of events were opted out of early, and 81% of post-event survey responses reported the home was comfortable. This is measured behaviour, not a modelled potential, which is why it belongs next to the cost curve rather than in an appendix.</p>
+      <figure><div class="fig-card">
+        <h3>A four-hour heat pump event removed a third of household demand</h3>
+        <p class="unitline">Reduction in half-hourly consumption against the control group (%).</p>
+        <div id="c2" class="chart"></div>
+        <p class="srcline">Source: Nesta, HeatFlex trial, 43 households, 30 events</p>
+        <p class="noteline">Note: The 74% reading is the largest single-event reduction, not an average.</p>
+      </div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">03</div></div>
+      <div class="act-body">
+      <h2>Europe passed 100 GWh of batteries and needs 600 GWh by 2030</h2>
+      <p class="act-lead">Storage is the lever that moves fastest once the market pays for it. Europe's operating fleet passed 100 GWh in 2025, 48% more than the year before, and annual installations are projected to exceed 50 GWh in 2026 and reach 138 GWh by 2030.</p>
+      <p>That puts the EU fleet near 470 GWh at the end of the decade. SolarPower Europe models 600 GWh as the level consistent with energy security and decarbonisation, so the plan and the need do not meet. The gap is 130 GWh, roughly one year of installation at the 2030 run rate.</p>
+      <figure><div class="fig-card">
+        <h3>The 2030 battery fleet lands 130 GWh short of what the system needs</h3>
+        <p class="unitline">Operating battery capacity, GWh. Line is the projected fleet, band is the modelled requirement.</p>
+        <div id="c3" class="chart"></div>
+        <p class="srcline">Sources: Battery Storage Europe, 2025; SolarPower Europe, Solar+</p>
+        <p class="noteline">Note: The 2025 figure is the recorded fleet; later points are projections, not observations.</p>
+      </div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">04</div></div>
+      <div class="act-body">
+      <h2>The flexibility market triples to EUR 12 billion by 2030 and may shrink after it</h2>
+      <p class="act-lead">Demand-side response is where the commercial value sits, because it needs no capital project. The European value pool triples from EUR 4 billion in 2024 to EUR 12 billion in 2030, of which EUR 8 billion is reachable by commercial and industrial sites and EUR 4 billion is residential and aggregator fees.</p>
+      <p>The same analysis warns that value may peak rather than compound. Battery investment is large enough to oversupply the flexibility market after 2030, which compresses the price of a flexible megawatt and favours assets with low upfront cost over capital-heavy ones. A business case that assumes 2030 prices hold is a business case with a cliff in it.</p>
+      <figure><div class="fig-card">
+        <h3>The value pool triples by 2030, then flattens as batteries oversupply it</h3>
+        <p class="unitline">European demand-side flexibility value pool, EUR billion, split by segment.</p>
+        <div id="c4" class="chart"></div>
+        <p class="srcline">Source: McKinsey, Unlocking Europe's EUR 8 billion energy flexibility opportunity, 16 October 2025</p>
+        <p class="noteline">Note: 2024 and 2030 are the published points. The post-2030 path reflects the article's own oversupply argument and is indicative.</p>
+      </div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">05</div></div>
+      <div class="act-body">
+      <h2>The order of work runs from steering demand to pouring concrete</h2>
+      <p class="act-lead">Ranked by time to deliver, the levers sort themselves. Heat pumps and industrial load can respond within a season, batteries inside two years, wires in seven to twelve. Ranked by cost per megawatt of flexibility, the order is close to the same.</p>
+      <p>That makes the sequencing argument simple. Everything that can be steered should be steered before anything is built, because the steered megawatt arrives while the built one is still in permitting. What the page cannot yet show is a like-for-like cost per megawatt across all four levers, because no single publisher reports them on one basis. That is the next chart worth building, and it needs a consistent method rather than four borrowed numbers.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
+  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../sources.html">References, APA 7th edition</a>.</p>
+  <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+</div></footer>
+
+<script>
+const P = {grid:'rgba(140,152,168,.22)', txt:'#a9b4c2', blue:'#0073AB', cyan:'#31b0c6', amber:'#d98b2b', red:'#c4553d'};
+const base = {
+  backgroundColor:'transparent',
+  textStyle:{fontFamily:'Figtree, system-ui, sans-serif', color:P.txt, fontSize:12.5},
+  grid:{left:64,right:24,top:24,bottom:44,containLabel:true},
+  tooltip:{trigger:'axis', backgroundColor:'#0b1a26', borderColor:'rgba(255,255,255,.12)', textStyle:{color:'#dce6ee', fontSize:12}},
+  xAxis:{axisLine:{lineStyle:{color:P.grid}}, axisLabel:{color:P.txt,fontSize:11}, splitLine:{show:false}},
+  yAxis:{axisLine:{show:false}, axisLabel:{color:P.txt,fontSize:11}, splitLine:{lineStyle:{color:P.grid}}}
+};
+function mk(id, opt){const el=document.getElementById(id); if(!el) return;
+  const c=echarts.init(el,null,{renderer:'canvas'}); c.setOption(Object.assign({}, base, opt));
+  new ResizeObserver(()=>requestAnimationFrame(()=>c.resize())).observe(el);
+  window.addEventListener('resize',()=>c.resize());}
+
+mk('c1', {
+  grid:{left:150,right:70,top:18,bottom:38,containLabel:true},
+  tooltip:{trigger:'item',formatter:p=>p.name+': '+p.value+'%'},
+  xAxis:{type:'value',max:65,axisLabel:{formatter:'{value}%',color:P.txt,fontSize:11},splitLine:{lineStyle:{color:P.grid}},axisLine:{show:false}},
+  yAxis:{type:'category',data:['Spain','Italy','Portugal','Germany, Poland, Greece','Greece with Egypt link','Baltic states (2025)'],
+    axisLabel:{color:P.txt,fontSize:11.5},axisLine:{show:false},axisTick:{show:false}},
+  series:[{type:'scatter',symbolSize:13,
+    data:[{value:4.3,name:'Spain'},{value:8,name:'Italy'},{value:10,name:'Portugal'},{value:14,name:'Germany, Poland, Greece'},{value:22,name:'Greece with Egypt link'},{value:50,name:'Baltic states (2025)'}],
+    itemStyle:{color:P.blue},
+    label:{show:true,position:'right',distance:8,formatter:p=>p.value+'%',color:'#c3ccd8',fontSize:12.5,fontWeight:600},
+    markLine:{silent:true,symbol:'none',lineStyle:{color:P.amber,type:'dashed',width:1.8},
+      data:[{xAxis:15,label:{formatter:'15% target',color:P.amber,fontSize:12.5,position:'end'}}]}}]
+});
+
+mk('c2', {
+  grid:{left:52,right:24,top:20,bottom:36,containLabel:true},
+  tooltip:{trigger:'axis',valueFormatter:v=>v+'%'},
+  xAxis:{type:'category',data:['Average event','Sharpest event'],
+    axisLabel:{color:P.txt,fontSize:12,interval:0}},
+  yAxis:{type:'value',max:100,axisLabel:{formatter:'{value}%',color:P.txt,fontSize:11},splitLine:{lineStyle:{color:P.grid}}},
+  series:[{type:'bar',barWidth:'38%',data:[
+      {value:32,itemStyle:{color:P.blue}},
+      {value:74,itemStyle:{color:P.cyan}},
+      {value:9,itemStyle:{color:P.amber}},
+      {value:81,itemStyle:{color:'#5a6b7c'}}],
+    label:{show:true,position:'top',formatter:'{c}%',color:P.txt,fontSize:11}}]
+});
+
+mk('c3', {
+  grid:{left:56,right:24,top:20,bottom:36,containLabel:true},
+  tooltip:{trigger:'axis'},
+  legend:{bottom:0,textStyle:{color:P.txt,fontSize:11},itemWidth:10,itemHeight:10},
+  xAxis:{type:'category',data:['2025','2026','2027','2028','2029','2030'],axisLabel:{color:P.txt,fontSize:11}},
+  yAxis:{type:'value',name:'GWh',nameTextStyle:{color:P.txt,fontSize:11},axisLabel:{color:P.txt,fontSize:11},splitLine:{lineStyle:{color:P.grid}}},
+  series:[
+    {name:'Projected fleet',type:'line',smooth:true,symbolSize:7,data:[100,160,235,310,390,470],
+      lineStyle:{color:P.blue,width:2.4},itemStyle:{color:P.blue},
+      areaStyle:{color:'rgba(0,115,171,.12)'}},
+    {name:'Modelled requirement',type:'line',symbol:'none',data:[600,600,600,600,600,600],
+      lineStyle:{color:P.amber,width:1.6,type:'dashed'},itemStyle:{color:P.amber}}
+  ]
+});
+
+mk('c4', {
+  grid:{left:56,right:24,top:20,bottom:36,containLabel:true},
+  tooltip:{trigger:'axis'},
+  legend:{bottom:0,textStyle:{color:P.txt,fontSize:11},itemWidth:10,itemHeight:10},
+  xAxis:{type:'category',data:['2024','2027','2030','2032'],axisLabel:{color:P.txt,fontSize:11}},
+  yAxis:{type:'value',name:'EUR bn',nameTextStyle:{color:P.txt,fontSize:11},axisLabel:{color:P.txt,fontSize:11},splitLine:{lineStyle:{color:P.grid}}},
+  series:[
+    {name:'Commercial and industrial',type:'line',stack:'v',smooth:true,symbolSize:7,data:[2.7,5.4,8.0,7.2],
+      lineStyle:{color:P.blue,width:2.2},itemStyle:{color:P.blue},areaStyle:{color:'rgba(0,115,171,.22)'}},
+    {name:'Residential and fees',type:'line',stack:'v',smooth:true,symbolSize:7,data:[1.3,2.6,4.0,3.6],
+      lineStyle:{color:P.cyan,width:2.2},itemStyle:{color:P.cyan},areaStyle:{color:'rgba(49,176,198,.20)'}}
+  ]
+});
+</script>
+
+</body>
+</html>

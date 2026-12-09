@@ -145,6 +145,10 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
   .standfirst{font-size:15px;line-height:1.62}
   .site-foot{padding:26px 0 34px}
 }
+.nav .navlink.cta{background:transparent;color:var(--blue,#0073a7);border:1px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12.5px;opacity:.9}
+.nav .navlink.cta:hover{background:rgba(0,115,167,.08)}
+.hero-mark{opacity:.9}
+.hero-mark svg{width:86px;height:86px;stroke:none}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -153,7 +157,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
 .btn .ico{width:16px;height:16px;margin-right:9px}
 .nav a{display:inline-flex;align-items:center}
 .hero{position:relative}
-.hero-mark{position:absolute;top:24px;right:32px;opacity:.18;pointer-events:none}
+.hero-mark{position:absolute;top:16px;right:24px;opacity:1;pointer-events:none}
 .hero-mark svg{width:76px;height:76px;stroke:currentColor;fill:none;stroke-width:1.1}
 @media(max-width:760px){.hero-mark{display:none}}
 </style>
@@ -161,9 +165,9 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
 <body>
 <header class="site-header"><div class="wrap hd">
   <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Electricity &middot; Grid &middot; Flexibility &middot; 2026</div>
-  <div class="nav"><a class="navlink" href="../longread/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>What happened</a><a class="cta" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>Dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
+  <div class="nav"><a class="navlink cta" href="../longread/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>What happened</a><a class="cta" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>Dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
 </div></header>
-<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></div><div class="wrap">
+<section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap">
   <h1>A four-hour fleet against a week-long drought</h1>
   <p class="standfirst">On 7 December the German price reached 994 EUR/MWh inside one quarter-hour, and the batteries that could have flattened it discharge in four hours. The drought that caused it ran for days. The assets that cover a week are not being built, because nothing pays them to wait.</p>
   <div class="hero-actions">

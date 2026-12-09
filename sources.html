@@ -3,29 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>References: 7 December 2026 imbalance event</title>
+<title>References</title>
+<meta name="description" content="Sources cited in the 7 December 2026 imbalance analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap&display=swap">
+<script src="assets/echarts.min.js"></script>
 <style>
-:root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;--blue:#0073ab}
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
+  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1120px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -24px rgba(15,23,42,.32)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.65}
-.wrap{max-width:860px;margin:0 auto;padding:0 28px}
-header{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:48px 0 40px}
-.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 12px}
-h1{color:#fff;margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.02}
-header p{color:rgba(255,255,255,.82);margin:14px 0 0;max-width:60ch}
-h2{color:var(--ink);font-size:22px;margin:38px 0 6px;letter-spacing:-.02em}
-p.note{font-size:15px;color:var(--muted);margin:0 0 18px}
-ol.refs{list-style:none;padding:0;margin:0}
-ol.refs li{position:relative;padding-left:26px;margin:0 0 16px;text-indent:0;font-size:16px;line-height:1.55}
-ol.refs li:before{content:counter(item) ".";counter-increment:item;position:absolute;left:0;color:var(--muted);font-variant-numeric:tabular-nums}
-ol.refs{counter-reset:item}
-a{color:var(--blue);word-break:break-word}
-.cite{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:34px 0 10px;font-size:15.5px}
-.cite b{color:var(--ink)}
-footer{border-top:1px solid var(--line);background:var(--surface);margin-top:44px}
-footer .wrap{padding:20px 28px;font-size:13.5px;color:var(--muted)}
-@media(max-width:600px){body{font-size:16px}ol.refs li{font-size:15px}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
+p{margin:0 0 1.05em}
+a{color:var(--blue-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(16px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.014em}
+.brand__mark{width:21px;height:30px;flex:none;
+  background:linear-gradient(#0073ab 0 0) 0 0/100% 46% no-repeat,
+             linear-gradient(#00a3ca 0 0) 0 54%/100% 20% no-repeat,
+             linear-gradient(#f1d64b 0 0) 0 100%/100% 20% no-repeat}
+.hd .date{font-size:12.5px;font-weight:550;color:var(--muted)}
+
+.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:44px 0 56px}
+.hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.038em;line-height:.98;max-width:24ch;margin:0 0 22px}
+.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 16px}
+.subtitle{color:rgba(255,255,255,.62);font-size:14.5px;margin:0 0 26px}
+.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;margin:0 0 0 0;max-width:68ch}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:12px 18px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.62);background:transparent;color:#fff;white-space:nowrap;
+  transition:transform .12s,box-shadow .16s,background .16s,border-color .16s,color .16s}
+.btn:hover{text-decoration:none;background:#fff;border-color:#fff;color:#0b1220;transform:translateY(-1px);
+  box-shadow:0 12px 26px -18px rgba(15,23,42,.65)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-solid{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 26px -16px rgba(0,115,171,.9)}
+.btn-solid:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+@media(max-width:560px){.hero-actions{gap:9px}.btn{flex:1 1 auto;justify-content:center;padding:12px 14px}}
+
+.act{padding:58px 0 12px;border-top:1px solid var(--line);scroll-margin-top:78px}
+.act:first-of-type{border-top:none}
+.act-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:48px;justify-content:start}
+.act-rail{position:sticky;top:88px;align-self:start}
+.act-num{font-size:42px;font-weight:750;letter-spacing:-.03em;color:#cbd5e1;line-height:1;margin:0 0 6px}
+
+.act-body{min-width:0}
+.act-body h2{max-width:none;font-size:clamp(25px,2.3vw,32px);font-weight:700;margin:0 0 16px;text-wrap:balance}
+.act-body p{max-width:68ch}
+.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:68ch}
+
+figure{margin:32px 0 28px}
+.fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px 14px}
+.fig-card h3{font-size:17.5px;font-weight:700;margin:0 0 4px}
+.unitline{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.chart{width:100%;height:320px}
+.srcline{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:40px 0}
+.note h3{font-size:15px;margin:0 0 10px}
+.note p{font-size:14.5px;color:var(--muted);max-width:80ch}
+
+.closing{border-top:1px solid var(--line);margin-top:26px;padding:34px 0 60px}
+.closing p{max-width:68ch}
+
+@media(max-width:860px){.act-grid{grid-template-columns:1fr;gap:10px}.act-rail{position:static;display:flex;gap:14px;align-items:baseline}.chart{height:280px}}
+
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:11.5px;letter-spacing:.01em;color:#3b4a5a}
+.chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
 
 /* theme: IRENA light default, navy dark */
 html[data-theme="dark"]{
@@ -53,14 +108,59 @@ html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="da
 html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
 html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
 
-.navbtn{display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:#fff!important;border:0;border-radius:999px;
- padding:8px 15px;font-size:12.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;line-height:1;border-bottom:none!important}
-.navbtn:hover{background:var(--blue-deep)}
-html[data-theme="dark"] .navbtn{background:#2f7ea6}
-html[data-theme="dark"] .navbtn:hover{background:#3b95c2}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.5rem .85rem;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+ text-decoration:none;font-weight:600;line-height:1}
+.back:hover{border-color:var(--blue);color:var(--blue)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:40px;padding:0;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.nav{display:flex;align-items:center;gap:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:9px 15px;border-radius:9px;
+  border:1px solid var(--blue);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+.cta:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;text-decoration:none}
+html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);color:#fff}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);
+  border-radius:9px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.site-header .nav .tbtn{width:36px;height:32px;min-height:32px;padding:0;border-radius:9px;font-size:14px}
+.site-header .nav .cta,.site-header .nav .cta:hover{color:#fff}
+.site-foot{border-top:1px solid var(--line);background:var(--surface);padding:34px 0 44px}
+.site-foot p{font-size:12.5px;line-height:1.65;color:var(--muted);max-width:92ch;margin:0 0 11px}
+.site-foot .foot-disc{color:var(--ink-2);font-size:13px}
+.site-foot .foot-legal{font-size:11.5px;opacity:.85;margin:0}
+.closing{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#c7d3e2;margin-top:64px;padding:60px 0 56px}
+.closing p{color:#c7d3e2;max-width:62ch;font-size:17px;margin:0 0 22px}
+.closing .hero-actions{margin-top:0}
+/* m390 */
+@media(max-width:560px){
+  .site-header .hd{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px;padding-block:10px 11px}
+  .site-header .brand{font-size:10.5px;line-height:1.4;letter-spacing:0;font-weight:650;flex-wrap:wrap;row-gap:1px;gap:6px}
+  .site-header .brand svg{width:14px;height:14px}
+  .site-header .hd .nav{justify-content:flex-end;gap:7px}
+  .site-header .nav .cta{padding:8px 12px;font-size:12.5px}
+  .hero{padding:28px 0 38px}
+  .hero h1{font-size:clamp(29px,8.4vw,36px);line-height:1.03;max-width:100%}
+  .standfirst{font-size:15px;line-height:1.62}
+  .site-foot{padding:26px 0 34px}
+}
+.nav .navlink.cta{background:transparent;color:var(--blue,#0073a7);border:1px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12.5px;opacity:.9}
+.nav .navlink.cta:hover{background:rgba(0,115,167,.08)}
+.hero-mark{opacity:.9}
+.hero-mark svg{width:86px;height:86px;stroke:none}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
+<style id="btn-icons">
+.ico{width:15px;height:15px;margin-right:7px;vertical-align:-2.5px;flex:none}
+.btn .ico{width:16px;height:16px;margin-right:9px}
+.nav a{display:inline-flex;align-items:center}
+.hero{position:relative}
+.hero-mark{position:absolute;top:16px;right:24px;opacity:1;pointer-events:none}
+.hero-mark svg{width:76px;height:76px;stroke:currentColor;fill:none;stroke-width:1.1}
+@media(max-width:760px){.hero-mark{display:none}}
+</style>
 <style id="site-chrome">
 .eyebrow{display:inline-block;font:600 11.5px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0073a7;margin:0 0 14px}
 .hero .eyebrow{color:#8ec9e8}
@@ -75,11 +175,6 @@ html[data-theme="dark"] .navbtn:hover{background:#3b95c2}
 .site-header .nav{display:flex;align-items:center}
 @media(max-width:760px){.site-header .hd{flex-wrap:wrap;justify-content:flex-start;row-gap:8px;padding:10px 0}}
 
-.hero{position:relative}
-.hero-mark{position:absolute;top:16px;right:24px;width:auto;max-width:96px;pointer-events:none}
-.hero-mark svg{width:76px;height:76px;display:block}
-@media(max-width:760px){.hero-mark{display:none}}
-
 .ibtn,.tbtn{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-left:7px;transition:background .15s,color .15s,border-color .15s}
 .ibtn svg{width:17px;height:17px;stroke-width:1.8}
 html[data-theme="light"] .ibtn,html[data-theme="light"] .tbtn{background:#eef2f6;border:1px solid #cfdae4;color:#33505f}
@@ -89,25 +184,12 @@ html[data-theme="dark"] .ibtn:hover{background:rgba(255,255,255,.12);border-colo
 .ibtn.on{background:#0073a7;border-color:#0073a7;color:#fff}
 html[data-theme="dark"] .ibtn.on{background:#0d7fb4;border-color:#0d7fb4;color:#fff}
 </style>
-<style id="refs-header-fix">
-.site-header{padding:0}
-.site-header .hd{flex-wrap:nowrap}
-.site-header .nav{margin-left:auto}
-</style>
 <style id="qa-theme-fix">
 html[data-theme="light"] .ibtn.on,html[data-theme="dark"] .ibtn.on,.ibtn.on{background:#0073a7!important;border-color:#0073a7!important;color:#fff!important}
 </style>
-</head>
+
 <body>
-<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn" href="longread/index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="solutions/index.html" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn" href="index.html" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn on" href="sources.html" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header>
-<section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap"><p class="eyebrow">References</p><h1>References</h1><p class="standfirst">Twenty-nine sources in APA 7th edition style, alphabetical by author. Publication dates appear where the outlet states one; undated pages carry (n.d.).</p></div></section>
-<main class="wrap">
-  <div class="cite">
-    <b>How to cite this page.</b> Benmarraze, S. (2026). <em>7 December 2026: a 20x gap between settlement and day-ahead</em> [Chart dashboard]. https://electrifysimon.github.io/eu-balancing-2026-12-07/
-  </div>
-  <h2>Reference list</h2>
-  <p class="note">Data sets carry the publisher as author and the year of the series. Retrieval dates are omitted because every series is a fixed historical day.</p>
-  <ol class="refs">
+<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn" href="longread/index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="solutions/index.html" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn" href="index.html" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn on" href="sources.html" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header><section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap"><p class="eyebrow">References</p><h1>References</h1></div></section><main class="wrap refs-main"><ol class="refs">
 <li>ACER. (n.d.). <em>Electricity balancing: Balancing energy platforms</em>. <a href="https://www.acer.europa.eu/electricity/market-rules/electricity-balancing/balancing-energy-platforms">https://www.acer.europa.eu/electricity/market-rules/electricity-balancing/balancing-energy-platforms</a></li>
 <li>AG Energy. (n.d.). <em>Germany dunkelflaute: Power price near 994 EUR/MWh</em>. <a href="https://aglena.com/germany-dunkelflaute-power-price-994">https://aglena.com/germany-dunkelflaute-power-price-994</a></li>
 <li>Axpo. (n.d.). <em>Winter tightness lifts electricity spot prices while fundamentals stay loose</em>. <a href="https://www.axpo.com/pl/en/newsroom/magazine/energy-market/winter-tightness-lifts-electricity-spot-prices">https://www.axpo.com/pl/en/newsroom/magazine/energy-market/winter-tightness-lifts-electricity-spot-prices</a></li>
@@ -137,16 +219,11 @@ html[data-theme="light"] .ibtn.on,html[data-theme="dark"] .ibtn.on,.ibtn.on{back
 <li>TransnetBW. (n.d.). <em>PICASSO</em>. <a href="https://www.transnetbw.de/en/energy-market/ancillary-services/picasso">https://www.transnetbw.de/en/energy-market/ancillary-services/picasso</a></li>
 <li>Watt-Logic. (2026, December 6). <em>European Dunkelflaute sees industry closing as the wind drops</em>. <a href="https://watt-logic.com/2026/12/06/european-dunkelflaute-sees-industry-closing-as-the-wind-drops/">https://watt-logic.com/2026/12/06/european-dunkelflaute-sees-industry-closing-as-the-wind-drops/</a></li>
 <li>ZfK. (n.d.). <em>Spotpreis kratzt an der 1.000-Euro-Marke</em>. <a href="https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke">https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke</a></li>
-  </ol>
-  <h2>Data behind the charts</h2>
-  <p class="note">Imbalance prices and activated balancing energy prices come from the ENTSO-E Transparency Platform (document types A84 and A96). Day-ahead prices, load, generation by type, wind and solar forecasts and carbon intensity come from Energy-Charts, Fraunhofer ISE. The workbook shipped with this page carries the same series as native Excel charts.</p>
-</main>
-<footer class="site-foot"><div class="wrap">
+  </ol></main><footer class="site-foot"><div class="wrap">
   <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
-  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../sources.html">References, APA 7th edition</a>.</p>
+  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="sources.html">References, APA 7th edition</a>.</p>
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-</div></footer>
-<script>
+</div></footer><script>
 (function(){
   var KEY='imb-theme';
   function apply(t,restyle){

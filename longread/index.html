@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 20x gap: settlement prices and the 7 December 2026 day-ahead</title>
-<meta name="description" content="A long read on the 7 December 2026 European imbalance event, rebuilt from Luminus grid data and energy-charts, with six embedded figures.">
+<meta name="description" content="A long read on the 7 December 2026 European imbalance event, with nine embedded figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
@@ -108,13 +108,13 @@ figure{margin:26px 0 8px}
           <h3>15,000 EUR/MWh in NL, 14,400 in Belgium, 8,186 in France</h3>
           <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock. The dashed line marks the Dutch technical cap.</p>
           <div id="f1" class="chart"></div>
-          <p class="srcline">Source: ENTSO-E via Luminus, higher of duplicate records per quarter-hour.</p>
+          <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices. Where two records exist per quarter-hour, the higher is plotted.</p>
         </div></figure>
         <figure><div class="fig-card">
           <h3>The auction topped out at 720 EUR/MWh before 08:15</h3>
           <p class="unitline">EUR/MWh, 96 quarter-hours, peaks between 08:00 and 09:00 Berlin.</p>
           <div id="f2" class="chart"></div>
-          <p class="srcline">Source: api.energy-charts.info price feed.</p>
+          <p class="srcline">Source: energy-charts, Fraunhofer ISE, day-ahead prices.</p>
         </div></figure>
       </div>
     </div>
@@ -130,10 +130,10 @@ figure{margin:26px 0 8px}
         <p>Spot and imbalance tracked each other through the morning, then separated after 14:00, which is the signature of a market where the marginal activation sets the price. The intraday feed used here carries the low and high of each quarter-hour's observations and tops out at 842 EUR/MWh, so it is a floor rather than a ceiling. Even that floor sat above the 720 EUR/MWh auction peak. The activation price tells the same story with a different shape. It ran above 14,000 EUR/MWh for two quarters, at 15:15 and 15:30, and peaked at 14,546. The 15,000 ceiling stayed out of reach, while the settlement price had already run to 14,483 EUR/MWh.</p>
         <p>A 100 MW position left short through that quarter paid 353,441 EUR, and the next quarter paid almost as much. That is the arithmetic. Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
         <figure><div class="fig-card">
-          <h3>Germany ran to 14,483 EUR/MWh while the auction held 720</h3>
+          <h3>Germany ran to 14,483 EUR/MWh while the auction held 345</h3>
           <p class="unitline">EUR/MWh, Germany, same quarter-hours. The shaded band marks the afternoon spike.</p>
           <div id="f4" class="chart"></div>
-          <p class="srcline">Source: energy-charts (day-ahead), ENTSO-E via Luminus (imbalance).</p>
+          <p class="srcline">Sources: energy-charts, Fraunhofer ISE (day-ahead); ENTSO-E Transparency Platform (imbalance).</p>
         </div></figure>
                 <figure><div class="fig-card">
           <h3>Activation peaked at 14,546 EUR/MWh at 15:15</h3>
@@ -162,14 +162,14 @@ figure{margin:26px 0 8px}
       <div class="act-rail"><div class="act-num">03</div><p class="act-kicker">Flexibility</p></div>
       <div class="act-body">
         <h2>One day paid 7x the 173 EUR October spread</h2>
-        <p class="act-lead">Arbitrage makes the point without drama. A German battery following a two-cycle schedule against the day-ahead curve earned 1,169 EUR per MW on the day, with eight charging slots and eight discharging slots.</p>
+        <p class="act-lead">Arbitrage makes the point without drama. A German battery following a two-cycle schedule against the day-ahead curve earned 1,169 EUR per MW on the day, in two charging windows and two discharging windows.</p>
         <p>The mean daily spread in October, the widest month of the year to that point, was 173 EUR/MWh in Germany. One day of event pricing paid roughly a week of ordinary winter spread.</p>
         <p>That number is arbitrage only, because reserve revenue is missing from it. That understates the day. German activation prices are in the file now, at a peak of 14,546 EUR/MWh and two quarters above 14,000, and on a day like this the reserve half of a battery's stack would have carried most of the earnings. Only the German control areas publish that series on the platform interface used here.</p>
         <figure><div class="fig-card">
-          <h3>Charged at 154 EUR/MWh, discharged at 843 EUR/MWh</h3>
+          <h3>Charged at 237 EUR/MWh, discharged at 842, a 3.6x spread</h3>
           <p class="unitline">EUR/MWh day-ahead with the 2-cycle schedule marks, 88% round-trip.</p>
           <div id="f7" class="chart"></div>
-          <p class="srcline">Source: Luminus get_price_spread_analysis; reserve data unavailable upstream for the date.</p>
+          <p class="srcline">Source: day-ahead auction series, Germany; two-cycle schedule at 88% round-trip efficiency.</p>
         </div></figure>
       </div>
     </div>
@@ -186,7 +186,7 @@ figure{margin:26px 0 8px}
           <h3>Belgium held the narrowest spread at 179 EUR/MWh in October</h3>
           <p class="unitline">EUR/MWh, mean of daily max-minus-min day-ahead prices per month, Jan to Nov 2026.</p>
           <div id="f5" class="chart"></div>
-          <p class="srcline">Source: api.energy-charts.info annual price series, cross-checked against the Luminus day-ahead tool for 7 December.</p>
+          <p class="srcline">Source: energy-charts, Fraunhofer ISE, annual price series.</p>
         </div></figure>
       </div>
     </div>
@@ -203,7 +203,7 @@ figure{margin:26px 0 8px}
           <h3>36 GW of fossil at noon against 6.5 GW of solar</h3>
           <p class="unitline">MW by fuel, snapshot at 13:00 Berlin (12:00 UTC), 7 December.</p>
           <div id="f8" class="chart"></div>
-          <p class="srcline">Source: api.energy-charts.info public power.</p>
+          <p class="srcline">Source: energy-charts, Fraunhofer ISE, generation by type.</p>
         </div></figure>
       </div>
     </div>
@@ -211,7 +211,7 @@ figure{margin:26px 0 8px}
 
   <div class="note">
     <h3>Method</h3>
-    <p>All timestamps use the Europe/Berlin clock, and the Berlin day starts at 23:00 UTC the evening before. ENTSO-E returns two records per quarter-hour for each zone; where the pair differs, the higher value is plotted, which reproduces the extremes the published coverage quotes. The intraday feed is a floor, not the continuous trade tape. Negative-hour counts divide quarter-hour records by four and are hour-equivalents. Reserve (aFRR, mFRR, FCR) prices failed upstream for the date, so the battery figure is arbitrage only. Not rebuilt: the 4-second aFRR dots, the continental frequency series and per-country system imbalance outside Germany.</p>
+    <p>All timestamps use the Europe/Berlin clock, and the Berlin day starts at 23:00 UTC the evening before. ENTSO-E returns two records per quarter-hour for each zone; where the pair differs, the higher value is plotted, which reproduces the extremes the published coverage quotes. The intraday feed is a floor, not the continuous trade tape. Negative-hour counts divide quarter-hour records by four and are hour-equivalents. Activated balancing energy prices publish for the German control areas only: the Netherlands returns an empty document and France and Belgium reject the query. The battery figure is arbitrage only. Not rebuilt: four-second aFRR activation prices, the continental frequency series, and system imbalance outside Germany.</p>
   </div>
 
   <div class="closing">

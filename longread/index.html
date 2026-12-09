@@ -23,7 +23,7 @@ a{color:var(--blue-deep);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
 
-.site-header{position:sticky;top:0;z-index:60;background:rgba(245,247,250,.92);border-bottom:1px solid var(--line);
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom:1px solid var(--line);
   backdrop-filter:saturate(180%) blur(16px)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:58px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.014em}
@@ -104,19 +104,23 @@ html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="da
 html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
 html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
 
-.navbtn{display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:#fff!important;border:0;border-radius:999px;
- padding:8px 15px;font-size:12.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;line-height:1;border-bottom:none!important}
-.navbtn:hover{background:var(--blue-deep)}
-html[data-theme="dark"] .navbtn{background:#2f7ea6}
-html[data-theme="dark"] .navbtn:hover{background:#3b95c2}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.5rem .85rem;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+ text-decoration:none;font-weight:600;line-height:1}
+.back:hover{border-color:var(--blue);color:var(--blue)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:40px;padding:0;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.nav{display:flex;align-items:center;gap:8px}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
 </head>
 <body>
 <header class="site-header"><div class="wrap hd">
-  <div class="brand"><img class="mark" src="assets/mark.svg" alt="" width="20" height="20" style="vertical-align:-3px;margin-right:9px">7 December 2026 &middot; long read</div>
-  <div class="nav"><a class="navbtn" href="../index.html"><span aria-hidden="true">&larr;</span> Dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
+  <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>7 December 2026 &middot; long read</div>
+  <div class="nav"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">

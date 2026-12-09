@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Half a gigawatt is worth more than six</title>
-<meta name="description" content="What the imbalance prices of 7 December say about reserve adequacy, wires, storage and demand response.">
+<title>The events last a week and the market pays for four hours</title>
+<meta name="description" content="A long read on the 7 December 2026 European imbalance event, with nine embedded figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap&display=swap">
@@ -64,9 +64,9 @@ figure{margin:32px 0 28px}
 .fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
   padding:22px 24px 14px}
 .fig-card h3{font-size:17.5px;font-weight:700;margin:0 0 4px}
-.unitline,.unit{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.unitline{font-size:12.5px;color:var(--muted);margin:0 0 8px}
 .chart{width:100%;height:320px}
-.srcline,.src{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
+.srcline{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
 
 .note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
   padding:22px 26px;margin:40px 0}
@@ -93,8 +93,8 @@ html[data-theme="dark"] header,html[data-theme="dark"] .site-header{background:v
 html[data-theme="dark"] footer,html[data-theme="dark"] .site-footer{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] a{color:#7cc4e8}
 /* chart etiquette */
-.sub,.unitline,.unit{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
-.src,.srcline,.src{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
+.sub,.unitline{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
+.src,.srcline{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
 .note,.noteline{color:var(--muted);font-size:11.5px;margin:.15rem 0 0}
 .nav{display:flex;align-items:center;gap:14px;font-size:13px}
 .nav a{color:var(--muted);border-bottom:none}
@@ -148,115 +148,89 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
-
-<style>.chart-tall{height:340px}</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap hd">
-  <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Electricity &middot; Grid &middot; Solutions &middot; 2026</div>
+  <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Electricity &middot; Grid &middot; Flexibility &middot; 2026</div>
   <div class="nav"><a class="cta" href="../index.html">Open dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
 </div></header>
-
 <section class="hero"><div class="wrap">
-    <h1>Half a gigawatt is worth more than six</h1>
-    <p class="standfirst">On 7 December a 1.3 GW wind miss at 14:15 produced a 14,483 EUR/MWh imbalance price. At midnight the wind missed by 6.2 GW and the price was 193. The gap between scheduled and delivered megawatts does not price the weather. It prices the reserve behind it, and the rule that settles it.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="../index.html">Dashboard<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      <a class="btn" href="../longread/index.html">The long read<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      <a class="btn" href="../sources.html">References<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </div>
+  <h1>The events last a week and the market pays for four hours</h1>
+  <p class="standfirst">German wind droughts run a week or longer five times a year, and the record event ran 109 days. The batteries being built discharge in four hours and earn their money on a daily spread. Everything that could cover the week is waiting for 2029.</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="../index.html">Dashboard<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="../longread/index.html">The long read<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="../sources.html">References<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+  </div>
 </div></section>
-
 <main class="wrap">
-
   <section class="act">
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">01</div></div>
       <div class="act-body">
-      <h2>The price hit its peak while the wind was 1,283 MW short</h2>
-      <p class="act-lead">German imbalance settled at 14,483 EUR/MWh at 14:15. At the same quarter-hour the wind fleet was delivering 1,283 MW less than the schedule assumed, which is a quarter of the error that was already on the system four hours later.</p>
-      <p>By 23:15 the shortfall in delivered wind reached 6,207 MW and the imbalance price had fallen to 193. Across the day the two series barely move together: the correlation between the hourly wind error and the hourly imbalance price is minus 0.02. What the price tracks is not the size of the weather miss but whether the reserve procured the day before can cover it, and how far the settlement rule lets the price run when it cannot.</p>
+      <h2>German wind droughts last a week, five times a year</h2>
+      <p class="act-lead">A wind drought is not a bad afternoon. Measured against a fixed availability threshold, German onshore wind falls below three quarters of its long-run average for at least 48 hours on 9.8 occasions a year, for a week or more on 5.2, and for a fortnight or longer on 3.1.</p>
+      <p>The extreme tail is longer still. The longest German event in the record ran 109 days, through the winter of 1995/96, and the longest European event 55 days, when average renewable availability still reached 47% of its long-run mean.</p>
+      <p>The threshold matters and is contested. Fraunhofer ISE counts low-output periods as 48 hours with wind and solar below 20% of load, and finds 12 such events between January 2025 and November 2026, covering 59 days, or 8% of the period.</p>
       <figure><div class="fig-card">
-        <h3>The 14,483 spike came with a smaller wind miss than midnight</h3>
-        <p class="unit">Wind forecast error (GW) and German imbalance price (EUR/MWh), 96 quarter-hours</p>
+        <h3>German wind droughts last a week or more 5.2 times a year</h3>
+        <p class="unit">Events per year by minimum duration (count), onshore wind, relative threshold</p>
         <div id="f1" class="chart"></div>
-        <p class="src">Source: ENTSO-E Transparency Platform (2026), wind forecast and actual generation</p>
+        <p class="src">Source: Nature Communications (2026), Kittel & Schill</p>
       </div></figure>
-      <p>Fifty-four of the day's ninety-six quarter-hours closed short by more than 500 MW. That is a system running with its reserve margin eaten before the evening peak arrived, and it explains why the afternoon, not the night, is where the price broke.</p>
       </div>
     </div>
   </section>
-
   <section class="act">
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">02</div></div>
       <div class="act-body">
-      <h2>A 1.3 GW miss cost 14,483 and a 6.2 GW miss cost 193</h2>
-      <p class="act-lead">Plotted against each other, the 96 quarter-hours form a cloud with no slope. The price is not a function of the deviation. Two points carry the story: the afternoon shortfall that broke the price, and the midnight shortfall that did not.</p>
-      <p>That is the case for treating imbalance as a reserve problem rather than a forecasting problem. Better forecasts shrink every deviation a little. Faster activation, a larger procured reserve and a settlement rule that pays for availability as well as energy shrink the price of the deviations that remain.</p>
+      <h2>A 994 EUR/MWh quarter-hour falls to 660 with two gigawatts of batteries</h2>
+      <p class="act-lead">Fraunhofer ISE re-cleared the day-ahead auction with additional battery capacity and got a price response that is steep at first and flat afterwards. Two gigawatts of four-hour batteries, the default 20% share of a ten gigawatt fleet, took the record quarter-hour from 994 to 660 EUR/MWh.</p>
+      <p>At 20 gigawatts the scarcity peaks fall from 653 to 343 EUR/MWh, but the first two gigawatts deliver 63% of that total effect. The curve is concave, so the argument for the first batteries is much stronger than the argument for the last ones.</p>
       <figure><div class="fig-card">
-        <h3>96 quarter-hours scatter flat, and the two biggest misses sit apart</h3>
-        <p class="unit">Wind forecast error (GW) against German imbalance price (EUR/MWh), 96 quarter-hours</p>
+        <h3>Two gigawatts deliver 63% of the price relief</h3>
+        <p class="unit">Price with added battery capacity (EUR/MWh), scarcity events</p>
         <div id="f2" class="chart"></div>
-        <p class="src">Source: ENTSO-E Transparency Platform (2026)</p>
+        <p class="src">Source: Fraunhofer ISE (2026), battery simulation of EPEX auctions</p>
       </div></figure>
       </div>
     </div>
   </section>
-
   <section class="act">
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">03</div></div>
       <div class="act-body">
-      <h2>Germany, Poland and Greece stay below 15% cross-border capacity</h2>
-      <p class="act-lead">Wires are the reserve that needs no activation. The benchmark is 15% of domestic generation by 2030, and most of the union is projected under it: Spain at 4.3%, Italy below 8%, Portugal at 10%.</p>
-      <p>The Baltic states show what a completed link does, running between 40% and 60%. Ember puts the shortfall at 55 GW against an optimal 2040 grid, and the 2030 to 2040 build at no less than EUR 150 billion. It is the slowest lever and the largest single line in the bill.</p>
+      <h2>No lithium battery longer than eight hours operates in Europe</h2>
+      <p class="act-lead">The deployment follows the four-hour market, not the week-long event. Europe's operating fleet sits at two and four hours: Pillswood at 98 MW and 2 hours, Vilvoorde at 200 MW and 4 hours, Ottana at 20 MW and 10 hours. Above 12 hours the only operating asset found is the Kruonis pumped hydro plant in Lithuania, 900 MW for 12 hours.</p>
+      <p>Everything longer is pipeline. Ofgem approved 16 long-duration projects in December 2026, six of them lithium at 12 hours or more, and none is operating. The commercial band and the physical need are not the same band.</p>
       <figure><div class="fig-card">
-        <h3>Spain reaches 4.3% of cross-border capacity against a 15% target</h3>
-        <p class="unit">Import capacity as a share of domestic generation (per cent), 2030 projection</p>
+        <h3>Every project beyond 12 hours is waiting for 2029 or later</h3>
+        <p class="unit">Project size (MW) against discharge duration (hours), operating and pipeline</p>
         <div id="f3" class="chart"></div>
-        <p class="src">Source: Ember (2026), Money on the line</p>
+        <p class="src">Source: Ofgem (2026), long-duration storage awards; Ember (2025)</p>
       </div></figure>
       </div>
     </div>
   </section>
-
   <section class="act">
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">04</div></div>
       <div class="act-body">
-      <h2>Europe passed 100 GWh of batteries and needs 600 GWh by 2030</h2>
-      <p class="act-lead">Storage is the lever that answers a quarter-hour problem in a quarter-hour. Europe's operating fleet passed 100 GWh in 2025, 48% above the year before, with annual installations projected at 138 GWh by 2030.</p>
-      <p>That lands the EU fleet near 470 GWh at the end of the decade. SolarPower Europe models 600 GWh as the level consistent with security and decarbonisation, so the plan and the need do not meet: the gap is 130 GWh, about one year of installation at the 2030 run rate.</p>
+      <h2>The extreme event needs 351 TWh of storage, seven per cent of annual demand</h2>
+      <p class="act-lead">Covering the worst event in the record is not a battery question. The least-cost system able to cope with the most extreme drought carries 351 TWh of long-duration storage, which is 7% of yearly European electricity demand. The German median requirement is about 170 TWh.</p>
+      <p>Against that, Europe's entire operating battery fleet passed 100 GWh in 2025. The gap between the requirement and the fleet is three orders of magnitude, which is why the answer to a week-long event is hydrogen in salt caverns and imports, not more cells.</p>
+      <p>None of this argues against four-hour batteries. It argues that they solve the first day, and that the market currently pays for nothing else.</p>
       <figure><div class="fig-card">
-        <h3>The 2030 fleet lands 130 GWh short of the modelled requirement</h3>
-        <p class="unit">Operating battery capacity (GWh), projected fleet against modelled requirement</p>
+        <h3>The worst event needs 351 TWh, three orders above today's fleet</h3>
+        <p class="unit">Long-duration storage requirement (TWh), extreme event and median</p>
         <div id="f4" class="chart"></div>
-        <p class="src">Sources: Battery Storage Europe (2025); SolarPower Europe (2025)</p>
+        <p class="src">Source: Nature Communications (2026); DIW Wochenbericht (2026)</p>
       </div></figure>
       </div>
     </div>
   </section>
-
-  <section class="act">
-    <div class="act-grid">
-      <div class="act-rail"><div class="act-num">05</div></div>
-      <div class="act-body">
-      <h2>The flexibility pool triples to EUR 12 billion and then may shrink</h2>
-      <p class="act-lead">Demand response is the lever that needs no capital project, and the market for it triples between 2024 and 2030: EUR 4 billion to EUR 12 billion, of which EUR 8 billion is reachable by commercial and industrial sites.</p>
-      <p>The same analysis warns that value may peak rather than compound, because battery investment is large enough to oversupply the flexibility market after 2030. A business case that assumes 2030 prices hold is a business case with a cliff in it. What travels past the peak is the asset with low upfront cost, which is the steered megawatt rather than the built one.</p>
-      <figure><div class="fig-card">
-        <h3>The pool triples by 2030, then flattens as batteries oversupply it</h3>
-        <p class="unit">European demand-side flexibility value pool (EUR billion), by segment</p>
-        <div id="f5" class="chart"></div>
-        <p class="src">Source: McKinsey (2025), Unlocking Europe's EUR 8 billion energy flexibility opportunity</p>
-      </div></figure>
-      </div>
-    </div>
-  </section>
-
 </main>
-
 <section class="closing"><div class="wrap">
   <p>The dashboard carries every chart in this long read, with its source and unit line on each card.</p>
   <div class="hero-actions">
@@ -264,185 +238,72 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
     <a class="btn btn-solid" href="../index.html">Open the dashboard<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
     <a class="btn" href="../sources.html">References<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
   </div>
-</div></section>
-<footer class="site-foot"><div class="wrap">
+</div></section><footer class="site-foot"><div class="wrap">
   <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
   <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../sources.html">References, APA 7th edition</a>.</p>
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 </div></footer>
-
 <script>
-const D = {"labels":["00:00","00:15","00:30","00:45","01:00","01:15","01:30","01:45","02:00","02:15","02:30","02:45","03:00","03:15","03:30","03:45","04:00","04:15","04:30","04:45","05:00","05:15","05:30","05:45","06:00","06:15","06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30","09:45","10:00","10:15","10:30","10:45","11:00","11:15","11:30","11:45","12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45","14:00","14:15","14:30","14:45","15:00","15:15","15:30","15:45","16:00","16:15","16:30","16:45","17:00","17:15","17:30","17:45","18:00","18:15","18:30","18:45","19:00","19:15","19:30","19:45","20:00","20:15","20:30","20:45","21:00","21:15","21:30","21:45","22:00","22:15","22:30","22:45","23:00","23:15","23:30","23:45"],"err":[-114,-158,-218,-252,-264,-258,-249,-271,-254,-235,-240,-239,-221,-203,-187,-174,-190,-205,-170,-153,-132,-75,-56,-65,-22,-50,-60,-46,-72,-56,47,108,159,109,137,32,-95,-206,-255,-308,-261,-175,-506,-797,-927,-1028,-1197,-1394,-1142,-850,-801,-652,-618,-626,-705,-758,-1060,-1283,-1466,-1653,-1738,-1882,-2048,-2232,-2835,-2744,-2547,-2383,-2165,-1787,-1724,-1726,-1717,-1742,-1631,-1689,-1886,-1966,-2002,-2044,-2598,-2403,-2557,-2990,-3687,-3910,-3995,-4322,-5243,-5178,-5201,-5326,-6096,-6207,-6066,-6077],"price":[323,300,329,324,330,311,293,315,327,305,319,281,263,283,271,271,309,297,286,315,504,510,559,627,603,623,636,651,706,726,647,523,608,603,573,538,636,400,536,528,746,730,677,770,758,823,813,876,770,855,1258,1251,1341,1405,2502,5618,6479,14483,14382,11891,7916,6393,3430,2979,4404,2199,1439,4657,3642,4668,3866,3580,1947,826,525,393,432,267,226,264,246,249,188,114,184,185,378,289,212,225,230,407,217,193,170,185]};
+const D = {"drought": [{"d": 48, "n": 9.8}, {"d": 168, "n": 5.2}, {"d": 336, "n": 3.1}], "price": [{"gw": 0, "peak": 653, "record": 994}, {"gw": 2, "peak": 439, "record": 660}, {"gw": 5, "peak": 400, "record": 610}, {"gw": 20, "peak": 343, "record": 520}], "projects": [{"name": "Pillswood", "mw": 98, "h": 2, "op": 1}, {"name": "Vilvoorde", "mw": 200, "h": 4, "op": 1}, {"name": "Ottana", "mw": 20, "h": 10, "op": 1}, {"name": "Kruonis", "mw": 900, "h": 12, "op": 1}, {"name": "Pornainen", "mw": 1, "h": 100, "op": 1}, {"name": "Sundon", "mw": 500, "h": 8, "op": 0}, {"name": "East Claydon", "mw": 500, "h": 12, "op": 0}, {"name": "TeesCAES", "mw": 50, "h": 30, "op": 0}, {"name": "Long Stratton", "mw": 400, "h": 16, "op": 0}, {"name": "Ore Energy", "mw": 100, "h": 100, "op": 0}], "req": [{"k": "Fleet 2025", "v": 0.1}, {"k": "German median", "v": 170}, {"k": "Extreme event", "v": 351}]};
 const DARK = localStorage.getItem('imb-theme')==='dark';
 document.documentElement.dataset.theme = DARK?'dark':'light';
 const T = DARK
-  ? {ink:'#eef4f8', muted:'#8fa8b8', hair:'#1c3543', surface:'#132630', main:'#0073a7', accent:'#f3913a', third:'#0b7c7f', neutral:'#c3ccd4'}
-  : {ink:'#0f172a', muted:'#5b666d', hair:'#e3e3dd', surface:'#ffffff', main:'#0073a7', accent:'#f3913a', third:'#0b7c7f', neutral:'#c3ccd4'};
-const UNUSED = {ink:'#eef4f8', muted:'#8fa8b8', hair:'#1c3543', surface:'#132630',
-           main:'#0073a7', accent:'#f3913a', third:'#0b7c7f', neutral:'#c3ccd4'};
-const FONT = 'Figtree, system-ui, sans-serif';
+ ? {ink:'#eef4f8', muted:'#8fa8b8', hair:'#1c3543', main:'#0073a7', accent:'#f3913a', third:'#0b7c7f', neutral:'#c3ccd4'}
+ : {ink:'#0f172a', muted:'#5b666d', hair:'#e3e3dd', main:'#0073a7', accent:'#f3913a', third:'#0b7c7f', neutral:'#c3ccd4'};
+const FONT='Figtree, system-ui, sans-serif';
+const base={backgroundColor:'transparent',textStyle:{fontFamily:FONT,color:T.muted,fontSize:12},animationDuration:900,
+  tooltip:{backgroundColor:'#fff',borderColor:T.hair,textStyle:{color:T.ink,fontSize:12}}};
+function draw(id,opt){const el=document.getElementById(id); if(!el) return;
+  const c=echarts.init(el,null,{renderer:'canvas'}); c.setOption(Object.assign({},base,opt));
+  new ResizeObserver(()=>requestAnimationFrame(()=>c.resize())).observe(el);
+  document.fonts.ready.then(()=>c.resize());}
 
-function base(){return {
-  backgroundColor:'transparent',
-  textStyle:{fontFamily:FONT, color:T.muted, fontSize:12},
-  animationDuration:900,
-  tooltip:{trigger:'axis', backgroundColor:'#0b1a26', borderColor:T.hair,
-           textStyle:{color:T.ink, fontSize:12}, axisPointer:{lineStyle:{color:T.muted, width:1}}}
-};}
+draw('f1',{
+  grid:{left:64,right:26,top:40,bottom:46},
+  legend:{bottom:0,left:0,itemWidth:10,itemHeight:10,textStyle:{color:T.muted,fontSize:11.5}},
+  xAxis:{type:'category',data:['48 hours','1 week','2 weeks'],axisLabel:{color:T.muted,fontSize:12},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
+  yAxis:{type:'value',max:11,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+  series:[{name:'Onshore wind droughts',type:'line',data:D.drought.map(x=>x.n),symbolSize:9,
+    lineStyle:{width:1.8,color:T.main},itemStyle:{color:T.main},
+    label:{show:true,position:'top',formatter:'{c}',color:T.ink,fontSize:12,fontWeight:600},
+    endLabel:{show:false}}]
+});
 
-function measure(text, size){
-  const cv = document.createElement('canvas').getContext('2d');
-  cv.font = '400 '+size+'px '+FONT;
-  return cv.measureText(text).width;
-}
-
-function unit(chart, spec){
-  const g = chart.getModel().getComponent('grid', spec.g);
-  const r = g.coordinateSystem.getRect();
-  const el = document.createElement('div');
-  el.textContent = spec.t;
-  el.style.cssText = 'position:absolute;font:600 10.5px '+FONT+';color:'+T.muted+';pointer-events:none';
-  el.style.top = Math.round(r.y - 22) + 'px';
-  let left = r.x;
-  try {
-    const ax = chart.getModel().getComponent(spec.y ? 'yAxis' : 'xAxis', spec.g);
-    const labels = ax.axis.getViewLabels();
-    const pick = spec.y
-      ? labels.reduce((a,b)=> (b.tickValue < a.tickValue ? b : a)).formattedLabel
-      : labels[0].formattedLabel;
-    const w = measure(String(pick), 12);
-    left = spec.y ? (r.x - w - 8) : (r.x - w/2);
-  } catch(e){}
-  el.style.left = Math.round(left) + 'px';
-  el.dataset.unit = spec.t;
-  chart.getDom().appendChild(el);
-}
-
-function alignToTicks(chart, el){
-  const cv = chart.getDom().querySelector('canvas');
-  if(!cv) return;
-  const dpr = cv.width / chart.getDom().clientWidth;
-  const ctx = cv.getContext('2d');
-  const H = cv.height, W = cv.width;
-  let bg = null;
-  try { bg = ctx.getImageData(W-3, 3, 1, 1).data; } catch(e) { return; }
-  const y0 = Math.max(0, H - Math.round(26*dpr));
-  let best = null;
-  try {
-    const img = ctx.getImageData(0, y0, W, H-y0).data;
-    for (let x=0; x<W && best===null; x++){
-      for (let y=0; y<(H-y0); y++){
-        const i = (y*W + x)*4;
-        const d = Math.abs(img[i]-bg[0]) + Math.abs(img[i+1]-bg[1]) + Math.abs(img[i+2]-bg[2]);
-        if (d > 90) { best = x; break; }
-      }
-    }
-  } catch(e){ return; }
-  if (best !== null) el.style.left = Math.round(best/dpr) + 'px';
-}
-
-function place(chart, units){
-  const dom = chart.getDom();
-  dom.querySelectorAll('[data-unit]').forEach(n=>n.remove());
-  units.forEach(u=>unit(chart, u));
-}
-
-function wireTheme(){
-  const b = document.getElementById('theme');
-  if(!b) return;
-  b.textContent = DARK ? '☀' : '☾';
-  b.onclick = ()=>{ localStorage.setItem('imb-theme', DARK?'light':'dark'); location.reload(); };
-}
-
-function draw(id, opt, units){
-  const dom = document.getElementById(id);
-  if(!dom) return;
-  dom.style.position = 'relative';
-  const c = echarts.init(dom, null, {renderer:'canvas'});
-  c.setOption(Object.assign(base(), opt));
-  place(c, units);
-  new ResizeObserver(()=>requestAnimationFrame(()=>{c.resize(); place(c, units);})).observe(dom);
-  document.fonts.ready.then(()=>{c.resize(); place(c, units);});
-  [400, 1200, 2400].forEach(t=>setTimeout(()=>{c.resize(); place(c, units);}, t));
-}
-
-
-/* 01 two panels: wind error, then price */
-draw('f1', {
-  grid:[{left:64,right:26,top:36,height:82},{left:64,right:26,top:148,bottom:26}],
-  xAxis:[{type:'category',gridIndex:0,data:D.labels,boundaryGap:false,axisLabel:{show:false},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
-         {type:'category',gridIndex:1,data:D.labels,boundaryGap:false,
-          axisLabel:{color:T.muted,fontSize:12,interval:11},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}}],
-  yAxis:[{type:'value',gridIndex:0,name:'',axisLabel:{color:T.muted,fontSize:12,formatter:v=>v/1000+' GW'},
-          splitLine:{show:false},axisLine:{show:false},min:-7000,max:1000},
-         {type:'value',gridIndex:1,axisLabel:{color:T.muted,fontSize:12,formatter:v=>v>=1000?(v/1000)+'k':v},
-          splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false},min:0}],
+draw('f2',{
+  grid:{left:64,right:96,top:40,bottom:34},
+  xAxis:{type:'category',data:D.price.map(x=>x.gw+' GW'),axisLabel:{color:T.muted,fontSize:12},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
+  yAxis:{type:'value',min:0,max:1050,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
   series:[
-    {name:'Forecast error',type:'line',xAxisIndex:0,yAxisIndex:0,data:D.err,symbol:'none',lineStyle:{width:1.8,color:T.main},
-     areaStyle:{color:'rgba(0,115,167,.22)'}},
-    {name:'Imbalance price',type:'line',xAxisIndex:1,yAxisIndex:1,data:D.price,symbol:'none',lineStyle:{width:1.8,color:T.accent},
-     markPoint:{symbol:'circle',symbolSize:7,data:[{coord:['14:15',14483],itemStyle:{color:T.accent}}],
-       label:{show:true,formatter:'14,483',position:'left',color:T.ink,fontSize:11.5,fontWeight:600}}}
-  ]
-}, [{g:0,t:'GW',y:true},{g:1,t:'EUR/MWh',y:true}]);
+    {name:'Record quarter-hour',type:'line',data:D.price.map(x=>x.record),symbolSize:8,lineStyle:{width:1.8,color:T.accent},itemStyle:{color:T.accent},
+     label:{show:true,position:'top',formatter:'{c}',color:T.ink,fontSize:11.5,fontWeight:600},
+     endLabel:{show:true,formatter:'record',color:T.accent,fontSize:11.5,fontWeight:600}},
+    {name:'Scarcity event peak',type:'line',data:D.price.map(x=>x.peak),symbolSize:8,lineStyle:{width:1.8,color:T.main},itemStyle:{color:T.main},
+     label:{show:true,position:'bottom',formatter:'{c}',color:T.ink,fontSize:11.5,fontWeight:600},
+     endLabel:{show:true,formatter:'event peak',color:T.main,fontSize:11.5,fontWeight:600}}]
+});
 
-/* 02 scatter */
-draw('f2', {
-  grid:{left:64,right:26,top:36,bottom:50},
-  xAxis:{type:'value',axisLabel:{color:T.muted,fontSize:12,formatter:v=>v/1000+' GW'},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false},min:-7000,max:500},
-  yAxis:{type:'value',axisLabel:{color:T.muted,fontSize:12,formatter:v=>v>=1000?(v/1000)+'k':v},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
-  series:[{type:'scatter',symbolSize:7,itemStyle:{color:T.neutral},
-    data:D.err.map((e,i)=>[e,D.price[i]]),
-    markPoint:{symbolSize:9,data:[
-      {coord:[-1283,14483],itemStyle:{color:T.accent},label:{show:true,formatter:'14:15',position:'top',color:T.ink,fontSize:11.5,fontWeight:600}},
-      {coord:[-6207,193],itemStyle:{color:T.main},label:{show:true,formatter:'23:15',position:'right',color:T.ink,fontSize:11.5,fontWeight:600}}]}}]
-}, [{g:0,t:'Imbalance price',y:true}]);
-
-/* 03 benchmark dot plot */
-draw('f3', {
-  grid:{left:150,right:60,top:36,bottom:34},
-  xAxis:{type:'value',max:65,axisLabel:{color:T.muted,fontSize:12,formatter:'{value}%'},splitLine:{show:false},axisLine:{show:false}},
-  yAxis:{type:'category',data:['Spain','Italy','Portugal','DE, PL, GR','Greece + Egypt','Baltics (2025)'],
-    axisLabel:{color:T.ink,fontSize:12,width:150,overflow:'break',lineHeight:13},axisLine:{show:false},axisTick:{show:false}},
-  series:[{type:'scatter',symbolSize:13,itemStyle:{color:T.main},
-    data:[4.3,8,10,14,22,50],
-    label:{show:true,position:'right',distance:8,formatter:p=>p.value+'%',color:T.ink,fontSize:12.5,fontWeight:600},
-    markLine:{silent:true,symbol:'none',lineStyle:{color:T.accent,width:1.8,type:'dashed'},
-      data:[{xAxis:15,label:{formatter:'15% target',color:T.accent,fontSize:12,position:'end'}}]}}]
-}, [{g:0,t:'per cent',y:true}]);
-
-/* 04 storage trajectory */
-draw('f4', {
-  grid:{left:64,right:96,top:36,bottom:34},
-  xAxis:{type:'category',data:['2025','2026','2027','2028','2029','2030'],axisLabel:{color:T.muted,fontSize:12},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
-  yAxis:{type:'value',min:0,max:650,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+draw('f3',{
+  grid:{left:64,right:26,top:40,bottom:50},
+  legend:{bottom:0,left:0,itemWidth:10,itemHeight:10,textStyle:{color:T.muted,fontSize:11.5}},
+  xAxis:{type:'value',min:0,max:110,axisLabel:{color:T.muted,fontSize:12,formatter:'{value} h'},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+  yAxis:{type:'value',min:0,max:1000,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
   series:[
-    {name:'Projected fleet',type:'line',smooth:true,symbol:'none',data:[100,160,235,310,390,470],
-     lineStyle:{width:1.8,color:T.main},areaStyle:{color:'rgba(0,115,167,.20)'},
-     endLabel:{show:true,formatter:'470',color:T.ink,fontSize:12,fontWeight:600,distance:8}},
-    {name:'Requirement',type:'line',symbol:'none',data:[600,600,600,600,600,600],
-     lineStyle:{width:1.8,color:T.accent,type:'dashed'},
-     endLabel:{show:true,formatter:'600',color:T.accent,fontSize:12,fontWeight:600,distance:8}}
-  ]
-}, [{g:0,t:'GWh',y:true}]);
+    {name:'Operating',type:'scatter',data:D.projects.filter(p=>p.op).map(p=>[p.h,p.mw,p.name]),symbolSize:11,itemStyle:{color:T.main},
+     label:{show:true,formatter:p=>p.data[2],position:'right',color:T.muted,fontSize:11}},
+    {name:'Pipeline',type:'scatter',data:D.projects.filter(p=>!p.op).map(p=>[p.h,p.mw,p.name]),symbolSize:11,itemStyle:{color:T.neutral},
+     label:{show:true,formatter:p=>p.data[2],position:'right',color:T.muted,fontSize:11}}]
+});
 
-/* 05 value pool */
-draw('f5', {
-  grid:{left:64,right:96,top:36,bottom:34},
-  xAxis:{type:'category',data:['2024','2027','2030','2032'],axisLabel:{color:T.muted,fontSize:12},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
-  yAxis:{type:'value',min:0,max:13,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
-  series:[
-    {name:'Commercial and industrial',type:'line',stack:'v',smooth:true,symbol:'none',data:[2.7,5.4,8.0,7.2],
-     lineStyle:{width:1.8,color:T.main},areaStyle:{color:'rgba(0,115,167,.28)'},
-     endLabel:{show:true,formatter:'7.2',color:T.ink,fontSize:12,fontWeight:600}},
-    {name:'Residential and fees',type:'line',stack:'v',smooth:true,symbol:'none',data:[1.3,2.6,4.0,3.6],
-     lineStyle:{width:1.8,color:T.third},areaStyle:{color:'rgba(11,124,127,.26)'},
-     endLabel:{show:true,formatter:'10.8',color:T.ink,fontSize:12,fontWeight:600}}
-  ]
-}, [{g:0,t:'EUR billion',y:true}]);
+draw('f4',{
+  grid:{left:96,right:60,top:40,bottom:34},
+  xAxis:{type:'value',max:400,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+  yAxis:{type:'category',data:D.req.map(x=>x.k),axisLabel:{color:T.ink,fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+  series:[{type:'bar',data:[{value:0.1,itemStyle:{color:T.main}},{value:170,itemStyle:{color:T.main}},{value:351,itemStyle:{color:T.accent}}],
+    barWidth:22,label:{show:true,position:'right',formatter:p=>p.value+' TWh',color:T.ink,fontSize:12,fontWeight:600}}]
+});
 
-wireTheme();
-
+(function(){const b=document.getElementById('theme'); if(!b) return;
+  b.textContent = DARK?'\u2600':'\u263e';
+  b.onclick=()=>{localStorage.setItem('imb-theme', DARK?'light':'dark'); location.reload();};})();
 </script>
-</body>
-</html>
+</body></html>

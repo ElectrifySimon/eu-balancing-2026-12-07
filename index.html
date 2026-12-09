@@ -97,7 +97,14 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
 .nav{display:flex;align-items:center;gap:8px}
 
-/* tabs */
+/* tabs, DashElectrify chrome */
+.tabs{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 24px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+  font:inherit;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;min-height:42px;padding:0 1px 12px;
+  border-radius:0;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tabs button:hover{color:var(--ink)}
+.tabs button svg{width:15px;height:15px;flex:none;opacity:.9}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 22px}
 .tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0;margin-right:24px;font:inherit;
   font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:0}
@@ -117,22 +124,15 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 <section class="hero"><div class="wrap">
   <h1>Imbalance Event Dashboard</h1>
   <p class="standfirst">Germany's unscheduled megawatt-hour cost 20 times its planned one on 7 December, and four systems printed their peaks within five hours of each other.</p>
-  <div class="kpis">
-    <div class="kpi"><b>15,000</b><span>NL imbalance peak EUR/MWh, 17:15</span></div>
-    <div class="kpi"><b>14,483</b><span>DE imbalance peak EUR/MWh, 14:30</span></div>
-    <div class="kpi"><b>14,400</b><span>BE imbalance peak EUR/MWh, 16:15</span></div>
-    <div class="kpi"><b>720</b><span>DE day-ahead peak EUR/MWh, 08:15</span></div>
-    <div class="kpi"><b>1,169</b><span>BESS arbitrage revenue, EUR/MW-day</span></div>
-  </div>
 </div></section>
 
 <main class="wrap grid">
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
-    <button role="tab" data-tab="event" aria-selected="true">Event</button>
-    <button role="tab" data-tab="reserves" aria-selected="false">Reserves</button>
-    <button role="tab" data-tab="system" aria-selected="false">System</button>
-    <button role="tab" data-tab="year" aria-selected="false">Year</button>
+    <button role="tab" data-tab="event" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>Event</button>
+    <button role="tab" data-tab="reserves" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Reserves</button>
+    <button role="tab" data-tab="system" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V9l6-5 6 5v12M9 21v-5h6v5"/></svg>System</button>
+    <button role="tab" data-tab="year" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Year</button>
   </nav>
 
 

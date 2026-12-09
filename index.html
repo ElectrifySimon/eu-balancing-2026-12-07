@@ -107,11 +107,10 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <p class="eyebrow">European balancing event &middot; chart dashboard</p>
   <h1>7 December 2026: a 20x gap between settlement and day-ahead</h1>
   <p>Records fell in the Netherlands, Belgium, Germany and France within five hours of each other. The Netherlands touched its 15,000 EUR/MWh ceiling. The auction, the trade floor, the reserve stack and the forecast error each tell a different part of the same afternoon.</p>
   <div class="kpis">
-    <div class="kpi"><b>15,000</b><span>NL imbalance price cap, hit at 17:15</span></div>
+    <div class="kpi"><b>15,000</b><span>NL imbalance peak EUR/MWh, 17:15</span></div>
     <div class="kpi"><b>14,483</b><span>DE imbalance peak EUR/MWh, 14:30</span></div>
     <div class="kpi"><b>14,400</b><span>BE imbalance peak EUR/MWh, 16:15</span></div>
     <div class="kpi"><b>720</b><span>DE day-ahead peak EUR/MWh, 08:15</span></div>
@@ -124,7 +123,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   <h2 class="section-band">Four rulebooks, one afternoon: settlement ran 20x the auction by 14:30</h2>
 
   <div class="card wide">
-    <p class="kicker">Chart 01 &middot; imbalance prices</p>
     <h3>The Netherlands hit the 15,000 cap while France settled at 8,186</h3>
     <p class="sub">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
     <div id="c1" class="chart"></div>
@@ -133,7 +131,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 02 &middot; day-ahead</p>
     <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
     <p class="sub">EUR/MWh, 96 quarter-hours</p>
     <div id="c2" class="chart"></div>
@@ -142,7 +139,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 03 &middot; intraday</p>
     <h3>Intraday trades reached 842 EUR/MWh, above every auction hour</h3>
     <p class="sub">EUR/MWh, four observations per quarter-hour</p>
     <div id="c3" class="chart"></div>
@@ -151,7 +147,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 04 &middot; spot</p>
     <h3>Germany settled at 14,483 EUR/MWh while the auction held 345</h3>
     <p class="sub">EUR/MWh, Germany, 96 quarter-hours</p>
     <div id="c4" class="chart"></div>
@@ -160,7 +155,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 05 &middot; spreads</p>
     <h3>Belgium held the tightest monthly spread, 179 EUR/MWh in October</h3>
     <p class="sub">EUR/MWh, mean of daily max minus min, Jan to Nov 2026</p>
     <div id="c5" class="chart"></div>
@@ -168,7 +162,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 06 &middot; negative prices</p>
     <h3>Spain ran 212.8 negative hours in February, against 111 in Belgium</h3>
     <p class="sub">Hours at or below zero, per month, Jan to Nov 2026</p>
     <div id="c6" class="chart"></div>
@@ -177,16 +170,14 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 07 &middot; battery arbitrage</p>
     <h3>The battery charged at 237 EUR/MWh and sold at 842</h3>
     <p class="sub">EUR/MWh, hourly, with charge and discharge marks</p>
     <div id="c7" class="chart"></div>
     <p class="src">Source: energy-charts, Fraunhofer ISE, day-ahead prices</p>
-    <p class="note">Note: Arbitrage only; the reserve leg appears in chart 12.</p>
+    <p class="note">Note: Arbitrage only; the reserve leg appears in the activation chart.</p>
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 08 &middot; generation mix</p>
     <h3>Fossil carried 36 GW at noon against 6.5 GW of solar</h3>
     <p class="sub">GW by fuel, 13:00 Berlin</p>
     <div id="c8" class="chart"></div>
@@ -194,7 +185,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 09 &middot; carbon intensity</p>
     <h3>Germany emitted 314 gCO2/kWh, seven times France's 44</h3>
     <p class="sub">gCO2/kWh, daily mean by fuel contribution</p>
     <div id="c9" class="chart"></div>
@@ -203,7 +193,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <p class="kicker">Chart 10 &middot; load</p>
     <h3>Load peaked at 82.3 GW at 17:00, 27.4 GW above the day's floor</h3>
     <p class="sub">MW, hourly, Germany</p>
     <div id="c10" class="chart"></div>
@@ -211,7 +200,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card wide">
-    <p class="kicker">Chart 11 &middot; forecast error</p>
     <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
     <p class="sub">MW, forecast against actual, Germany</p>
     <div id="c11" class="chart"></div>
@@ -220,7 +208,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card wide">
-    <p class="kicker">Chart 12 &middot; activation price</p>
     <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
     <p class="sub">EUR/MWh, 15-minute, German control areas</p>
     <div id="c12" class="chart"></div>
@@ -229,7 +216,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card wide">
-    <p class="kicker">Chart 13 &middot; short position</p>
     <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
     <p class="sub">EUR per quarter-hour, 100 MW held short</p>
     <div id="c13" class="chart"></div>

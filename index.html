@@ -96,6 +96,14 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
  border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
 .nav{display:flex;align-items:center;gap:8px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 22px}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;font:inherit;
+  font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:0}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.tabs button .n{font-size:10.5px;opacity:.6;margin-left:6px;letter-spacing:0}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -108,17 +116,25 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 
 <section class="hero"><div class="wrap">
   <h1>Imbalance Event Dashboard</h1>
-  <p class="standfirst">Settlement ran 20x the day-ahead peak on 7 December, and four countries touched their ceilings within five hours of each other.</p>
+  <p class="standfirst">Germany's unscheduled megawatt-hour cost 20 times its planned one on 7 December, and four systems printed their peaks within five hours of each other.</p>
   <div class="kpis">
     <div class="kpi"><b>15,000</b><span>NL imbalance peak EUR/MWh, 17:15</span></div>
     <div class="kpi"><b>14,483</b><span>DE imbalance peak EUR/MWh, 14:30</span></div>
     <div class="kpi"><b>14,400</b><span>BE imbalance peak EUR/MWh, 16:15</span></div>
     <div class="kpi"><b>720</b><span>DE day-ahead peak EUR/MWh, 08:15</span></div>
-    <div class="kpi"><b>1,170</b><span>BESS arbitrage revenue, EUR/MW-day</span></div>
+    <div class="kpi"><b>1,169</b><span>BESS arbitrage revenue, EUR/MW-day</span></div>
   </div>
 </div></section>
 
 <main class="wrap grid">
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" data-tab="event" aria-selected="true">Event</button>
+    <button role="tab" data-tab="reserves" aria-selected="false">Reserves</button>
+    <button role="tab" data-tab="system" aria-selected="false">System</button>
+    <button role="tab" data-tab="year" aria-selected="false">Year</button>
+  </nav>
+
 
   <h2 class="section-band">Four rulebooks turned a 720 morning into a 14,483 afternoon</h2>
 
@@ -394,6 +410,30 @@ mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,
   apply(t0||'light');
   var b=document.getElementById('theme');
   if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
+})();
+</script>
+
+<script>
+(function(){
+  // tabs: the charts already exist at full width, so switching only toggles display and resizes
+  var MAP={event:['c1','c2','c3','c10'],reserves:['c4','c12','c13','c11'],system:['c8','c9'],year:['c5','c6','c7']};
+  Object.keys(MAP).forEach(function(k){ MAP[k].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return; var card=el.closest('.card'); if(card) card.dataset.tab=k; }); });
+  var bar=document.getElementById('tabs'); if(!bar) return;
+  function cards(){ return Array.prototype.slice.call(document.querySelectorAll('main.grid > .card')); }
+  function show(k){
+    cards().forEach(function(c){ c.style.display = (c.dataset.tab===k) ? '' : 'none'; });
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-selected', b.dataset.tab===k ? 'true' : 'false'); });
+    cards().forEach(function(c){
+      if(c.style.display==='none') return;
+      var ch=c.querySelector('.chart'); if(!ch || !window.echarts) return;
+      var inst=echarts.getInstanceByDom(ch); if(inst) inst.resize(); });
+  }
+  bar.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-tab]'); if(!b) return;
+    show(b.dataset.tab); history.replaceState(null,'','#'+b.dataset.tab); });
+  var start=(location.hash||'').replace('#',''); show(MAP[start]?start:'event');
 })();
 </script>
 </body>

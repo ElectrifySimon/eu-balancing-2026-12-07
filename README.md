@@ -36,7 +36,7 @@ The dashboard carries one claim per card: the imbalance ladder, the auction, the
 
 ## Data sources
 
-Imbalance prices and activated balancing energy prices come from the ENTSO-E Transparency Platform, document types A84 and A96. Day-ahead prices, load, generation by type, wind and solar forecasts and carbon intensity come from Energy-Charts, Fraunhofer ISE. The reference list in `sources.html` holds twenty-nine entries in APA 7th edition style.
+Imbalance prices and activated balancing energy prices come from the ENTSO-E Transparency Platform, document types A84 and A96. Day-ahead prices, load, generation by type, wind and solar forecasts and carbon intensity come from Fraunhofer ISE, Energy-Charts.info. The reference list in `sources.html` holds twenty-nine entries in APA 7th edition style.
 
 ## Local build
 

@@ -157,7 +157,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 <body>
 <header class="site-header"><div class="wrap hd">
   <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Electricity &middot; Grid &middot; Balancing &middot; 7 December 2026</div>
-  <div class="nav"><a class="cta" href="longread/index.html">Open long read</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
+  <div class="nav"><a class="navlink" href="longread/index.html">What happened</a><a class="navlink" href="solutions/index.html">Insights</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -278,6 +278,13 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   
+
+  <div class="card">
+    <h3>German wind droughts by minimum duration</h3>
+    <p class="sub">Events per year, onshore wind, relative threshold</p>
+    <div id="c14" class="chart"></div>
+    <p class="src">Source: Nature Communications (2026), Kittel &amp; Schill</p>
+  </div>
 </main>
 
 <footer class="site-foot"><div class="wrap">
@@ -452,12 +459,18 @@ mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,
   var b=document.getElementById('theme');
   if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
 })();
+mk("c14",{grid:{left:64,right:30,top:26,bottom:44},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(1)+" events/year"}),
+  xAxis:{type:"category",data:["48 hours","1 week","2 weeks"],axisLabel:{fontSize:12},axisTick:{show:false}},
+  yAxis:{type:"value",max:11,axisLabel:{fontSize:12}},
+  series:[{type:"bar",data:[9.8,5.2,3.1],barWidth:34,itemStyle:{borderRadius:[3,3,0,0]},
+    label:{show:true,position:"top",formatter:"{c}",fontSize:12,fontWeight:600}}]});
+
 </script>
 
 <script>
 (function(){
   // tabs: the charts already exist at full width, so switching only toggles display and resizes
-  var MAP={event:['c1','c2','c3','c10'],reserves:['c4','c12','c13','c11'],system:['c8','c9'],year:['c5','c6','c7']};
+  var MAP={event:['c1','c2','c3','c10'],reserves:['c4','c12','c13','c11'],system:['c8','c9'],year:['c5','c6','c7','c14']};
   Object.keys(MAP).forEach(function(k){ MAP[k].forEach(function(id){
     var el=document.getElementById(id); if(!el) return; var card=el.closest('.card'); if(card) card.dataset.tab=k; }); });
   var bar=document.getElementById('tabs'); if(!bar) return;

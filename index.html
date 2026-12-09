@@ -166,15 +166,20 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 .hero-mark svg{width:76px;height:76px;stroke:currentColor;fill:none;stroke-width:1.1}
 @media(max-width:760px){.hero-mark{display:none}}
 </style>
+<style id="site-chrome">
+.eyebrow{display:inline-block;font:600 11.5px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0073a7;margin:0 0 14px}
+.hero .eyebrow{color:#8ec9e8}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#dbe2e6);color:var(--muted,#5b666d);background:transparent;margin-left:6px}
+.ibtn svg{width:16px;height:16px}
+.ibtn:hover{color:#0073a7;border-color:#0073a7}
+.ibtn.on{background:#0073a7;border-color:#0073a7;color:#fff}
+</style>
 </head>
 <body>
-<header class="site-header"><div class="wrap hd">
-  <div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg> Grid &middot; Balancing &middot; 7 December 2026 event</div>
-  <div class="nav"><a class="navlink cta" href="longread/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>What happened</a><a class="navlink cta" href="solutions/index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>Insights</a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div>
-</div></header>
+<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn" href="longread/index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="solutions/index.html" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></a><a class="ibtn" href="index.html" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn" href="sources.html" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header>
 
 <section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap">
-  <h1>Imbalance Event Dashboard</h1>
+  <p class="eyebrow">Dashboard</p><h1>Imbalance Event Dashboard</h1>
   <p class="standfirst">Germany's unscheduled megawatt-hour cost 20 times its planned one on 7 December, and four systems printed their peaks within five hours of each other.</p>
 </div></section>
 
@@ -302,7 +307,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 
 <footer class="site-foot"><div class="wrap">
   <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
-  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="sources.html">References, APA 7th edition</a>.</p>
+  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../sources.html">References, APA 7th edition</a>.</p>
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 </div></footer>
 

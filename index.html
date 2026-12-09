@@ -237,7 +237,7 @@ mk("c3",{grid:{left:58,right:22,top:20,bottom:56},legend:{bottom:0,left:0,itemWi
   yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
   series:[
     {name:"Trade range (min-max)",type:"line",data:P.intraMin,showSymbol:false,lineStyle:{width:0,color:"#94a7b8"},stack:"band",areaStyle:{color:"rgba(0,0,0,0)"},itemStyle:{color:"#94a7b8"}},
-    {name:"_band",type:"line",data:P.intraMax.map((v,i)=>v-P.intraMin[i]),showSymbol:false,stack:"band",
+    {name:"_band",type:"line",tooltip:{show:false},legendHoverLink:false,data:P.intraMax.map((v,i)=>v-P.intraMin[i]),showSymbol:false,stack:"band",
      lineStyle:{width:0},itemStyle:{color:"#c6d4e0"},areaStyle:{color:"rgba(150,170,190,.35)"}},
     {name:"Day-ahead auction",type:"line",data:P.intraDA,showSymbol:false,lineStyle:{width:2,color:ZC.DE,type:"dashed"},itemStyle:{color:ZC.DE}}]});
 // 4 spot vs imbalance

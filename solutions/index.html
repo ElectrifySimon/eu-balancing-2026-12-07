@@ -236,13 +236,13 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-body">
       <h2>The cheapest rung has no hours at all</h2>
       <p class="act-lead">Demand that moves is flexibility with zero discharge time, and it is the only kind that needs no capital project. A UK trial steered 43 heat pumps for four hours across 30 events and cut half-hourly consumption by 32% on average, 74% at the sharpest event, with 9% of events opted out early and 81% of households reporting comfort afterwards.</p>
-      <p>The market pays for it accordingly. In Britain's Demand Flexibility Service, live events cleared at an average of GBP 4,559 per MWh, against GBP 3,000 in tests, because a megawatt that arrives in an hour is worth more than one that has to be built.</p>
-      <p>The commercial pool triples from EUR 4 billion in 2024 to EUR 12 billion in 2030, split EUR 8 billion of commercial and industrial load against EUR 4 billion of residential and aggregator fees. The same analysis warns the pool may shrink after 2030 as battery investment oversupplies it, which favours the lever with no capital at risk.</p>
+      <p>The price effect is modelled, and it is large where the load is. Thirty gigawatts of demand response, 5% of European peak load, cuts the average price across the 50 highest hours by 120 EUR/MWh in France, 41 in Belgium, 20 in Britain and 9.5 in Germany, with the effect largest in markets whose peaks are set by flexible load rather than by fuel.</p>
+      <p>Those are winter 2022/23 prices, so the absolute reductions carry crisis-era fuel costs. The commercial pool it belongs to triples from EUR 4 billion in 2024 to EUR 12 billion in 2030, EUR 8 billion of it industrial and commercial load.</p>
       <figure><div class="fig-card">
-        <h3>The flexibility pool triples to EUR 12 billion by 2030</h3>
-        <p class="unit">Flexibility value pool (EUR billion), commercial against residential</p>
+        <h3>Thirty gigawatts of demand response cuts France's top hours by 120 EUR/MWh</h3>
+        <p class="unit">Price reduction across the 50 highest hours (EUR/MWh), winter 2022/23</p>
         <div id="f5" class="chart"></div>
-        <p class="src">Source: McKinsey (2025), energy flexibility opportunity</p>
+        <p class="src">Source: Compass Lexecon (2025), demand response benefits study for DR4EU</p>
       </div></figure>
       </div>
     </div>
@@ -261,7 +261,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 </div></footer>
 <script>
-const D = {"drought": [{"d": 48, "n": 9.8}, {"d": 168, "n": 5.2}, {"d": 336, "n": 3.1}], "price": [{"gw": 0, "peak": 653, "record": 994}, {"gw": 2, "peak": 439, "record": 660}, {"gw": 5, "peak": 400, "record": 610}, {"gw": 20, "peak": 343, "record": 520}], "projects": [{"name": "Pillswood", "mw": 98, "h": 2, "op": 1}, {"name": "Vilvoorde", "mw": 200, "h": 4, "op": 1}, {"name": "Ottana", "mw": 20, "h": 10, "op": 1}, {"name": "Kruonis", "mw": 900, "h": 12, "op": 1}, {"name": "Pornainen", "mw": 1, "h": 100, "op": 1}, {"name": "Sundon", "mw": 500, "h": 8, "op": 0}, {"name": "East Claydon", "mw": 500, "h": 12, "op": 0}, {"name": "TeesCAES", "mw": 50, "h": 30, "op": 0}, {"name": "Long Stratton", "mw": 400, "h": 16, "op": 0}, {"name": "Ore Energy", "mw": 100, "h": 100, "op": 0}], "req": [{"k": "Fleet 2025", "v": 0.1}, {"k": "German median", "v": 170}, {"k": "Extreme event", "v": 351}]};
+const D = {"drought": [{"d": 48, "n": 9.8}, {"d": 168, "n": 5.2}, {"d": 336, "n": 3.1}], "price": [{"gw": 0, "peak": 653, "record": 994}, {"gw": 2, "peak": 439, "record": 660}, {"gw": 5, "peak": 400, "record": 610}, {"gw": 20, "peak": 343, "record": 520}], "projects": [{"name": "Pillswood", "mw": 98, "h": 2, "op": 1}, {"name": "Vilvoorde", "mw": 200, "h": 4, "op": 1}, {"name": "Ottana", "mw": 20, "h": 10, "op": 1}, {"name": "Kruonis", "mw": 900, "h": 12, "op": 1}, {"name": "Pornainen", "mw": 1, "h": 100, "op": 1}, {"name": "Sundon", "mw": 500, "h": 8, "op": 0}, {"name": "East Claydon", "mw": 500, "h": 12, "op": 0}, {"name": "TeesCAES", "mw": 50, "h": 30, "op": 0}, {"name": "Long Stratton", "mw": 400, "h": 16, "op": 0}, {"name": "Ore Energy", "mw": 100, "h": 100, "op": 0}], "dr": [{"k": "France", "v": 120.0}, {"k": "Belgium", "v": 41.4}, {"k": "Britain", "v": 20.1}, {"k": "Poland", "v": 15.5}, {"k": "Netherlands", "v": 10.0}, {"k": "Germany", "v": 9.5}, {"k": "Italy", "v": 8.0}, {"k": "Spain", "v": 5.3}], "req": [{"k": "Fleet 2025", "v": 0.1}, {"k": "German median", "v": 170}, {"k": "Extreme event", "v": 351}]};
 const DARK = localStorage.getItem('imb-theme')==='dark';
 document.documentElement.dataset.theme = DARK?'dark':'light';
 const T = DARK
@@ -320,15 +320,11 @@ draw('f4',{
 });
 
 draw('f5',{
-  grid:{left:64,right:26,top:40,bottom:46},
-  legend:{bottom:0,left:0,itemWidth:10,itemHeight:10,textStyle:{color:T.muted,fontSize:11.5}},
-  xAxis:{type:'category',data:['2024','2027','2030','2032'],axisLabel:{color:T.muted,fontSize:12},axisLine:{lineStyle:{color:T.hair}},axisTick:{show:false}},
-  yAxis:{type:'value',max:13,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
-  series:[
-    {name:'Commercial and industrial',type:'bar',stack:'v',data:[2.7,5.4,8.0,7.2],itemStyle:{color:T.main},barWidth:26,
-     label:{show:true,position:'inside',formatter:p=>p.value,color:'#fff',fontSize:11.5}},
-    {name:'Residential and fees',type:'bar',stack:'v',data:[1.3,2.6,4.0,3.6],itemStyle:{color:T.third},barWidth:26,
-     label:{show:true,position:'top',formatter:p=>p.value,color:T.ink,fontSize:11.5,fontWeight:600}}]
+  grid:{left:64,right:74,top:26,bottom:36},
+  xAxis:{type:'value',max:130,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+  yAxis:{type:'category',data:D.dr.map(x=>x.k),axisLabel:{color:T.ink,fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+  series:[{type:'bar',data:D.dr.map((x,i)=>({value:x.v,itemStyle:{color:i===0?T.accent:T.main}})),barWidth:15,
+    label:{show:true,position:'right',formatter:p=>p.value,color:T.ink,fontSize:11.5,fontWeight:600}}]
 });
 
 (function(){const b=document.getElementById('theme'); if(!b) return;

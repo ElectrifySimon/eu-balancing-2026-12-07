@@ -247,6 +247,34 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       </div>
     </div>
   </section>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">06</div></div>
+      <div class="act-body">
+      <h2>There was nothing to import because five countries peaked together</h2>
+      <p class="act-lead">The record quarter-hour was not a German failure of generation alone. In the same fifteen minutes the Netherlands cleared 925 EUR/MWh, Poland 942, Czechia 937 and Austria 892, which is what a fully used border looks like: every neighbour was short at once.</p>
+      <p>Interconnection is the cheapest hour of flexibility there is, when the neighbour has energy to spare. It fails exactly when the weather is continental, and a wind drought in Germany is a wind drought in Poland.</p>
+      <p>The build rate matters for the next event. Germany, Poland and Greece are each projected to hold less than 15% of their domestic generation in import capacity by 2030, against 4.3% in Spain and 10% in Portugal. The Baltic states reach 40 to 60% this decade after disconnecting from Russia.</p>
+      <figure><div class="fig-card">
+        <h3>Five countries cleared above 890 EUR/MWh in the same quarter-hour</h3>
+        <p class="unit">Day-ahead price in the most expensive quarter-hour (EUR/MWh), 16:45 to 17:00</p>
+        <div id="f6" class="chart"></div>
+        <p class="src">Source: Montel (2026), German day-ahead market analysis</p>
+      </div></figure>
+      </div>
+    </div>
+  </section>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">07</div></div>
+      <div class="act-body">
+      <h2>The market pays for the first day and nothing after it</h2>
+      <p class="act-lead">A four-hour battery earns its money from the daily spread, which is why 100 GWh of it exists and why the spread compresses to 53 EUR/MWh once 20 GW is installed. Nothing in the energy-only market pays an asset to sit idle for eleven months and discharge for one week.</p>
+      <p>That is what the long-duration awards are for. Britain's cap-and-floor scheme approved 16 projects in December 2026 with first operation between 2029 and 2033. Germany has no equivalent, and its capacity mechanism is still being designed.</p>
+      <p>So the policy sequence writes itself. Price the scarcity properly, pay for the week explicitly, and remove the barriers that keep households off dynamic tariffs, which more than 70% of EU households still are. The flexibility exists. The revenue does not.</p>
+      </div>
+    </div>
+  </section>
 </main>
 <section class="closing"><div class="wrap">
   <p>The dashboard carries every chart in this long read, with its source and unit line on each card.</p>
@@ -261,7 +289,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 </div></footer>
 <script>
-const D = {"drought": [{"d": 48, "n": 9.8}, {"d": 168, "n": 5.2}, {"d": 336, "n": 3.1}], "price": [{"gw": 0, "peak": 653, "record": 994}, {"gw": 2, "peak": 439, "record": 660}, {"gw": 5, "peak": 400, "record": 610}, {"gw": 20, "peak": 343, "record": 520}], "projects": [{"name": "Pillswood", "mw": 98, "h": 2, "op": 1}, {"name": "Vilvoorde", "mw": 200, "h": 4, "op": 1}, {"name": "Ottana", "mw": 20, "h": 10, "op": 1}, {"name": "Kruonis", "mw": 900, "h": 12, "op": 1}, {"name": "Pornainen", "mw": 1, "h": 100, "op": 1}, {"name": "Sundon", "mw": 500, "h": 8, "op": 0}, {"name": "East Claydon", "mw": 500, "h": 12, "op": 0}, {"name": "TeesCAES", "mw": 50, "h": 30, "op": 0}, {"name": "Long Stratton", "mw": 400, "h": 16, "op": 0}, {"name": "Ore Energy", "mw": 100, "h": 100, "op": 0}], "dr": [{"k": "France", "v": 120.0}, {"k": "Belgium", "v": 41.4}, {"k": "Britain", "v": 20.1}, {"k": "Poland", "v": 15.5}, {"k": "Netherlands", "v": 10.0}, {"k": "Germany", "v": 9.5}, {"k": "Italy", "v": 8.0}, {"k": "Spain", "v": 5.3}], "req": [{"k": "Fleet 2025", "v": 0.1}, {"k": "German median", "v": 170}, {"k": "Extreme event", "v": 351}]};
+const D = {"drought": [{"d": 48, "n": 9.8}, {"d": 168, "n": 5.2}, {"d": 336, "n": 3.1}], "price": [{"gw": 0, "peak": 653, "record": 994}, {"gw": 2, "peak": 439, "record": 660}, {"gw": 5, "peak": 400, "record": 610}, {"gw": 20, "peak": 343, "record": 520}], "projects": [{"name": "Pillswood", "mw": 98, "h": 2, "op": 1}, {"name": "Vilvoorde", "mw": 200, "h": 4, "op": 1}, {"name": "Ottana", "mw": 20, "h": 10, "op": 1}, {"name": "Kruonis", "mw": 900, "h": 12, "op": 1}, {"name": "Pornainen", "mw": 1, "h": 100, "op": 1}, {"name": "Sundon", "mw": 500, "h": 8, "op": 0}, {"name": "East Claydon", "mw": 500, "h": 12, "op": 0}, {"name": "TeesCAES", "mw": 50, "h": 30, "op": 0}, {"name": "Long Stratton", "mw": 400, "h": 16, "op": 0}, {"name": "Ore Energy", "mw": 100, "h": 100, "op": 0}], "wires": [{"k": "Germany", "v": 994.19}, {"k": "Poland", "v": 942.0}, {"k": "Czechia", "v": 937.0}, {"k": "Netherlands", "v": 925.0}, {"k": "Austria", "v": 892.0}], "dr": [{"k": "France", "v": 120.0}, {"k": "Belgium", "v": 41.4}, {"k": "Britain", "v": 20.1}, {"k": "Poland", "v": 15.5}, {"k": "Netherlands", "v": 10.0}, {"k": "Germany", "v": 9.5}, {"k": "Italy", "v": 8.0}, {"k": "Spain", "v": 5.3}], "req": [{"k": "Fleet 2025", "v": 0.1}, {"k": "German median", "v": 170}, {"k": "Extreme event", "v": 351}]};
 const DARK = localStorage.getItem('imb-theme')==='dark';
 document.documentElement.dataset.theme = DARK?'dark':'light';
 const T = DARK
@@ -324,6 +352,14 @@ draw('f5',{
   xAxis:{type:'value',max:130,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
   yAxis:{type:'category',data:D.dr.map(x=>x.k),axisLabel:{color:T.ink,fontSize:12},axisLine:{show:false},axisTick:{show:false}},
   series:[{type:'bar',data:D.dr.map((x,i)=>({value:x.v,itemStyle:{color:i===0?T.accent:T.main}})),barWidth:15,
+    label:{show:true,position:'right',formatter:p=>p.value,color:T.ink,fontSize:11.5,fontWeight:600}}]
+});
+
+draw('f6',{
+  grid:{left:70,right:70,top:26,bottom:36},
+  xAxis:{type:'value',min:0,max:1020,axisLabel:{color:T.muted,fontSize:12},splitLine:{lineStyle:{color:T.hair,width:1}},axisLine:{show:false}},
+  yAxis:{type:'category',data:D.wires.map(x=>x.k),axisLabel:{color:T.ink,fontSize:12},axisLine:{show:false},axisTick:{show:false}},
+  series:[{type:'bar',data:D.wires.map((x,i)=>({value:x.v,itemStyle:{color:i===0?T.accent:T.main}})),barWidth:15,
     label:{show:true,position:'right',formatter:p=>p.value,color:T.ink,fontSize:11.5,fontWeight:600}}]
 });
 

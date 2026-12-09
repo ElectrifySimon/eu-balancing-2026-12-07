@@ -36,7 +36,7 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 .kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px}
 .kpi b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;color:#fff;line-height:1.1}
 .kpi span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:5px;line-height:1.35}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px 28px 10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow);padding:24px 26px 18px;min-width:0}
 .card.wide{grid-column:1 / -1}
@@ -99,7 +99,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 
 /* tabs */
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 22px}
-.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;font:inherit;
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0;margin-right:24px;font:inherit;
   font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:0}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
@@ -433,6 +433,10 @@ mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,
   bar.addEventListener('click', function(e){
     var b=e.target.closest('button[data-tab]'); if(!b) return;
     show(b.dataset.tab); history.replaceState(null,'','#'+b.dataset.tab); });
+  var CLAIMS={"event": "Four countries priced the same shortfall four ways, from 8,186 to 15,000", "reserves": "Reserve activations cost 29 times the day's median when the gap opened", "system": "Fossil plants carried 36 GW at noon while onshore wind delivered 2.5 GW", "year": "Daily gaps doubled by October, from 82 EUR/MWh in January to 192"};
+  var band=document.querySelector('.section-band');
+  function label(k){ if(band) band.textContent=CLAIMS[k]||''; }
+  var show0=show; show=function(k){ show0(k); label(k); };
   var start=(location.hash||'').replace('#',''); show(MAP[start]?start:'event');
 })();
 </script>

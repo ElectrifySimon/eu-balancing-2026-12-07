@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7 December 2026: a 20x gap between settlement and day-ahead</title>
+<title>Imbalance Event Dashboard &middot; 7 December 2026</title>
 <meta name="description" content="Settlement, day-ahead, intraday, reserve and forecast prices for the 7 December 2026 European balancing event.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,8 +107,8 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <h1>7 December 2026: a 20x gap between settlement and day-ahead</h1>
-  <p>Records fell in the Netherlands, Belgium, Germany and France within five hours of each other. The Netherlands touched its 15,000 EUR/MWh ceiling. The auction, the trade floor, the reserve stack and the forecast error each tell a different part of the same afternoon.</p>
+  <h1>Imbalance Event Dashboard</h1>
+  <p class="standfirst">Settlement ran 20x the day-ahead peak on 7 December, and four countries touched their ceilings within five hours of each other.</p>
   <div class="kpis">
     <div class="kpi"><b>15,000</b><span>NL imbalance peak EUR/MWh, 17:15</span></div>
     <div class="kpi"><b>14,483</b><span>DE imbalance peak EUR/MWh, 14:30</span></div>
@@ -131,7 +131,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
+    <h3>Auction prices peaked at 720 EUR/MWh in the morning and fell all day</h3>
     <p class="sub">EUR/MWh, 96 quarter-hours</p>
     <div id="c2" class="chart"></div>
     <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
@@ -170,7 +170,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <h3>The battery charged at 237 EUR/MWh and sold at 842</h3>
+    <h3>The battery charged at 237 EUR/MWh and earned 3.6x by evening</h3>
     <p class="sub">EUR/MWh, hourly, with charge and discharge marks</p>
     <div id="c7" class="chart"></div>
     <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
@@ -178,14 +178,14 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <h3>Fossil carried 36 GW at noon against 6.5 GW of solar</h3>
+    <h3>Fossil reached 36 GW at noon against 6.5 GW of solar</h3>
     <p class="sub">GW by fuel, 13:00 Berlin</p>
     <div id="c8" class="chart"></div>
     <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, generation by type</p>
   </div>
 
   <div class="card">
-    <h3>Germany emitted 314 gCO2/kWh, seven times France's 44</h3>
+    <h3>Germany ran at 314 gCO2/kWh, seven times France's 44</h3>
     <p class="sub">gCO2/kWh, daily mean by fuel contribution</p>
     <div id="c9" class="chart"></div>
     <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, carbon intensity</p>
@@ -193,14 +193,14 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card">
-    <h3>Load peaked at 82.3 GW at 17:00, 27.4 GW above the day's floor</h3>
+    <h3>Load climbed to 82.3 GW, 27.4 GW above the night floor</h3>
     <p class="sub">MW, hourly, Germany</p>
     <div id="c10" class="chart"></div>
     <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, load</p>
   </div>
 
   <div class="card wide">
-    <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
+    <h3>Wind fell 3.7 GW short of its forecast in the evening</h3>
     <p class="sub">MW, forecast against actual, Germany</p>
     <div id="c11" class="chart"></div>
     <p class="src">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
@@ -208,7 +208,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card wide">
-    <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
+    <h3>Activation prices reached 14,546 EUR/MWh, 29 times the median</h3>
     <p class="sub">EUR/MWh, 15-minute, German control areas</p>
     <div id="c12" class="chart"></div>
     <p class="src">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
@@ -216,7 +216,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
   </div>
 
   <div class="card wide">
-    <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
+    <h3>The 100 MW short position took 353,441 EUR in a single quarter-hour</h3>
     <p class="sub">EUR per quarter-hour, 100 MW held short</p>
     <div id="c13" class="chart"></div>
     <p class="src">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>

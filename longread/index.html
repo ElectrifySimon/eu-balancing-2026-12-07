@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 20x gap: settlement prices and the 7 December 2026 day-ahead</title>
+<title>Imbalance Event Long Read &middot; 7 December 2026</title>
 <meta name="description" content="A long read on the 7 December 2026 European imbalance event, with nine embedded figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.038em;line-height:.98;max-width:16ch;margin:0 0 22px}
 .eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 16px}
 .subtitle{color:rgba(255,255,255,.62);font-size:14.5px;margin:0 0 26px}
-.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;max-width:52ch;margin:0}
+.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;margin:0 0 0 168px;max-width:68ch}
 .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;padding:11px 16px;
   border-radius:10px;border:1px solid rgba(255,255,255,.55);color:#fff;white-space:nowrap}
@@ -54,7 +54,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .act-body{min-width:0}
 .act-body h2{font-size:clamp(25px,2.3vw,32px);font-weight:700;margin:0 0 16px;text-wrap:balance}
 .act-body p{max-width:68ch}
-.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:60ch}
+.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:68ch}
 
 figure{margin:26px 0 8px}
 .fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -113,8 +113,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
  border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
 .nav{display:flex;align-items:center;gap:8px}
-
-.between{margin:1.6rem 0 1.4rem;font-size:1.02rem;line-height:1.62;color:var(--ink-2);max-width:62ch}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -126,9 +124,8 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <h1>The 20x gap</h1>
-  <p class="subtitle">7 December 2026: settlement prices ran 20 times the day-ahead peak in Germany, and the year had been building to it.</p>
-  <p class="standfirst">Germany's day-ahead peak read 720 EUR/MWh and made the news, and two hours later its imbalance price read 14,483, a number the auction market has never printed. The gap is the story of 7 December, which unfolded as a forecast error arrived against a reserve stack already priced at its cap.</p>
+  <h1>Imbalance Event Long Read</h1>
+  <p class="standfirst">Settlement ran 20x the day-ahead peak on 7 December, and the market repriced the gap in quarter-hours rather than days.</p>
   <div class="hero-actions">
     <a class="btn btn-solid" href="../index.html">Dashboard</a>
     <a class="btn" href="../Imbalance_event_2026-12-07_charts.xlsx">Workbook</a>
@@ -142,27 +139,25 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">01</div></div>
       <div class="act-body">
-        <h2>Settlement ran 20x the day-ahead by 14:30</h2>
-        <p class="act-lead">The day-ahead market was expensive by the standard of any normal week. Germany cleared its morning ramp at 720 EUR/MWh, the Netherlands at 685, Belgium at 643 and France at 628, every peak landing between 08:00 and 09:00 Berlin time.</p>
-        <p>A number like that fills a trade press column on its own, and it did. Nothing in the auction said the afternoon would belong to the balancing desk.</p>
-        <p>Imbalance pricing then left the auction far behind. Germany reached 14,483 EUR/MWh at 14:30, twenty times its morning peak, and the Netherlands touched its 15,000 EUR/MWh ceiling at 17:15. Belgium printed 14,400 at 16:15 after a later mFRR activation, and France, which settles on a volume-weighted average, stayed lower at 8,186.</p>
-        <p>Four systems, one shared ceiling, and two prices answering different questions, which is why they can tear apart. A day-ahead price is what a planned megawatt-hour costs, while an imbalance price is what the unplanned one costs, and on 7 December the unplanned kind became the only kind left to buy.</p>
-        <figure><div class="fig-card">
+      <h2>Settlement ran 20x the day-ahead by 14:30</h2>
+      <p class="act-lead">The day-ahead market was expensive by the standard of any normal week. Germany cleared its morning ramp at 720 EUR/MWh, the Netherlands at 685, Belgium at 643 and France at 628, every peak landing between 08:00 and 09:00 Berlin time.</p>
+      <figure><div class="fig-card">
           <h3>The Netherlands hit the 15,000 cap while France settled at 8,186</h3>
         <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
           <div id="f1" class="chart"></div>
         <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices</p>
         <p class="noteline">Note: The dashed line marks the Dutch technical cap.</p>
         </div></figure>
-  <p class="between">The auction and the settlement market are not two views of one price. Day-ahead peaked at 720 in the morning ramp and fell back to 345 by the afternoon, while settlement held near zero for sixteen hours and then left the plot entirely.</p>
-        <figure><div class="fig-card">
-          <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
+      <p>A number like that fills a trade press column on its own, and it did. Nothing in the auction said the afternoon would belong to the balancing desk.</p>
+      <figure><div class="fig-card">
+          <h3>Auction prices peaked at 720 EUR/MWh in the morning and fell all day</h3>
         <p class="unitline">EUR/MWh, 96 quarter-hours</p>
           <div id="f2" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
         <p class="noteline">Note: Peaks fall between 08:00 and 09:00 Berlin.</p>
         </div></figure>
-      </div>
+      <p>Imbalance pricing then left the auction far behind. Germany reached 14,483 EUR/MWh at 14:30, twenty times its morning peak, and the Netherlands touched its 15,000 EUR/MWh ceiling at 17:15. Belgium printed 14,400 at 16:15 after a later mFRR activation, and France, which settles on a volume-weighted average, stayed lower at 8,186.</p>
+      <p>Four systems, one shared ceiling, and two prices answering different questions, which is why they can tear apart. A day-ahead price is what a planned megawatt-hour costs, while an imbalance price is what the unplanned one costs, and on 7 December the unplanned kind became the only kind left to buy.</p>
     </div>
   </section>
 
@@ -170,41 +165,37 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">02</div></div>
       <div class="act-body">
-        <h2>Forecast error met a stack already above 14,000 EUR/MWh</h2>
-        <p class="act-lead">An imbalance price moves when the system delivers something other than the schedule said it would, and on 7 December the schedules missed in all four systems at once.</p>
-        <p>The German auction had already priced a scarce morning at 720 EUR/MWh. By 14:30 the settlement price stood twenty times that number, which is what a widening miss looks like when the reserve stack has to close it in real time. The auction never saw it coming.</p>
-        <p>Spot and imbalance tracked each other through the morning, then separated after 14:00, which is the signature of a market where the marginal activation sets the price. The intraday feed used here carries the low and high of each quarter-hour's observations and tops out at 842 EUR/MWh, so it is a floor rather than a ceiling. Even that floor sat above the 720 EUR/MWh auction peak. The activation price tells the same story with a different shape. It ran above 14,000 EUR/MWh for two quarters, at 15:15 and 15:30, and peaked at 14,546. The 15,000 ceiling stayed out of reach, while the settlement price had already run to 14,483 EUR/MWh.</p>
-        <p>A 100 MW position left short through that quarter paid 353,441 EUR, and the next quarter paid almost as much. That is the arithmetic. Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
-        <figure><div class="fig-card">
+      <h2>Forecast error met a stack already priced at 14,000 EUR/MWh by 14:30</h2>
+      <p class="act-lead">An imbalance price moves when the system delivers something other than the schedule said it would, and on 7 December the schedules missed in all four systems at once.</p>
+      <figure><div class="fig-card">
           <h3>Germany settled at 14,483 EUR/MWh while the auction held 345</h3>
         <p class="unitline">EUR/MWh, Germany, 96 quarter-hours</p>
           <div id="f4" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info (day-ahead), ENTSO-E (imbalance)</p>
         <p class="noteline">Note: The shaded band marks the afternoon spike.</p>
         </div></figure>
-  <p class="between">Activation prices confirm what the settlement print implies. The German merit order cleared a median of 503 EUR/MWh across the day and stayed above 14,000 for half an hour around the peak.</p>
-                <figure><div class="fig-card">
-          <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
+      <p>The German auction had already priced a scarce morning at 720 EUR/MWh. By 14:30 the settlement price stood twenty times that number, which is what a widening miss looks like when the reserve stack has to close it in real time. The auction never saw it coming.</p>
+      <figure><div class="fig-card">
+          <h3>Activation prices reached 14,546 EUR/MWh, 29 times the median</h3>
         <p class="unitline">EUR/MWh, 15-minute, German control areas</p>
           <div id="f12" class="chart"></div>
         <p class="srcline">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
         </div></figure>
-  <p class="between">Held short through that quarter, 100 MW cost 353,441 EUR. The quarter after cost almost as much, and the two together carried 70% of the day's imbalance cost.</p>
-        <figure><div class="fig-card">
-          <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
+      <p>Spot and imbalance tracked each other through the morning, then separated after 14:00, which is the signature of a market where the marginal activation sets the price. The intraday feed used here carries the low and high of each quarter-hour's observations and tops out at 842 EUR/MWh, so it is a floor rather than a ceiling. Even that floor sat above the 720 EUR/MWh auction peak. The activation price tells the same story with a different shape. It ran above 14,000 EUR/MWh for two quarters, at 15:15 and 15:30, and peaked at 14,546. The 15,000 ceiling stayed out of reach, while the settlement price had already run to 14,483 EUR/MWh.</p>
+      <figure><div class="fig-card">
+          <h3>The 100 MW short position took 353,441 EUR in a single quarter-hour</h3>
         <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
           <div id="f13" class="chart"></div>
         <p class="srcline">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
         </div></figure>
-  <p class="between">The physical driver arrived late. Wind ran 3.7 GW below its day-ahead forecast by 21:00, and the widest miss of the evening, 6.2 GW, came at 23:15.</p>
-        <figure><div class="fig-card">
-          <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
+      <p>A 100 MW position left short through that quarter paid 353,441 EUR, and the next quarter paid almost as much. That is the arithmetic. Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
+      <figure><div class="fig-card">
+          <h3>Wind fell 3.7 GW short of its forecast in the evening</h3>
         <p class="unitline">MW, Germany</p>
           <div id="f11" class="chart"></div>
         <p class="srcline">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
         <p class="noteline">Note: Dashed lines are the day-ahead forecast; solid lines the published actuals.</p>
         </div></figure>
-      </div>
     </div>
   </section>
 
@@ -217,7 +208,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
         <p>The mean daily spread in October, the widest month of the year to that point, was 173 EUR/MWh in Germany. One day of event pricing paid roughly a week of ordinary winter spread.</p>
         <p>That number is arbitrage only, because reserve revenue is missing from it. That understates the day. German activation prices are in the file now, at a peak of 14,546 EUR/MWh and two quarters above 14,000, and on a day like this the reserve half of a battery's stack would have carried most of the earnings. Only the German control areas publish that series on the platform interface used here.</p>
         <figure><div class="fig-card">
-          <h3>The battery charged at 237 EUR/MWh and sold at 842</h3>
+          <h3>The battery charged at 237 EUR/MWh and earned 3.6x by evening</h3>
         <p class="unitline">EUR/MWh, hourly, with charge and discharge marks</p>
           <div id="f7" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
@@ -248,11 +239,11 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
     <div class="act-grid">
       <div class="act-rail"><div class="act-num">05</div></div>
       <div class="act-body">
-        <h2>At noon the fleet had little left to give, and timing did the rest</h2>
+        <h2>Gas carried 19.1 GW at noon, 8x the 2.5 GW from onshore wind</h2>
         <p class="act-lead">Look at the 13:00 generation mix and the fragility is already visible. Germany was running 19.1 GW of gas, 10.8 GW of lignite and 6.4 GW of hard coal, while onshore wind, the fleet that usually anchors a winter evening, delivered 2.5 GW.</p>
         <p>Solar sat at 6.5 GW, its December midday ceiling. Load peaked at 82.3 GW at 17:00, a 27.4 GW climb from the quietest hour of the night. By the afternoon the reserve stack was covering a system already running on its fossil floor. Carbon tells the same story, with 442 gCO2/kWh in the Netherlands, 314 in Germany and 44 in nuclear-heavy France.</p>
         <figure><div class="fig-card">
-          <h3>Fossil carried 36 GW at noon against 6.5 GW of solar</h3>
+          <h3>Fossil reached 36 GW at noon against 6.5 GW of solar</h3>
         <p class="unitline">GW by fuel, 13:00 Berlin</p>
           <div id="f8" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, generation by type</p>

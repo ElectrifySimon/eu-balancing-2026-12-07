@@ -113,6 +113,8 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
  border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
 .nav{display:flex;align-items:center;gap:8px}
+
+.between{margin:1.6rem 0 1.4rem;font-size:1.02rem;line-height:1.62;color:var(--ink-2);max-width:62ch}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -152,6 +154,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
         <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices</p>
         <p class="noteline">Note: The dashed line marks the Dutch technical cap.</p>
         </div></figure>
+  <p class="between">The auction and the settlement market are not two views of one price. Day-ahead peaked at 720 in the morning ramp and fell back to 345 by the afternoon, while settlement held near zero for sixteen hours and then left the plot entirely.</p>
         <figure><div class="fig-card">
           <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
         <p class="unitline">EUR/MWh, 96 quarter-hours</p>
@@ -179,18 +182,21 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info (day-ahead), ENTSO-E (imbalance)</p>
         <p class="noteline">Note: The shaded band marks the afternoon spike.</p>
         </div></figure>
+  <p class="between">Activation prices confirm what the settlement print implies. The German merit order cleared a median of 503 EUR/MWh across the day and stayed above 14,000 for half an hour around the peak.</p>
                 <figure><div class="fig-card">
           <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
         <p class="unitline">EUR/MWh, 15-minute, German control areas</p>
           <div id="f12" class="chart"></div>
         <p class="srcline">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
         </div></figure>
+  <p class="between">Held short through that quarter, 100 MW cost 353,441 EUR. The quarter after cost almost as much, and the two together carried 70% of the day's imbalance cost.</p>
         <figure><div class="fig-card">
           <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
         <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
           <div id="f13" class="chart"></div>
         <p class="srcline">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
         </div></figure>
+  <p class="between">The physical driver arrived late. Wind ran 3.7 GW below its day-ahead forecast by 21:00, and the widest miss of the evening, 6.2 GW, came at 23:15.</p>
         <figure><div class="fig-card">
           <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
         <p class="unitline">MW, Germany</p>
@@ -253,8 +259,7 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
         </div></figure>
       </div>
     
-    <p>The stack was already near its most expensive when the gap opened. Activated reserve reached 14,546 EUR/MWh at 15:15, settlement printed 14,483 at 14:30, and the auction for those same hours had cleared at 345. The wind miss arrived later, 3.7 GW below forecast by 21:00, into a system already running on 10.8 GW of lignite and 6.4 GW of hard coal.</p>
-    <p>Four hours separated the auction from the settlement print, and every one of them repriced the same afternoon.</p>
+    <p>Activated reserve peaked at 14,546 EUR/MWh at 15:15, forty-five minutes after settlement printed 14,483 against an auction that had cleared 345 for the same hours. Wind then missed its forecast by 3.7 GW at 21:00 and by 6.2 GW at 23:15. The system that had been priced as scarce in the afternoon stayed scarce into the night.</p>
   </div>
   </section>
 

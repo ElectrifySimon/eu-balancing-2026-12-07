@@ -293,7 +293,7 @@ const ZS={DE:"Germany",FR:"France",NL:"Netherlands",BE:"Belgium",ES:"Spain"};
 const ax={color:"#5a6b7b",fontSize:11.5};
 const split={lineStyle:{color:"#e8edf2"}};
 function mk(id,opt){const el=document.getElementById(id);if(!el)return;const c=echarts.init(el,null,{renderer:"canvas"});
-  c.setOption(opt);const axo=opt&&opt.xAxis;const n=axo&&axo.data?axo.data.length:0;if(innerWidth<700&&n>8){try{c.setOption({xAxis:{axisLabel:{fontSize:9.5,interval:Math.max(0,Math.ceil(n/6)-1),hideOverlap:true}}})}catch(e){}}const rz=()=>{try{c.resize()}catch(e){}};window.addEventListener("resize",rz);if(window.ResizeObserver){new ResizeObserver(rz).observe(el)}requestAnimationFrame(rz);}
+  c.setOption(opt);const axo=opt&&opt.xAxis;const n=axo&&axo.data?axo.data.length:0;if(innerWidth<700&&n>8){try{c.setOption({xAxis:{axisLabel:{fontSize:9.5,interval:Math.max(0,Math.ceil(n/5)-1),hideOverlap:true,showMinLabel:true,showMaxLabel:true}}})}catch(e){}}const rz=()=>{try{c.resize()}catch(e){}};window.addEventListener("resize",rz);if(window.ResizeObserver){new ResizeObserver(rz).observe(el)}requestAnimationFrame(rz);}
 const tip={trigger:"axis",backgroundColor:"#fff",borderColor:"#e2e8f0",textStyle:{color:"#0f172a",fontSize:12.5},
   axisPointer:{type:"cross",label:{backgroundColor:"#334155"}}};
 function legend(zones){return{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},

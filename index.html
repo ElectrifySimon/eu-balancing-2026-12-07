@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imbalance Event Dashboard &middot; 7 December 2026</title>
-<meta name="description" content="Settlement, day-ahead, intraday, reserve and forecast prices for the 7 December 2026 European balancing event.">
+<title>A windless day left Europe's grid with nothing to spare &middot; 7 December 2026</title>
+<meta name="description" content="A long read on the 7 December 2026 European imbalance event, with nine embedded figures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap&display=swap">
 <script src="assets/echarts.min.js"></script>
 <style>
 :root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
-  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1180px;
+  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1120px;
   --shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -24px rgba(15,23,42,.32)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
-  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
 h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
+p{margin:0 0 1.05em}
+a{color:var(--blue-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
 .site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom:1px solid var(--line);
   backdrop-filter:saturate(180%) blur(16px)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:58px}
@@ -27,35 +31,52 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
   background:linear-gradient(#0073ab 0 0) 0 0/100% 46% no-repeat,
              linear-gradient(#00a3ca 0 0) 0 54%/100% 20% no-repeat,
              linear-gradient(#f1d64b 0 0) 0 100%/100% 20% no-repeat}
-.hd span.date{font-size:12.5px;font-weight:550;color:var(--muted)}
-.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:44px 0 52px}
-.hero h1{color:#fff;font-size:clamp(34px,4.6vw,58px);letter-spacing:-.038em;line-height:.98;max-width:26ch}
-.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 14px}
-.hero p{color:rgba(255,255,255,.84);max-width:62ch;font-size:17.5px;margin:16px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
-.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px}
-.kpi b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;color:#fff;line-height:1.1}
-.kpi span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:5px;line-height:1.35}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px 28px 10px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:24px 26px 18px;min-width:0}
-.card.wide{grid-column:1 / -1}
-.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:0 0 8px}
-.card h3{font-size:20px;font-weight:700;margin:0 0 4px}
-.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
-.chart{width:100%;height:340px}
-.card.wide .chart{height:380px}
-.foot{font-size:12.5px;color:var(--muted);margin:8px 0 0;border-top:1px solid #eef2f6;padding-top:8px}
-.foot b{color:var(--ink-2)}
-.notes{padding:6px 0 30px}
-.notes .card{padding:22px 26px}
-.notes h3{font-size:16px;margin:0 0 10px}
-.section-band{grid-column:1 / -1;font-size:clamp(22px,2.2vw,28px);font-weight:750;letter-spacing:-.02em;margin:6px 0 -6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.notes ul{margin:0;padding-left:20px}
-.notes li{margin:0 0 8px;max-width:90ch}
-.site-footer{border-top:1px solid var(--line);background:var(--surface)}
-.site-footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:22px 28px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.chart{height:300px}}
+.hd .date{font-size:12.5px;font-weight:550;color:var(--muted)}
+
+.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:44px 0 56px}
+.hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.038em;line-height:.98;max-width:24ch;margin:0 0 22px}
+.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 16px}
+.subtitle{color:rgba(255,255,255,.62);font-size:14.5px;margin:0 0 26px}
+.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;margin:0 0 0 0;max-width:68ch}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:12px 18px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.62);background:transparent;color:#fff;white-space:nowrap;
+  transition:transform .12s,box-shadow .16s,background .16s,border-color .16s,color .16s}
+.btn:hover{text-decoration:none;background:#fff;border-color:#fff;color:#0b1220;transform:translateY(-1px);
+  box-shadow:0 12px 26px -18px rgba(15,23,42,.65)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-solid{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 26px -16px rgba(0,115,171,.9)}
+.btn-solid:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+@media(max-width:560px){.hero-actions{gap:9px}.btn{flex:1 1 auto;justify-content:center;padding:12px 14px}}
+
+.act{padding:58px 0 12px;border-top:1px solid var(--line);scroll-margin-top:78px}
+.act:first-of-type{border-top:none}
+.act-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:48px;justify-content:start}
+.act-rail{position:sticky;top:88px;align-self:start}
+.act-num{font-size:42px;font-weight:750;letter-spacing:-.03em;color:#cbd5e1;line-height:1;margin:0 0 6px}
+
+.act-body{min-width:0}
+.act-body h2{max-width:none;font-size:clamp(25px,2.3vw,32px);font-weight:700;margin:0 0 16px;text-wrap:balance}
+.act-body p{max-width:68ch}
+.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:68ch}
+
+figure{margin:32px 0 28px}
+.fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px 14px}
+.fig-card h3{font-size:17.5px;font-weight:700;margin:0 0 4px}
+.unitline{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.chart{width:100%;height:320px}
+.srcline{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:40px 0}
+.note h3{font-size:15px;margin:0 0 10px}
+.note p{font-size:14.5px;color:var(--muted);max-width:80ch}
+
+.closing{border-top:1px solid var(--line);margin-top:26px;padding:34px 0 60px}
+.closing p{max-width:68ch}
+
+@media(max-width:860px){.act-grid{grid-template-columns:1fr;gap:10px}.act-rail{position:static;display:flex;gap:14px;align-items:baseline}.chart{height:280px}}
 
 .chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:11.5px;letter-spacing:.01em;color:#3b4a5a}
 .chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -96,24 +117,10 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
  border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
 .nav{display:flex;align-items:center;gap:8px}
-
-/* tabs, DashElectrify chrome */
-.tabs{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 24px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
-.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
-  font:inherit;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;min-height:42px;padding:0 1px 12px;
-  border-radius:0;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.tabs button:hover{color:var(--ink)}
-.tabs button svg{width:15px;height:15px;flex:none;opacity:.9}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 22px}
-.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0;margin-right:24px;font:inherit;
-  font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:0}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
-.tabs button .n{font-size:10.5px;opacity:.6;margin-left:6px;letter-spacing:0}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:9px 15px;border-radius:9px;
   border:1px solid var(--blue);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
 .cta:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;text-decoration:none}
+html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);color:#fff}
 .tbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);
   border-radius:9px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
 .tbtn:hover{border-color:var(--blue);color:var(--blue)}
@@ -126,18 +133,6 @@ html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="
 .closing{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#c7d3e2;margin-top:64px;padding:60px 0 56px}
 .closing p{color:#c7d3e2;max-width:62ch;font-size:17px;margin:0 0 22px}
 .closing .hero-actions{margin-top:0}
-
-@media(max-width:560px){
-  .hd{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px;padding-block:10px 11px}
-  .brand{font-size:11.5px;line-height:1.35;letter-spacing:0;font-weight:650}
-  .brand svg{width:14px;height:14px}
-  .hd .nav{justify-content:flex-end;gap:7px}
-  .nav .cta{padding:8px 12px;font-size:12.5px}
-  .hero{padding:28px 0 38px}
-  .hero h1{font-size:clamp(29px,8.4vw,36px);line-height:1.03;max-width:100%}
-  .standfirst{font-size:15px;line-height:1.62}
-  .site-foot{padding:26px 0 34px}
-}
 /* m390 */
 @media(max-width:560px){
   .site-header .hd{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px;padding-block:10px 11px}
@@ -206,265 +201,182 @@ html[data-theme="dark"] .btn-solid{background:#0073a7!important;border:1px solid
 html[data-theme="dark"] .btn-solid:hover{background:#0b86bd!important;border-color:#0b86bd!important}
 html[data-theme="dark"] .btn svg,html[data-theme="dark"] .btn-solid svg{stroke:currentColor}
 </style>
+<style id="hero-bg-event">
+.hero{background-image:linear-gradient(160deg,rgba(5,15,24,.94) 0%,rgba(9,30,45,.87) 55%,rgba(12,47,71,.80) 100%),url('assets/hero-what-happened.jpg');background-size:cover,cover;background-position:center,center right;background-repeat:no-repeat,no-repeat}
+@media(max-width:760px){.hero{background-position:center,70% center;background-size:cover,auto 100%}}
+</style>
 <style id="title-width">
 .hero h1{max-width:100%!important}
 @media(max-width:760px){.hero h1{max-width:100%!important}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn" href="longread/index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="solutions/index.html" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn on" href="index.html" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn" href="sources.html" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header>
+<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn on" href="index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="insights/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn" href="dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn" href="references/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header>
 
 <section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap">
-  <p class="eyebrow">Dashboard</p><h1>Imbalance Event Dashboard</h1>
-  <p class="standfirst">The auction and the settlement price parted company. Germany's day-ahead price cleared 345 EUR/MWh for the quarter-hours that mattered and never rose above 720 all day; the imbalance price for those same hours reached 14,483. The Dutch price then touched its 15,000 cap at 17:00, the Belgian 14,400 an hour earlier.</p>
+  <p class="eyebrow">What happened</p><h1>A windless day left Europe's grid with nothing to spare</h1>
+  <p class="standfirst">On 7 December 2026 a 6.2 GW forecast miss arrived with windless weather, and Central Western Europe ran without cheap margin. Germany's day-ahead auction peaked at 720 EUR/MWh at 08:15, cleared 345 for the afternoon, and the imbalance price for those hours went to 14,483, forty-two times the auction. The Dutch price touched its 15,000 ceiling.</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="insights/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg>Insights<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="dashboard/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>Dashboard<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="references/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg>References<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+  </div>
 </div></section>
 
-<main class="wrap grid">
+<main class="wrap">
 
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
-    <button role="tab" data-tab="event" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>Event</button>
-    <button role="tab" data-tab="reserves" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Reserves</button>
-    <button role="tab" data-tab="system" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V9l6-5 6 5v12M9 21v-5h6v5"/></svg>System</button>
-    <button role="tab" data-tab="year" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Year</button>
-  </nav>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">01</div></div>
+      <div class="act-body">
+      <h2>Imbalance prices reached 20 times the morning peak by 14:30</h2>
+      <p class="act-lead">At 08:15 on 7 December the day-ahead auction cleared its daily high in all four systems inside the same hour: 720 EUR/MWh in Germany, 685 in the Netherlands, 643 in Belgium and 628 in France.</p>
+      <p>Traders expected to spend the day arguing about that number, and by 14:30 it had stopped mattering, because a second market was pricing a different product, the megawatt-hour an operator had promised to deliver and could not. Germany's imbalance price settled at 14,483 EUR/MWh, 20 times its morning peak and 42 times the 345 the auction had cleared for the same hours.</p>
+      <figure><div class="fig-card">
+          <h3>Dutch prices hit a 15,000 ceiling, French prices only 8,186</h3>
+        <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
+          <div id="f1" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices</p>
+        <p class="noteline">Note: The dashed line marks the Dutch technical cap.</p>
+        </div></figure>
+      <p>Settlement rules differ, so the four prices settled at different levels. The Dutch price reached its 15,000 EUR/MWh technical cap at 17:15, the Belgian price settled at 14,400 at 16:15 after a later activation, and the French price, averaged over the quarter-hour, settled at 8,186. Between the highest and the lowest reading of one shortfall the gap was nearly 7,000 EUR/MWh.</p>
+      <figure><div class="fig-card">
+          <h3>The morning auction peaked at 720 EUR/MWh and fell all afternoon</h3>
+        <p class="unitline">EUR/MWh, 96 quarter-hours</p>
+          <div id="f2" class="chart"></div>
+        <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
+        <p class="noteline">Note: Peaks fall between 08:00 and 09:00 Berlin.</p>
+        </div></figure>
+      <p>Both markets price different things. A day-ahead trade is a plan, and a plan can be revised until the gate closes, while a balancing payment is a rescue, and once the plan has failed there is no substitute for the rescue. At that point the price stops tracking what a megawatt-hour is worth and starts tracking what it costs an operator to be wrong.</p>
+    </div>
+    </div>
+  </section>
 
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">02</div></div>
+      <div class="act-body">
+      <h2>Reserve prices reached 14,000 EUR/MWh on a 6.2 GW wind error</h2>
+      <p class="act-lead">Two conditions produced that price: wind had to miss, and the reserve stack had to be thin.</p>
+      <p>The forecasts published on 6 December did not hold. German wind output ran 3.7 GW below forecast at 21:00 and 6.2 GW below at 23:15. The stack was thin, and the missing volume had to be covered by reserve that operators had bought ahead in blocks.</p>
+      <figure><div class="fig-card">
+          <h3>The German price settled at 14,483 against a 345 auction</h3>
+        <p class="unitline">EUR/MWh, Germany, 96 quarter-hours</p>
+          <div id="f4" class="chart"></div>
+        <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info (day-ahead), ENTSO-E (imbalance)</p>
+        <p class="noteline">Note: The shaded band marks the afternoon spike.</p>
+        </div></figure>
+      <p>Block buying sets the size of the move. German imbalance settlement prices each quarter-hour as the volume-weighted cost of the balancing energy activated, divided by the net control-area imbalance. When the two sides nearly cancel, the divisor shrinks and the price jumps even though no single bid was extreme.</p>
+      <figure><div class="fig-card">
+          <h3>Reserve prices held above 14,000 EUR/MWh for 2 quarter-hours, peaking at 14,546</h3>
+        <p class="unitline">EUR/MWh, 15-minute, German control areas</p>
+          <div id="f12" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
+        </div></figure>
+      <p>Activation prices show that mechanism at work: prices above 14,000 EUR/MWh for two quarters, a peak of 14,546, and a market that still cleared. The Dutch cap was never breached, the German price stopped at 14,483, and every operator who had promised delivery found cover.</p>
+    </div>
+    </div>
+  </section>
 
-  <h2 class="section-band">Four countries priced the same shortfall four ways, from 8,186 to 15,000</h2>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">03</div></div>
+      <div class="act-body">
+        <h2>7 December's spread reached 7 times October's 173 EUR</h2>
+        <p class="act-lead">The system cleared, and the operators who paid for it were the ones holding a short position through the worst quarter.</p>
+        <p>A 100 MW position left short through the peak quarter cost 353,441 EUR, and the next quarter cost almost as much. For a small trader, one forecast error can become a solvency question.</p>
+        <figure><div class="fig-card">
+          <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
+        <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
+          <div id="f13" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
+        </div></figure>
+        <p>A trader running a battery earns from the same gap in the opposite direction, and on a two-cycle schedule against the German day-ahead curve the operator charged at 237 EUR/MWh and took 1,169 EUR per MW across the day.</p>
+        <figure><div class="fig-card">
+          <h3>The schedule charged at 237 EUR/MWh and discharged 3.6x higher</h3>
+        <p class="unitline">EUR/MWh, hourly, with charge and discharge marks</p>
+          <div id="f7" class="chart"></div>
+        <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
+        <p class="noteline">Note: Schedule runs two cycles at 88% round-trip efficiency.</p>
+        </div></figure>
+        <p>That number is large next to a normal winter day, and the mean daily gap in October, the widest month of the year to that point, was 173 EUR/MWh in Germany, so the day's arbitrage matched roughly a week of ordinary spread. The figure covers arbitrage only: reserve revenue is missing from it, and on a day when activation prices peaked at 14,546 the reserve half would have carried most of the earnings. Only the German control areas publish that series on the interface used here. The figure covers Germany alone.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card wide">
-    <h3>Imbalance prices by country, 7 December 2026</h3>
-    <p class="sub">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
-    <div id="c1" class="chart"></div>
-    <p class="src">Source: ENTSO-E Transparency Platform, imbalance prices</p>
-    <p class="note">Note: France and the Netherlands carry two prints per quarter-hour; the higher is drawn.</p>
-  </div>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">04</div></div>
+      <div class="act-body">
+        <h2>Monthly gaps doubled by October, from 82 to 192 EUR</h2>
+        <p class="act-lead">By 7 December the gap had been widening since January.</p>
+        <p>Daily gaps grew in every zone tracked here. The French gap moved from a mean of 82 EUR/MWh in January to 192 in October, the German from 89 to 173, the Belgian from 78 to 179, and the Spanish reached 213. Cheap hours grew at the same time, and Spanish prices sat at or below zero for 1,075 hour-equivalents by the end of November, almost 3 times the Belgian total.</p>
+        <figure><div class="fig-card">
+          <h3>The Belgian gap was the year's tightest, 179 EUR/MWh in October</h3>
+        <p class="unitline">EUR/MWh, mean of daily max minus min, Jan to Nov 2026</p>
+          <div id="f5" class="chart"></div>
+        <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, annual prices</p>
+        </div></figure>
+        <p>When midday power is free and evening power is expensive, a battery has a business case, and that case grows as the two ends separate. By December that separation had become the structure of the year. 7 December did not invent the spread investors were already pricing; it showed how fast the spread can be delivered when the weather removes the supply meant to close it.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h3>German day-ahead price by quarter-hour</h3>
-    <p class="sub">EUR/MWh, 96 quarter-hours</p>
-    <div id="c2" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
-    <p class="note">Note: Peaks land in the morning ramp, six hours before the imbalance spike.</p>
-  </div>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"><div class="act-num">05</div></div>
+      <div class="act-body">
+        <h2>Gas plants supplied 19.1 GW at noon, 8x the 2.5 GW from onshore wind</h2>
+        <p class="act-lead">The mix at 13:00 shows what the weather removed.</p>
+        <p>Gas plants supplied 19.1 GW, lignite 10.8 GW and hard coal 6.4 GW, while onshore wind, the fleet that usually anchors a winter evening, supplied 2.5 GW and solar added 6.5 GW at its December midday ceiling. Load then climbed to 82.3 GW at 17:00, 27.4 GW above the quietest hour of the night.</p>
+        <figure><div class="fig-card">
+          <h3>Fossil plants reached 36 GW at noon against 6.5 GW of solar</h3>
+        <p class="unitline">GW by fuel, 13:00 Berlin</p>
+          <div id="f8" class="chart"></div>
+        <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, generation by type</p>
+        </div></figure>
+        <p>Wind output ran below forecast again in the evening, by 3.7 GW at 21:00 and 6.2 GW at 23:15. By then every large plant was running, and the reserve stack covered the gap between forecast and delivery. No plant was idle.</p>
+        <figure><div class="fig-card">
+          <h3>Wind output ran 3.7 GW below forecast in the evening</h3>
+        <p class="unitline">MW, Germany</p>
+          <div id="f11" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
+        <p class="noteline">Note: Dashed lines are the day-ahead forecast; solid lines the published actuals.</p>
+        </div></figure>
+        <p>Carbon intensity followed the same pattern, at 442 gCO2/kWh in the Netherlands, 314 in Germany and 44 in France, where nuclear runs most of the load, and all four systems held enough reserve to close the gap. That part worked. What none of them held was cheap reserve, so the operators who were short when the wind did not arrive paid for it.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h3>Intraday trades against the morning auction</h3>
-    <p class="sub">EUR/MWh, four observations per quarter-hour</p>
-    <div id="c3" class="chart"></div>
-    <p class="src">Source: ENTSO-E Transparency Platform, intraday prices</p>
-    <p class="note">Note: 382 trades sampled; the continuous tape ran higher, to 9,999 EUR/MWh.</p>
-  </div>
+  <section class="act">
+    <div class="act-grid">
+      <div class="act-rail"></div>
+      <div class="act-body">
+        <p>That is the cost of adding wind faster than the things that make wind firm, and it will appear again in the hours nobody plans for. Operators in all four systems had the forecast on paper the day before, and the four prices still differed for the same missing gigawatt.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h3>German imbalance price against day-ahead</h3>
-    <p class="sub">EUR/MWh, Germany, 96 quarter-hours</p>
-    <div id="c4" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info (day-ahead), ENTSO-E (imbalance)</p>
-    <p class="note">Note: The gap is what made the event: forecast error met a reserve stack already priced at the cap.</p>
-  </div>
-
-  <div class="card">
-    <h3>Monthly intraday spread by country, 2026</h3>
-    <p class="sub">EUR/MWh, mean of daily max minus min, Jan to Nov 2026</p>
-    <div id="c5" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, annual prices</p>
-  </div>
-
-  <div class="card">
-    <h3>Negative-price hours by country, 2026</h3>
-    <p class="sub">Hours at or below zero, per month, Jan to Nov 2026</p>
-    <div id="c6" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
-    <p class="note">Note: Counted as hour-equivalents, since resolutions differ across the year.</p>
-  </div>
-
-  <div class="card">
-    <h3>Battery schedule against the day-ahead curve</h3>
-    <p class="sub">EUR/MWh, hourly, with charge and discharge marks</p>
-    <div id="c7" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
-    <p class="note">Note: Arbitrage only; the reserve leg appears in the activation chart.</p>
-  </div>
-
-  <div class="card">
-    <h3>Generation by fuel at midday</h3>
-    <p class="sub">GW by fuel, 13:00 Berlin</p>
-    <div id="c8" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, generation by type</p>
-  </div>
-
-  <div class="card">
-    <h3>Carbon intensity by country</h3>
-    <p class="sub">gCO2/kWh, daily mean by fuel contribution</p>
-    <div id="c9" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, carbon intensity</p>
-    <p class="note">Note: Top five contributing fuels per zone.</p>
-  </div>
-
-  <div class="card">
-    <h3>German load curve by hour</h3>
-    <p class="sub">MW, hourly, Germany</p>
-    <div id="c10" class="chart"></div>
-    <p class="src">Source: Fraunhofer ISE, Energy-Charts.info, load</p>
-  </div>
-
-  <div class="card wide">
-    <h3>Wind forecast against actual output</h3>
-    <p class="sub">MW, forecast against actual, Germany</p>
-    <div id="c11" class="chart"></div>
-    <p class="src">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
-    <p class="note">Note: Solar plots daylight quarters only.</p>
-  </div>
-
-  <div class="card wide">
-    <h3>Reserve activation prices, German control areas</h3>
-    <p class="sub">EUR/MWh, 15-minute, German control areas</p>
-    <div id="c12" class="chart"></div>
-    <p class="src">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
-    <p class="note">Note: Three German operators publish the same series; the ceiling was never reached.</p>
-  </div>
-
-  <div class="card wide">
-    <h3>Value of a 100 MW short position by quarter-hour</h3>
-    <p class="sub">EUR per quarter-hour, 100 MW held short</p>
-    <div id="c13" class="chart"></div>
-    <p class="src">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
-  </div>
-
-  
-
-  <div class="card">
-    <h3>German wind droughts by minimum duration</h3>
-    <p class="sub">Events per year, onshore wind, relative threshold</p>
-    <div id="c14" class="chart"></div>
-    <p class="src">Source: Nature Communications (2026), Kittel &amp; Schill</p>
-  </div>
 </main>
+
+<section class="closing"><div class="wrap">
+  <p>Everything above is built from the four systems' own settlement and auction data. The dashboard holds every chart in this piece with its unit and source line, Insights turns the event into what would have prevented it, and References lists the sources behind both.</p>
+  <div class="hero-actions">
+    <a class="btn" href="insights/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg>Insights<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn btn-solid" href="dashboard/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>Dashboard<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="references/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg>References<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+  </div>
+</div></section>
 
 <footer class="site-foot"><div class="wrap">
   <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
-  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../sources.html">References, APA 7th edition</a>.</p>
+  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="references/">References, APA 7th edition</a>.</p>
   <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 </div></footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=13"></script>
+<script src="figures.js?v=13"></script>
 <script>
-const ZC={DE:"#0073ab",FR:"#f3913a",NL:"#0b7c7f",BE:"#8a6d10",ES:"#b3567e"};
-const ZS={DE:"Germany",FR:"France",NL:"Netherlands",BE:"Belgium",ES:"Spain"};
-const ax={color:"#5a6b7b",fontSize:11.5};
-const split={lineStyle:{color:"#e8edf2"}};
-function mk(id,opt){const el=document.getElementById(id);if(!el)return;const c=echarts.init(el,null,{renderer:"canvas"});
-  c.setOption(opt);const axo=opt&&opt.xAxis;const n=axo&&axo.data?axo.data.length:0;if(innerWidth<700&&n>8){try{c.setOption({xAxis:{axisLabel:{fontSize:9.5,interval:Math.max(0,Math.ceil(n/5)-1),hideOverlap:true,showMinLabel:true,showMaxLabel:true}}})}catch(e){}}const rz=()=>{try{c.resize()}catch(e){}};window.addEventListener("resize",rz);if(window.ResizeObserver){new ResizeObserver(rz).observe(el)}requestAnimationFrame(rz);}
-const tip={trigger:"axis",backgroundColor:"#fff",borderColor:"#e2e8f0",textStyle:{color:"#0f172a",fontSize:12.5},
-  axisPointer:{type:"cross",label:{backgroundColor:"#334155"}}};
-function legend(zones){return{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},
-  data:zones.map(z=>ZS[z])}}
-function lineSeries(zones){return zones.map(z=>({name:ZS[z],type:"line",data:P.imbSeries?null:null}))}
-// 1 imbalance
-mk("c1",{grid:{left:64,right:58,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
-  legend:legend(["DE","FR","NL","BE"]),xAxis:{type:"category",data:P.imbLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",max:16000,axisLabel:ax,splitLine:split},
-  series:[
-    {name:"Germany",type:"line",data:P.imbSeries.DE,showSymbol:false,lineStyle:{width:2,color:ZC.DE},itemStyle:{color:ZC.DE},
-     markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#b3567e"},label:{formatter:"15,000 cap",position:"insideEndTop",color:"#b3567e",fontSize:11},data:[{yAxis:15000}]}},
-    {name:"France",type:"line",data:P.imbSeries.FR,showSymbol:false,lineStyle:{width:1.6,color:ZC.FR},itemStyle:{color:ZC.FR}},
-    {name:"Netherlands",type:"line",data:P.imbSeries.NL,showSymbol:false,lineStyle:{width:1.6,color:ZC.NL},itemStyle:{color:ZC.NL}},
-    {name:"Belgium",type:"line",data:P.imbSeries.BE,showSymbol:false,lineStyle:{width:1.6,color:ZC.BE},itemStyle:{color:ZC.BE}}]});
-// 2 day-ahead
-mk("c2",{grid:{left:58,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
-  legend:legend(["DE","FR","NL","BE"]),
-  xAxis:{type:"category",data:P.daLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",axisLabel:ax,splitLine:split},
-  series:["DE","FR","NL","BE"].map(z=>({name:ZS[z],type:"line",data:P.daSeries[z],showSymbol:false,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
-// 3 intraday band
-mk("c3",{grid:{left:58,right:22,top:20,bottom:56},legend:{bottom:0,left:0,itemWidth:14,itemHeight:8,itemGap:14,textStyle:{color:"#334155",fontSize:11.5},data:["Trade range (min-max)","Day-ahead auction"]},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toFixed(0)}),
-  xAxis:{type:"category",data:P.intraLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",axisLabel:ax,splitLine:split},
-  series:[
-    {name:"Trade range (min-max)",type:"line",data:P.intraMin,showSymbol:false,lineStyle:{width:0,color:"#94a7b8"},stack:"band",areaStyle:{color:"rgba(0,0,0,0)"},itemStyle:{color:"#94a7b8"}},
-    {name:"_band",type:"line",tooltip:{show:false},legendHoverLink:false,data:P.intraMax.map((v,i)=>v-P.intraMin[i]),showSymbol:false,stack:"band",
-     lineStyle:{width:0},itemStyle:{color:"#c6d4e0"},areaStyle:{color:"rgba(150,170,190,.35)"}},
-    {name:"Day-ahead auction",type:"line",data:P.intraDA,showSymbol:false,lineStyle:{width:2,color:ZC.DE,type:"dashed"},itemStyle:{color:ZC.DE}}]});
-// 4 spot vs imbalance
-mk("c4",{grid:{left:64,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")}),
-  legend:legend(["DE"])?{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Day-ahead","Imbalance"]}:null,
-  xAxis:{type:"category",data:P.sibLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",axisLabel:ax,splitLine:split},
-  series:[
-    {name:"Day-ahead",type:"line",data:P.sibSpot,showSymbol:false,lineStyle:{width:1.8,color:ZC.DE},itemStyle:{color:ZC.DE}},
-    {name:"Imbalance",type:"line",data:P.sibImb,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
-     markArea:{silent:true,itemStyle:{color:"rgba(179,86,126,.08)"},label:{color:"#b3567e",fontSize:11,position:"insideTop"},
-       data:[[{name:"imbalance spike",xAxis:"14:00"},{xAxis:"19:00"}]]}}]});
-// 5 spreads
-mk("c5",{grid:{left:58,right:22,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
-  legend:legend(["DE","FR","NL","BE","ES"]),
-  xAxis:{type:"category",data:P.months,axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",axisLabel:ax,splitLine:split},
-  series:["DE","FR","NL","BE","ES"].map(z=>({name:ZS[z],type:"line",data:P.spreadSeries[z],showSymbol:true,symbolSize:4,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
-// 6 negatives
-mk("c6",{grid:{left:58,right:30,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(1)+" h"}),
-  legend:legend(["DE","FR","NL","BE","ES"]),
-  xAxis:{type:"category",data:P.months,axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"hours",nameTextStyle:ax,axisLabel:ax,splitLine:split},
-  series:["DE","FR","NL","BE","ES"].map(z=>({name:ZS[z],type:"bar",data:P.negSeries[z],barMaxWidth:16,itemStyle:{color:ZC[z],borderRadius:[2,2,0,0]}}))});
-// 7 bess
-mk("c7",{grid:{left:58,right:22,top:34,bottom:34},tooltip:Object.assign({},tip,{formatter:ps=>{
-    const i=ps[0].dataIndex;return P.bessLabels[i]+"<br>"+ps[0].value+" EUR/MWh &middot; "+P.bessAct[i];}}),
-  xAxis:{type:"category",data:P.bessLabels,axisLabel:Object.assign({},ax,{interval:7}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",axisLabel:ax,splitLine:split},
-  series:[
-    {name:"Price",type:"line",data:P.bessPrice,showSymbol:false,lineStyle:{width:1.8,color:"#5a6b7b"},itemStyle:{color:"#5a6b7b"}},
-    {name:"Charge",type:"bar",data:P.bessAct.map((a,i)=>a==="charge"?P.bessPrice[i]:null),itemStyle:{color:"#f3913a"},barMaxWidth:18},
-    {name:"Discharge",type:"bar",data:P.bessAct.map((a,i)=>a==="discharge"?P.bessPrice[i]:null),itemStyle:{color:"#0b7c7f"},barMaxWidth:18}]});
-// 8 mix
-mk("c8",{grid:{left:10,right:34,top:14,bottom:26,containLabel:true},tooltip:Object.assign({},tip,{axisPointer:{type:"shadow"},valueFormatter:v=>(+v).toLocaleString("en-US")+" MW"}),
-  xAxis:{type:"value",axisLabel:ax,splitLine:split},
-  yAxis:{type:"category",data:P.mixFuel.slice().reverse(),axisLabel:Object.assign({},ax,{fontSize:11.5})},
-  series:[{type:"bar",data:P.mixMw.slice().reverse(),barMaxWidth:18,itemStyle:{color:"#0073ab",borderRadius:[0,3,3,0]}}]});
-// 9 carbon stacked
-const FUELC={"Fossil Brown coal/Lignite":"#7c5a3a","Fossil Gas":"#f3913a","Fossil Hard coal":"#5a6b7b","Biomass":"#4d6b1f","Fossil Oil":"#8a6d10","Waste":"#a08a5a","Other":"#94a7b8"};
-mk("c9",{grid:{left:56,right:22,top:26,bottom:76},tooltip:Object.assign({},tip,{axisPointer:{type:"shadow"},
-    formatter:ps=>ZS[ps[0].axisValue]+"<br>"+ps.filter(s=>s.value).map(s=>s.marker+s.seriesName+" "+s.value+" g").join("<br>")+`<br><b>Total ${P.carbTot[ps[0].axisValue]} g</b>`}),
-  legend:{left:0,bottom:0,itemWidth:12,itemHeight:9,itemGap:12,textStyle:{color:"#334155",fontSize:10.5},data:P.carbFuels},
-  xAxis:{type:"category",data:P.carbZones.map(z=>ZS[z]),axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}}},
-  yAxis:{type:"value",name:"gCO2/kWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
-  series:P.carbFuels.map(f=>({name:f,type:"bar",stack:"c",barMaxWidth:46,
-    data:P.carbZones.map(z=>{const r=(P.carbData[z]||[]).find(r=>r.f===f);return r?r.g:0}),
-    itemStyle:{color:FUELC[f]||"#94a7b8"}}))});
-// 10 load
-mk("c10",{grid:{left:64,right:30,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")+" MW"}),
-  xAxis:{type:"category",data:P.loadLabels,axisLabel:Object.assign({},ax,{interval:3}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",nameTextStyle:ax,min:40000,axisLabel:ax,splitLine:split},
-  series:[{type:"line",data:P.loadMw,showSymbol:false,lineStyle:{width:2.2,color:ZC.DE},itemStyle:{color:ZC.DE},
-    areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(0,115,171,.28)"},{offset:1,color:"rgba(0,115,171,.02)"}]}},
-    markPoint:{symbolSize:1,label:{formatter:"82.3 GW",position:"top",distance:6,color:"#0b5f86",fontSize:11.5,fontWeight:600},
-      data:[{coord:["17:00",82337]}]}}]});
-// 11 forecast error
-mk("c11",{grid:{left:64,right:26,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" MW"}),
-  legend:{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Wind forecast","Wind actual","Solar forecast","Solar actual"]},
-  xAxis:{type:"category",data:P.fcLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",nameTextStyle:ax,axisLabel:ax,splitLine:split},
-  series:[
-    {name:"Wind forecast",type:"line",data:P.fcWindFc,showSymbol:false,lineStyle:{width:1.8,color:"#0b7c7f",type:"dashed"},itemStyle:{color:"#0b7c7f"}},
-    {name:"Wind actual",type:"line",data:P.fcWindAct,showSymbol:false,lineStyle:{width:2.2,color:"#0b7c7f"},itemStyle:{color:"#0b7c7f"},
-     areaStyle:{color:"rgba(11,124,127,.10)"}},
-    {name:"Solar forecast",type:"line",data:P.fcSolarFc,showSymbol:false,connectNulls:false,lineStyle:{width:1.6,color:"#f3913a",type:"dashed"},itemStyle:{color:"#f3913a"}},
-    {name:"Solar actual",type:"line",data:P.fcSolarAct,showSymbol:false,connectNulls:false,lineStyle:{width:2,color:"#f3913a"},itemStyle:{color:"#f3913a"}}]});
-// 12 activation price (Germany)
-mk("c12",{grid:{left:64,right:40,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
-  xAxis:{type:"category",data:P.actLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",max:16000,axisLabel:ax,splitLine:split},
-  series:[{name:"Activated balancing energy",type:"line",data:P.actPrice,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
-    areaStyle:{color:"rgba(179,86,126,.10)"},
-    markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#94a3b8"},label:{formatter:"15,000 cap",position:"insideStartTop",color:"#5a6b7b",fontSize:11},data:[{yAxis:15000}]},
-    markPoint:{symbolSize:1,label:{formatter:"14,546",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["15:15",14545.91]}]}}]});
-// 13 short position cost
-mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":Math.round(v).toLocaleString("en-US")+" EUR"}),
-  xAxis:{type:"category",data:P.scLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR",nameTextStyle:ax,axisLabel:Object.assign({},ax,{formatter:v=>Math.round(v/1000)+"k"}),splitLine:split},
-  series:[{type:"bar",data:P.scCost,barMaxWidth:9,itemStyle:{color:"#94a7b8",borderRadius:[2,2,0,0]},
-    markPoint:{symbolSize:1,label:{formatter:"353,441",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["14:30",353441]}]},emphasis:{itemStyle:{color:"#b3567e"}}}]});
-
 // legends move out of the plot and into a swatch row under the title
 (function(){
   document.querySelectorAll('.card .chart, figure .chart').forEach(function(el){
@@ -512,40 +424,6 @@ mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,
   apply(t0||'light');
   var b=document.getElementById('theme');
   if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
-})();
-mk("c14",{grid:{left:64,right:30,top:26,bottom:44},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(1)+" events/year"}),
-  xAxis:{type:"category",data:["48 hours","1 week","2 weeks"],axisLabel:{fontSize:12},axisTick:{show:false}},
-  yAxis:{type:"value",max:11,axisLabel:{fontSize:12}},
-  series:[{type:"bar",data:[9.8,5.2,3.1],barWidth:34,itemStyle:{borderRadius:[3,3,0,0]},
-    label:{show:true,position:"top",formatter:"{c}",fontSize:12,fontWeight:600}}]});
-
-</script>
-
-<script>
-(function(){
-  // tabs: the charts already exist at full width, so switching only toggles display and resizes
-  var MAP={event:['c1','c2','c3','c10'],reserves:['c4','c12','c13','c11'],system:['c8','c9'],year:['c5','c6','c7','c14']};
-  Object.keys(MAP).forEach(function(k){ MAP[k].forEach(function(id){
-    var el=document.getElementById(id); if(!el) return; var card=el.closest('.card'); if(card) card.dataset.tab=k; }); });
-  var bar=document.getElementById('tabs'); if(!bar) return;
-  function cards(){ return Array.prototype.slice.call(document.querySelectorAll('main.grid > .card')); }
-  function show(k){
-    cards().forEach(function(c){ c.style.display = (c.dataset.tab===k) ? '' : 'none'; });
-    Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
-      b.setAttribute('aria-selected', b.dataset.tab===k ? 'true' : 'false'); });
-    cards().forEach(function(c){
-      if(c.style.display==='none') return;
-      var ch=c.querySelector('.chart'); if(!ch || !window.echarts) return;
-      var inst=echarts.getInstanceByDom(ch); if(inst) inst.resize(); });
-  }
-  bar.addEventListener('click', function(e){
-    var b=e.target.closest('button[data-tab]'); if(!b) return;
-    show(b.dataset.tab); history.replaceState(null,'','#'+b.dataset.tab); });
-  var CLAIMS={"event": "Four countries priced the same shortfall four ways, from 8,186 to 15,000", "reserves": "Reserve activations cost 29 times the day's median when the gap opened", "system": "Fossil plants carried 36 GW at noon while onshore wind delivered 2.5 GW", "year": "Daily gaps doubled by October, from 82 EUR/MWh in January to 192"};
-  var band=document.querySelector('.section-band');
-  function label(k){ if(band) band.textContent=CLAIMS[k]||''; }
-  var show0=show; show=function(k){ show0(k); label(k); };
-  var start=(location.hash||'').replace('#',''); show(MAP[start]?start:'event');
 })();
 </script>
 </body>

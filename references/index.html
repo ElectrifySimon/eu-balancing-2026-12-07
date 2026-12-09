@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References</title>
+<meta name="description" content="Sources cited in the 7 December 2026 imbalance analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap&display=swap">
+<script src="../assets/echarts.min.js"></script>
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
+  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1120px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -24px rgba(15,23,42,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
+p{margin:0 0 1.05em}
+a{color:var(--blue-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 92%, transparent);border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(16px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.014em}
+.brand__mark{width:21px;height:30px;flex:none;
+  background:linear-gradient(#0073ab 0 0) 0 0/100% 46% no-repeat,
+             linear-gradient(#00a3ca 0 0) 0 54%/100% 20% no-repeat,
+             linear-gradient(#f1d64b 0 0) 0 100%/100% 20% no-repeat}
+.hd .date{font-size:12.5px;font-weight:550;color:var(--muted)}
+
+.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:44px 0 56px}
+.hero h1{color:#fff;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.038em;line-height:.98;max-width:24ch;margin:0 0 22px}
+.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 16px}
+.subtitle{color:rgba(255,255,255,.62);font-size:14.5px;margin:0 0 26px}
+.standfirst{color:rgba(255,255,255,.9);font-size:20px;line-height:1.5;margin:0 0 0 0;max-width:68ch}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;padding:12px 18px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.62);background:transparent;color:#fff;white-space:nowrap;
+  transition:transform .12s,box-shadow .16s,background .16s,border-color .16s,color .16s}
+.btn:hover{text-decoration:none;background:#fff;border-color:#fff;color:#0b1220;transform:translateY(-1px);
+  box-shadow:0 12px 26px -18px rgba(15,23,42,.65)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-solid{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 26px -16px rgba(0,115,171,.9)}
+.btn-solid:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+@media(max-width:560px){.hero-actions{gap:9px}.btn{flex:1 1 auto;justify-content:center;padding:12px 14px}}
+
+.act{padding:58px 0 12px;border-top:1px solid var(--line);scroll-margin-top:78px}
+.act:first-of-type{border-top:none}
+.act-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:48px;justify-content:start}
+.act-rail{position:sticky;top:88px;align-self:start}
+.act-num{font-size:42px;font-weight:750;letter-spacing:-.03em;color:#cbd5e1;line-height:1;margin:0 0 6px}
+
+.act-body{min-width:0}
+.act-body h2{max-width:none;font-size:clamp(25px,2.3vw,32px);font-weight:700;margin:0 0 16px;text-wrap:balance}
+.act-body p{max-width:68ch}
+.act-lead{font-size:19.5px;color:var(--ink);line-height:1.55;margin:0 0 20px;max-width:68ch}
+
+figure{margin:32px 0 28px}
+.fig-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 24px 14px}
+.fig-card h3{font-size:17.5px;font-weight:700;margin:0 0 4px}
+.unitline{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.chart{width:100%;height:320px}
+.srcline{font-size:12px;color:var(--muted);margin:6px 0 0;border-top:1px solid #eef2f6;padding-top:7px}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:40px 0}
+.note h3{font-size:15px;margin:0 0 10px}
+.note p{font-size:14.5px;color:var(--muted);max-width:80ch}
+
+.closing{border-top:1px solid var(--line);margin-top:26px;padding:34px 0 60px}
+.closing p{max-width:68ch}
+
+@media(max-width:860px){.act-grid{grid-template-columns:1fr;gap:10px}.act-rail{position:static;display:flex;gap:14px;align-items:baseline}.chart{height:280px}}
+
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:11.5px;letter-spacing:.01em;color:#3b4a5a}
+.chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
+
+/* theme: IRENA light default, navy dark */
+html[data-theme="dark"]{
+  --bg:#0d1b24; --surface:#132630; --ink:#eef4f8; --ink-2:#d5e2ea; --muted:#8fa8b8;
+  --line:#1f3a4a; --blue:#4aa3d0; --blue-deep:#2f7ea6; --accent:#f3913a;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card,html[data-theme="dark"] .stat{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] header,html[data-theme="dark"] .site-header{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] footer,html[data-theme="dark"] .site-footer{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] a{color:#7cc4e8}
+/* chart etiquette */
+.sub,.unitline{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
+.src,.srcline{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
+.note,.noteline{color:var(--muted);font-size:11.5px;margin:.15rem 0 0}
+.nav{display:flex;align-items:center;gap:14px;font-size:13px}
+.nav a{color:var(--muted);border-bottom:none}
+.nav a:hover{color:var(--blue)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1}
+.tbtn:hover{color:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .nav a{color:#b9cddb}
+html[data-theme="dark"] .kicker,html[data-theme="dark"] .eyebrow{color:#7cc4e8}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card{border-color:#24435a}
+html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.5rem .85rem;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+ text-decoration:none;font-weight:600;line-height:1}
+.back:hover{border-color:var(--blue);color:var(--blue)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;width:40px;padding:0;border:1px solid var(--line);
+ border-radius:2px;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.nav{display:flex;align-items:center;gap:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:9px 15px;border-radius:9px;
+  border:1px solid var(--blue);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+.cta:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;text-decoration:none}
+html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);color:#fff}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);
+  border-radius:9px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
+.tbtn:hover{border-color:var(--blue);color:var(--blue)}
+.site-header .nav .tbtn{width:36px;height:32px;min-height:32px;padding:0;border-radius:9px;font-size:14px}
+.site-header .nav .cta,.site-header .nav .cta:hover{color:#fff}
+.site-foot{border-top:1px solid var(--line);background:var(--surface);padding:34px 0 44px}
+.site-foot p{font-size:12.5px;line-height:1.65;color:var(--muted);max-width:92ch;margin:0 0 11px}
+.site-foot .foot-disc{color:var(--ink-2);font-size:13px}
+.site-foot .foot-legal{font-size:11.5px;opacity:.85;margin:0}
+.closing{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#c7d3e2;margin-top:64px;padding:60px 0 56px}
+.closing p{color:#c7d3e2;max-width:62ch;font-size:17px;margin:0 0 22px}
+.closing .hero-actions{margin-top:0}
+/* m390 */
+@media(max-width:560px){
+  .site-header .hd{height:auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px;padding-block:10px 11px}
+  .site-header .brand{font-size:10.5px;line-height:1.4;letter-spacing:0;font-weight:650;flex-wrap:wrap;row-gap:1px;gap:6px}
+  .site-header .brand svg{width:14px;height:14px}
+  .site-header .hd .nav{justify-content:flex-end;gap:7px}
+  .site-header .nav .cta{padding:8px 12px;font-size:12.5px}
+  .hero{padding:28px 0 38px}
+  .hero h1{font-size:clamp(29px,8.4vw,36px);line-height:1.03;max-width:100%}
+  .standfirst{font-size:15px;line-height:1.62}
+  .site-foot{padding:26px 0 34px}
+}
+.nav .navlink.cta{background:transparent;color:var(--blue,#0073a7);border:1px solid currentColor;border-radius:999px;padding:8px 12px;font-size:12.5px;opacity:.9}
+.nav .navlink.cta:hover{background:rgba(0,115,167,.08)}
+.hero-mark{opacity:.9}
+.hero-mark svg{width:86px;height:86px;stroke:none}
+</style>
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/favicon-48.png">
+<style id="btn-icons">
+.ico{width:15px;height:15px;margin-right:7px;vertical-align:-2.5px;flex:none}
+.btn .ico{width:16px;height:16px;margin-right:9px}
+.nav a{display:inline-flex;align-items:center}
+.hero{position:relative}
+.hero-mark{position:absolute;top:16px;right:24px;opacity:1;pointer-events:none}
+.hero-mark svg{width:76px;height:76px;stroke:currentColor;fill:none;stroke-width:1.1}
+@media(max-width:760px){.hero-mark{display:none}}
+</style>
+<style id="site-chrome">
+.eyebrow{display:inline-block;font:600 11.5px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0073a7;margin:0 0 14px}
+.hero .eyebrow{color:#8ec9e8}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#dbe2e6);color:var(--muted,#5b666d);background:transparent;margin-left:6px}
+.ibtn svg{width:16px;height:16px}
+.ibtn:hover{color:#0073a7;border-color:#0073a7}
+.ibtn.on{background:#0073a7;border-color:#0073a7;color:#fff}
+</style>
+<style id="qa-theme">
+.site-header .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:59px}
+.site-header .brand{display:flex;align-items:center;white-space:nowrap}
+.site-header .nav{display:flex;align-items:center}
+@media(max-width:760px){.site-header .hd{flex-wrap:wrap;justify-content:flex-start;row-gap:8px;padding:10px 0}}
+
+.ibtn,.tbtn{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-left:7px;transition:background .15s,color .15s,border-color .15s}
+.ibtn svg{width:17px;height:17px;stroke-width:1.8}
+html[data-theme="light"] .ibtn,html[data-theme="light"] .tbtn{background:#eef2f6;border:1px solid #cfdae4;color:#33505f}
+html[data-theme="light"] .ibtn:hover{background:#e2eaf1;border-color:#8fa9bd;color:#0073a7}
+html[data-theme="dark"] .ibtn,html[data-theme="dark"] .tbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#d7e6f1}
+html[data-theme="dark"] .ibtn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34)}
+.ibtn.on{background:#0073a7;border-color:#0073a7;color:#fff}
+html[data-theme="dark"] .ibtn.on{background:#0d7fb4;border-color:#0d7fb4;color:#fff}
+</style>
+<style id="qa-theme-fix">
+html[data-theme="light"] .ibtn.on,html[data-theme="dark"] .ibtn.on,.ibtn.on{background:#0073a7!important;border-color:#0073a7!important;color:#fff!important}
+</style>
+<style id="dark-white">
+html[data-theme="dark"] body{color:#fff!important;-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .hero .standfirst,html[data-theme="dark"] .hero p,html[data-theme="dark"] .hero h1{color:#fff!important}
+html[data-theme="dark"] main p,html[data-theme="dark"] .act p,html[data-theme="dark"] .act-lead,html[data-theme="dark"] .act h2,html[data-theme="dark"] .act li{color:#fff!important}
+html[data-theme="dark"] .refs li,html[data-theme="dark"] .refs li a{color:#fff!important}
+html[data-theme="dark"] .unit,html[data-theme="dark"] .src,html[data-theme="dark"] .fig-no,html[data-theme="dark"] .foot-src,html[data-theme="dark"] .foot-disc{color:rgba(255,255,255,.72)!important}
+</style>
+<style id="refs-page">
+.refs{list-style:none;counter-reset:ref;margin:0;padding:0}
+.refs li{counter-increment:ref;position:relative;padding:18px 0 18px 44px;border-bottom:1px solid var(--line,#dbe2e6);font-size:15.5px;line-height:1.62;color:var(--ink,#16232c)}
+.refs li:before{content:counter(ref)".";position:absolute;left:0;top:18px;font-variant-numeric:tabular-nums;font-weight:600;color:#0073a7;font-size:13.5px}
+.refs li:last-child{border-bottom:0}
+.refs a{color:#0073a7;text-decoration:none;word-break:break-word}
+.refs a:hover{text-decoration:underline}
+html[data-theme="dark"] .refs li{border-bottom-color:rgba(255,255,255,.12);color:#d8e3ea}
+main.refs-main{padding:8px 0 72px}
+@media(max-width:760px){.refs li{padding-left:32px;font-size:15px}}
+</style>
+<style id="btn-contrast">
+html[data-theme="dark"] .btn{background:transparent!important;border:1px solid rgba(255,255,255,.30)!important;color:#fff!important}
+html[data-theme="dark"] .btn:hover{background:rgba(255,255,255,.09)!important;border-color:#fff!important}
+html[data-theme="dark"] .btn-solid{background:#0073a7!important;border:1px solid #0073a7!important;color:#fff!important}
+html[data-theme="dark"] .btn-solid:hover{background:#0b86bd!important;border-color:#0b86bd!important}
+html[data-theme="dark"] .btn svg,html[data-theme="dark"] .btn-solid svg{stroke:currentColor}
+</style>
+<style id="title-width">
+.hero h1{max-width:100%!important}
+@media(max-width:760px){.hero h1{max-width:100%!important}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap hd"><div class="brand"><svg class="mark" viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:9px"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>Grid &middot; Balancing &middot; 7 December 2026 event</div><div class="nav"><a class="ibtn" href="../" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="../insights/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a><a class="ibtn on" href="../dashboard/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16M11 9h5M11 13h5"/></svg></a><button id="theme" class="tbtn" aria-label="Switch theme">&#9790;</button></div></div></header><section class="hero"><div class="hero-mark" aria-hidden="true" style="opacity:1"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div><div class="wrap"><p class="eyebrow">References</p><h1>References</h1></div></section><main class="wrap refs-main"><ol class="refs">
+<li>ACER. (n.d.). <em>Electricity balancing: Balancing energy platforms</em>. <a href="https://www.acer.europa.eu/electricity/market-rules/electricity-balancing/balancing-energy-platforms">https://www.acer.europa.eu/electricity/market-rules/electricity-balancing/balancing-energy-platforms</a></li>
+<li>AG Energy. (n.d.). <em>Germany dunkelflaute: Power price near 994 EUR/MWh</em>. <a href="https://aglena.com/germany-dunkelflaute-power-price-994">https://aglena.com/germany-dunkelflaute-power-price-994</a></li>
+<li>Axpo. (n.d.). <em>Winter tightness lifts electricity spot prices while fundamentals stay loose</em>. <a href="https://www.axpo.com/pl/en/newsroom/magazine/energy-market/winter-tightness-lifts-electricity-spot-prices">https://www.axpo.com/pl/en/newsroom/magazine/energy-market/winter-tightness-lifts-electricity-spot-prices</a></li>
+<li>Balkan Green Energy News. (2026, December). <em>European electricity prices surpass EUR 500 per MWh on cold spell, lack of wind</em>. <a href="https://balkangreenenergynews.com/european-electricity-prices-surpass-eur-500-per-mwh-on-cold-spell-lack-of-wind">https://balkangreenenergynews.com/european-electricity-prices-surpass-eur-500-per-mwh-on-cold-spell-lack-of-wind</a></li>
+<li>Brussels Signal. (2026, December 8). <em>European electricity prices surge past 500 EUR/MWh to four-year highs</em>. <a href="https://brusselssignal.eu/2026/12/european-electricity-prices-surge-past-e500-mwh-to-four-year-highs/">https://brusselssignal.eu/2026/12/european-electricity-prices-surge-past-e500-mwh-to-four-year-highs/</a></li>
+<li>Brussels Times. (2026, December 8). <em>Belgium&#x27;s power grid experiences unexpected imbalance</em>. <a href="https://brusselstimes.com/belgium/2440340/belgiums-power-grid-experiences-unexpected-imbalance">https://brusselstimes.com/belgium/2440340/belgiums-power-grid-experiences-unexpected-imbalance</a></li>
+<li>Centre for Energy. (n.d.). <em>German power prices surge as low wind hits generation</em>. <a href="https://centreforenergy.org/news/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-other">https://centreforenergy.org/news/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-other</a></li>
+<li>Crack the Market. (2026, December). <em>The energy crisis is back with a vengeance</em>. Substack. <a href="https://crackthemarket.substack.com/p/the-energy-crisis-is-back-with-a">https://crackthemarket.substack.com/p/the-energy-crisis-is-back-with-a</a></li>
+<li>Ember. (2026). <em>European electricity prices and costs</em>. Data set. <a href="https://ember-energy.org/data/european-electricity-prices-and-costs/">https://ember-energy.org/data/european-electricity-prices-and-costs/</a></li>
+<li>Ember. (2026). <em>European wholesale electricity price data</em>. Data set. <a href="https://ember-energy.org/data/european-wholesale-electricity-price-data/">https://ember-energy.org/data/european-wholesale-electricity-price-data/</a></li>
+<li>European Gas Hub. (n.d.). <em>European power prices reach highest levels since 2022</em>. <a href="https://europeangashub.com/report-presentation/european-power-prices-reach-highest-levels-since-2022">https://europeangashub.com/report-presentation/european-power-prices-reach-highest-levels-since-2022</a></li>
+<li>European Network of Transmission System Operators for Electricity. (2026). <em>ENTSO-E Transparency Platform</em>. Data set. <a href="https://transparency.entsoe.eu/">https://transparency.entsoe.eu/</a></li>
+<li>European Network of Transmission System Operators for Electricity. (n.d.). <em>Electricity market transparency</em>. <a href="https://www.entsoe.eu/data/transparency-platform/">https://www.entsoe.eu/data/transparency-platform/</a></li>
+<li>European Network of Transmission System Operators for Electricity. (n.d.). <em>PICASSO</em>. <a href="https://www.entsoe.eu/network_codes/eb/picasso/">https://www.entsoe.eu/network_codes/eb/picasso/</a></li>
+<li>Fraunhofer Institute for Solar Energy Systems ISE. (2026). <em>Energy-Charts.info</em>. Data set. <a href="https://www.energy-charts.info/">https://www.energy-charts.info/</a></li>
+<li>Fraunhofer Institute for Solar Energy Systems ISE. (2026). <em>Energy-Charts.info API documentation</em>. <a href="https://energy-charts.info/api.html?c=DE&l=de">https://energy-charts.info/api.html?c=DE&l=de</a></li>
+<li>MICS Wealth. (2026, December). <em>European power prices are running two volatility regimes at once</em>. Substack. <a href="https://micswealth.substack.com/p/european-power-prices-are-running">https://micswealth.substack.com/p/european-power-prices-are-running</a></li>
+<li>Montel News. (2026, December). <em>European power prices hit 4-yr highs as -10C freeze grips Balkans</em>. <a href="https://montelnews.com/news/european-power-prices-hit-4-yr-highs-as-10c-freeze-grips-balkans/3275747">https://montelnews.com/news/european-power-prices-hit-4-yr-highs-as-10c-freeze-grips-balkans/3275747</a></li>
+<li>Ochtendkrant. (2026, December 8). <em>Elia: Onevenwicht op het stroomnet door de koude</em>. <a href="https://ochtendkrant.be/en/2026-12-08/elia-onevenwicht-stroomnet-koude">https://ochtendkrant.be/en/2026-12-08/elia-onevenwicht-stroomnet-koude</a></li>
+<li>Ragno, A. G.. (2026, July 2). <em>Four tales from the grid: A review of power markets in H1 2026</em>. Substack. <a href="https://andreagiusepperagno.substack.com/p/four-tales-from-the-grid-a-review">https://andreagiusepperagno.substack.com/p/four-tales-from-the-grid-a-review</a></li>
+<li>RTE. (n.d.). <em>PICASSO</em>. <a href="https://www.services-rte.com/en/learn-more-about-our-services/picasso.html">https://www.services-rte.com/en/learn-more-about-our-services/picasso.html</a></li>
+<li>Sassi, F.. (2026, December 5). <em>Europe&#x27;s power price shock: Dunkelflaute, gas contagion, and the limits of grid integration</em>. Substack. <a href="https://energygeopoliticsandstatecraft.substack.com/p/europes-power-price-shock-dunkelflaute">https://energygeopoliticsandstatecraft.substack.com/p/europes-power-price-shock-dunkelflaute</a></li>
+<li>Sia Partners. (n.d.). <em>PICASSO project: Insights, key benefits, future challenges</em>. <a href="https://www.sia-partners.com/en/insights/publications/picasso-project-insights-key-benefits-future-challenges">https://www.sia-partners.com/en/insights/publications/picasso-project-insights-key-benefits-future-challenges</a></li>
+<li>TenneT. (n.d.). <em>Balancing markets</em>. <a href="https://tennet.eu/electricity-market/about-the-electricity-market/balancing-markets">https://tennet.eu/electricity-market/about-the-electricity-market/balancing-markets</a></li>
+<li>The Daily Energy. (n.d.). <em>Europe power prices: Wind lull pushes German prices</em>. <a href="https://thedailyenergy.com/europe-power-prices-wind-lull-germany-gas-generation">https://thedailyenergy.com/europe-power-prices-wind-lull-germany-gas-generation</a></li>
+<li>TradingView News. (2026, December). <em>European power tops 900 EUR/MWh as wind production plunges</em>. <a href="https://tradingview.com/news/seekingalpha:a3264e67c094b:0-european-power-tops-900-mw-as-wind-production-plunges">https://tradingview.com/news/seekingalpha:a3264e67c094b:0-european-power-tops-900-mw-as-wind-production-plunges</a></li>
+<li>TransnetBW. (n.d.). <em>PICASSO</em>. <a href="https://www.transnetbw.de/en/energy-market/ancillary-services/picasso">https://www.transnetbw.de/en/energy-market/ancillary-services/picasso</a></li>
+<li>Watt-Logic. (2026, December 6). <em>European Dunkelflaute sees industry closing as the wind drops</em>. <a href="https://watt-logic.com/2026/12/06/european-dunkelflaute-sees-industry-closing-as-the-wind-drops/">https://watt-logic.com/2026/12/06/european-dunkelflaute-sees-industry-closing-as-the-wind-drops/</a></li>
+<li>ZfK. (n.d.). <em>Spotpreis kratzt an der 1.000-Euro-Marke</em>. <a href="https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke">https://www.zfk.de/unternehmen/beschaffung/spotpreis-kratzt-an-der-1000-euro-marke</a></li>
+  </ol></main><footer class="site-foot"><div class="wrap">
+  <p class="foot-disc">This page republishes and analyses publicly available electricity-market data for information only: it is not investment, trading or other professional advice, and no warranty is given as to accuracy, completeness or timeliness, since the source data may be revised. It is an independent personal project, not affiliated with, authorised by or endorsed by ENTSO-E, Fraunhofer ISE / Energy-Charts.info, Netztransparenz or its four transmission system operators.</p>
+  <p class="foot-src">Sources: ENTSO-E Transparency Platform (Terms of Use, 29 March 2023), Fraunhofer ISE Energy-Charts.info (CC BY 4.0), Netztransparenz. Charts redrawn from the published data; values unaltered. <a href="../dashboard/">References, APA 7th edition</a>.</p>
+  <p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+</div></footer><script>
+(function(){
+  var KEY='imb-theme';
+  function apply(t,restyle){
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem(KEY,t)}catch(e){}
+    if(restyle===false) return;
+    var dark = t==='dark';
+    var axc = dark?'#9fb6c4':'#5a6b7b', sp = dark?'#1f3a4a':'#e8edf2', tx = dark?'#eef4f8':'#0f172a';
+    document.querySelectorAll('.chart').forEach(function(el){
+      var c = window.echarts && echarts.getInstanceByDom(el); if(!c) return;
+      var o=c.getOption();
+      c.setOption({
+        xAxis:(o.xAxis||[]).map(function(){return {axisLabel:{color:axc},axisLine:{lineStyle:{color:sp}},axisTick:{lineStyle:{color:sp}}}}),
+        yAxis:(o.yAxis||[]).map(function(){return {axisLabel:{color:axc},splitLine:{lineStyle:{color:sp}}}}),
+        legend:{textStyle:{color:axc}}
+      });
+    });
+  }
+  var t0; try{t0=localStorage.getItem(KEY)}catch(e){}
+  apply(t0||'light');
+  var b=document.getElementById('theme');
+  if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
+})();
+</script>
+</body>
+</html>

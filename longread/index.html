@@ -128,7 +128,7 @@ figure{margin:26px 0 8px}
         <p class="act-lead">An imbalance price moves when the system delivers something other than the schedule said it would, and on 7 December the schedules missed in all four systems at once.</p>
         <p>The German auction had already priced a scarce morning at 720 EUR/MWh. By 14:30 the settlement price stood twenty times that number, which is what a widening miss looks like when the reserve stack has to close it in real time. The auction never saw it coming.</p>
         <p>Spot and imbalance tracked each other through the morning, then separated after 14:00, which is the signature of a market where the marginal activation sets the price. The intraday feed used here carries the low and high of each quarter-hour's observations and tops out at 842 EUR/MWh, so it is a floor rather than a ceiling. Even that floor sat above the 720 EUR/MWh auction peak. The activation price tells the same story with a different shape. It ran above 14,000 EUR/MWh for two quarters, at 15:15 and 15:30, and peaked at 14,546. The 15,000 ceiling stayed out of reach, while the settlement price had already run to 14,483 EUR/MWh.</p>
-        <p>Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
+        <p>A 100 MW position left short through that quarter paid 353,441 EUR, and the next quarter paid almost as much. That is the arithmetic. Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
         <figure><div class="fig-card">
           <h3>Germany ran to 14,483 EUR/MWh while the auction held 720</h3>
           <p class="unitline">EUR/MWh, Germany, same quarter-hours. The shaded band marks the afternoon spike.</p>
@@ -140,6 +140,12 @@ figure{margin:26px 0 8px}
           <p class="unitline">EUR/MWh, activated balancing energy, German control areas, 15-minute, 7 December.</p>
           <div id="f12" class="chart"></div>
           <p class="srcline">Source: ENTSO-E Transparency Platform, prices of activated balancing energy (A96).</p>
+        </div></figure>
+        <figure><div class="fig-card">
+          <h3>Short 100 MW for one quarter cost 353,441 EUR</h3>
+          <p class="unitline">EUR per 100 MW held short for one 15-minute interval, German bidding zone, 7 December. Two consecutive quarters carry 704,228 EUR of it.</p>
+          <div id="f13" class="chart"></div>
+          <p class="srcline">Sources: ENTSO-E Transparency Platform (imbalance prices), energy-charts, Fraunhofer ISE (day-ahead prices).</p>
         </div></figure>
         <figure><div class="fig-card">
           <h3>Wind arrived 3.7 GW below forecast by 21:00</h3>

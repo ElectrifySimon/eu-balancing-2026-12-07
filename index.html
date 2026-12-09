@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7 December 2026: a 20x gap between settlement and day-ahead</title>
-<meta name="description" content="Twelve charts on the 7 December 2026 European balancing event: settlement, day-ahead, intraday, reserve and forecast.">
+<meta name="description" content="Thirteen charts on the 7 December 2026 European balancing event: settlement, day-ahead, intraday, reserve and forecast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
@@ -175,6 +175,14 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
     <p class="foot">50Hertz, TenneT and TransnetBW publish the same German series. The price never reached the 15,000 ceiling; the two highest quarters are 15:15 and 15:30 Berlin.</p>
   </div>
 
+  <div class="card wide">
+    <p class="kicker">Chart 13 &middot; short position</p>
+    <h3>Short 100 MW for one quarter cost 353,441 EUR</h3>
+    <p class="sub">EUR per 100 MW held short for one 15-minute interval, German bidding zone, 7 December &middot; sources: ENTSO-E Transparency Platform (imbalance), energy-charts, Fraunhofer ISE (day-ahead)</p>
+    <div id="c13" class="chart"></div>
+    <p class="foot">Two consecutive quarters carry the damage: 353,441 EUR at 14:30 and 350,787 EUR at 14:45, when the auction sat at 345 and 351 EUR/MWh against an imbalance price near 14,400.</p>
+  </div>
+
   <div class="card wide notes">
     <p class="kicker">Method</p>
     <ul>
@@ -189,7 +197,7 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
 <footer class="site-footer"><div class="wrap">
   <span>Sources: ENTSO-E Transparency Platform and Fraunhofer ISE energy-charts. Full register in <a href="sources.html">Sources</a>.</span>
-  <span>Twelve charts &middot; Europe/Berlin clock</span>
+  <span>Thirteen charts &middot; Europe/Berlin clock</span>
 </div></footer>
 
 <script src="data.js"></script>
@@ -303,6 +311,12 @@ mk("c12",{grid:{left:64,right:40,top:34,bottom:34},tooltip:Object.assign({},tip,
     areaStyle:{color:"rgba(179,86,126,.10)"},
     markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#94a3b8"},label:{formatter:"15,000 cap",position:"insideStartTop",color:"#5a6b7b",fontSize:11},data:[{yAxis:15000}]},
     markPoint:{symbolSize:1,label:{formatter:"14,546",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["15:15",14545.91]}]}}]});
+// 13 short position cost
+mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":Math.round(v).toLocaleString("en-US")+" EUR"}),
+  xAxis:{type:"category",data:P.scLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR",nameTextStyle:ax,axisLabel:Object.assign({},ax,{formatter:v=>Math.round(v/1000)+"k"}),splitLine:split},
+  series:[{type:"bar",data:P.scCost,barMaxWidth:9,itemStyle:{color:"#94a7b8",borderRadius:[2,2,0,0]},
+    markPoint:{symbolSize:1,label:{formatter:"353,441",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["14:30",353441]}]},emphasis:{itemStyle:{color:"#b3567e"}}}]});
 </script>
 </body>
 </html>

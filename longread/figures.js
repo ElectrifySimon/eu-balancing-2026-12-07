@@ -78,3 +78,10 @@ mk("f12",{grid:{left:64,right:26,top:20,bottom:34},tooltip:Object.assign({},tip,
   yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,max:16000,axisLabel:ax,splitLine:split},
   series:[{name:"Activated balancing energy",type:"line",data:P.actPrice,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},areaStyle:{color:"rgba(179,86,126,.10)"},
     markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#94a3b8"},label:{formatter:"15,000 cap",color:"#5a6b7b",fontSize:11},data:[{yAxis:15000}]}}]});
+
+
+mk("f13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":Math.round(v).toLocaleString("en-US")+" EUR"}),
+  xAxis:{type:"category",data:P.scLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR",nameTextStyle:ax,axisLabel:Object.assign({},ax,{formatter:v=>Math.round(v/1000)+"k"}),splitLine:split},
+  series:[{type:"bar",data:P.scCost,barMaxWidth:9,itemStyle:{color:"#94a7b8",borderRadius:[2,2,0,0]},
+    markPoint:{symbolSize:1,label:{formatter:"353,441",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["14:30",353441]}]},emphasis:{itemStyle:{color:"#b3567e"}}}]});

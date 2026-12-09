@@ -27,35 +27,31 @@ footer{border-top:1px solid var(--line);background:var(--surface);margin-top:44p
 footer .wrap{padding:20px 28px;font-size:13.5px;color:var(--muted)}
 @media(max-width:600px){body{font-size:16px}ol.refs li{font-size:15px}}
 
-p,li,.hero p{color:#E3E8EE}
-.eyebrow,.kicker{color:#FFB020}
-h1,.hero h1{line-height:1.06}
-.hd,.wrap{padding-inline:28px}
-.foot,.src{color:#A6B0BA}
-.date{color:#A6B0BA}
-</style>
-<style>
-/* brand kit: graphite ground, amber accent, Space Grotesk + Inter */
-:root{
-  --bg:#0E1116; --surface:#151A21; --ink:#F4F5F2; --muted:#9AA3AD; --line:#232A33;
-  --blue:#FFB020; --blue-deep:#E09A18; --accent:#FFB020; --panel:#151A21;
+/* theme: IRENA light default, navy dark */
+html[data-theme="dark"]{
+  --bg:#0d1b24; --surface:#132630; --ink:#eef4f8; --ink-2:#d5e2ea; --muted:#8fa8b8;
+  --line:#1f3a4a; --blue:#4aa3d0; --blue-deep:#2f7ea6; --accent:#f3913a;
 }
-html,body{background:#0E1116;color:#F4F5F2}
-body{font-family:'Inter',system-ui,sans-serif;font-weight:400}
-h1,h2,h3,h4,.brand,.kicker,.stat__v,.stat__k,.num{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:#F4F5F2}
-p,li,td,.foot,.src,.date,.chart-legend{color:#D7DDE5}
-.card,figure,.stat,.tablewrap{background:#151A21;border:1px solid #2A323C;box-shadow:none}
-.kicker{color:#FFB020;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-.foot,.src,.date,.source{color:#9AA3AD}
-a{color:#FFB020;text-decoration:none;border-bottom:1px solid rgba(255,176,32,.35)}
-a:hover{border-bottom-color:#FFB020}
-.site-header,header{background:#0E1116;border-bottom:1px solid #232A33}
-.site-footer,footer{background:#0E1116;border-top:1px solid #232A33;color:#9AA3AD}
-.brand__mark{background:#FFB020}
-hr,table th,table td{border-color:#232A33}
-table th{color:#FFB020}
-.chart-legend .lg-item{color:#D7DDE5}
-::selection{background:#FFB020;color:#0E1116}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card,html[data-theme="dark"] .stat{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] header,html[data-theme="dark"] .site-header{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] footer,html[data-theme="dark"] .site-footer{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] a{color:#7cc4e8}
+/* chart etiquette */
+.sub,.unitline{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
+.src,.srcline{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
+.note,.noteline{color:var(--muted);font-size:11.5px;margin:.15rem 0 0}
+.nav{display:flex;align-items:center;gap:14px;font-size:13px}
+.nav a{color:var(--muted);border-bottom:none}
+.nav a:hover{color:var(--blue)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1}
+.tbtn:hover{color:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .nav a{color:#b9cddb}
+html[data-theme="dark"] .kicker,html[data-theme="dark"] .eyebrow{color:#7cc4e8}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card{border-color:#24435a}
+html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -107,5 +103,30 @@ table th{color:#FFB020}
   <p class="note">Imbalance prices and activated balancing energy prices come from the ENTSO-E Transparency Platform (document types A84 and A96). Day-ahead prices, load, generation by type, wind and solar forecasts and carbon intensity come from Energy-Charts, Fraunhofer ISE. The workbook shipped with this page carries the same series as native Excel charts.</p>
 </main>
 <footer><div class="wrap">Chart dashboard: <a href="index.html">index.html</a> &middot; long read: <a href="../longread/index.html">longread</a> &middot; Europe/Berlin clock throughout</div></footer>
+<script>
+(function(){
+  var KEY='imb-theme';
+  function apply(t,restyle){
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem(KEY,t)}catch(e){}
+    if(restyle===false) return;
+    var dark = t==='dark';
+    var axc = dark?'#9fb6c4':'#5a6b7b', sp = dark?'#1f3a4a':'#e8edf2', tx = dark?'#eef4f8':'#0f172a';
+    document.querySelectorAll('.chart').forEach(function(el){
+      var c = window.echarts && echarts.getInstanceByDom(el); if(!c) return;
+      var o=c.getOption();
+      c.setOption({
+        xAxis:(o.xAxis||[]).map(function(){return {axisLabel:{color:axc},axisLine:{lineStyle:{color:sp}},axisTick:{lineStyle:{color:sp}}}}),
+        yAxis:(o.yAxis||[]).map(function(){return {axisLabel:{color:axc},splitLine:{lineStyle:{color:sp}}}}),
+        legend:{textStyle:{color:axc}}
+      });
+    });
+  }
+  var t0; try{t0=localStorage.getItem(KEY)}catch(e){}
+  apply(t0||'light');
+  var b=document.getElementById('theme');
+  if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
+})();
+</script>
 </body>
 </html>

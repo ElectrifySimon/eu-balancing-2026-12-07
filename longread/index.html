@@ -78,35 +78,31 @@ figure{margin:26px 0 8px}
 .chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
 
-p,li,.hero p{color:#E3E8EE}
-.eyebrow,.kicker{color:#FFB020}
-h1,.hero h1{line-height:1.06}
-.hd,.wrap{padding-inline:28px}
-.foot,.src{color:#A6B0BA}
-.date{color:#A6B0BA}
-</style>
-<style>
-/* brand kit: graphite ground, amber accent, Space Grotesk + Inter */
-:root{
-  --bg:#0E1116; --surface:#151A21; --ink:#F4F5F2; --muted:#9AA3AD; --line:#232A33;
-  --blue:#FFB020; --blue-deep:#E09A18; --accent:#FFB020; --panel:#151A21;
+/* theme: IRENA light default, navy dark */
+html[data-theme="dark"]{
+  --bg:#0d1b24; --surface:#132630; --ink:#eef4f8; --ink-2:#d5e2ea; --muted:#8fa8b8;
+  --line:#1f3a4a; --blue:#4aa3d0; --blue-deep:#2f7ea6; --accent:#f3913a;
 }
-html,body{background:#0E1116;color:#F4F5F2}
-body{font-family:'Inter',system-ui,sans-serif;font-weight:400}
-h1,h2,h3,h4,.brand,.kicker,.stat__v,.stat__k,.num{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:#F4F5F2}
-p,li,td,.foot,.src,.date,.chart-legend{color:#D7DDE5}
-.card,figure,.stat,.tablewrap{background:#151A21;border:1px solid #2A323C;box-shadow:none}
-.kicker{color:#FFB020;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-.foot,.src,.date,.source{color:#9AA3AD}
-a{color:#FFB020;text-decoration:none;border-bottom:1px solid rgba(255,176,32,.35)}
-a:hover{border-bottom-color:#FFB020}
-.site-header,header{background:#0E1116;border-bottom:1px solid #232A33}
-.site-footer,footer{background:#0E1116;border-top:1px solid #232A33;color:#9AA3AD}
-.brand__mark{background:#FFB020}
-hr,table th,table td{border-color:#232A33}
-table th{color:#FFB020}
-.chart-legend .lg-item{color:#D7DDE5}
-::selection{background:#FFB020;color:#0E1116}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card,html[data-theme="dark"] .stat{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] header,html[data-theme="dark"] .site-header{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] footer,html[data-theme="dark"] .site-footer{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] a{color:#7cc4e8}
+/* chart etiquette */
+.sub,.unitline{color:var(--muted);font-size:12.5px;margin:.35rem 0 .6rem}
+.src,.srcline{color:var(--muted);font-size:11.5px;margin:.55rem 0 0}
+.note,.noteline{color:var(--muted);font-size:11.5px;margin:.15rem 0 0}
+.nav{display:flex;align-items:center;gap:14px;font-size:13px}
+.nav a{color:var(--muted);border-bottom:none}
+.nav a:hover{color:var(--blue)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1}
+.tbtn:hover{color:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .nav a{color:#b9cddb}
+html[data-theme="dark"] .kicker,html[data-theme="dark"] .eyebrow{color:#7cc4e8}
+html[data-theme="dark"] .card,html[data-theme="dark"] figure,html[data-theme="dark"] .fig-card{border-color:#24435a}
+html[data-theme="dark"] .tbtn{color:#b9cddb;border-color:#24435a}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .unitline,html[data-theme="dark"] .src,html[data-theme="dark"] .srcline,html[data-theme="dark"] .note,html[data-theme="dark"] .noteline{color:#a8bfcd}
 </style>
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon-48.png">
@@ -114,7 +110,7 @@ table th{color:#FFB020}
 <body>
 <header class="site-header"><div class="wrap hd">
   <div class="brand"><img class="mark" src="assets/mark.svg" alt="" width="20" height="20" style="vertical-align:-3px;margin-right:9px">7 December 2026 &middot; long read</div>
-  <span class="date"><a href="../sources.html">References</a></span>
+  <div class="nav"><a href="../sources.html">Sources</a><a href="../index.html">Dashboard</a><button id="theme" class="tbtn" aria-label="Switch theme">☾</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -123,7 +119,7 @@ table th{color:#FFB020}
   <p class="subtitle">7 December 2026: settlement prices ran 20 times the day-ahead peak in Germany, and the year had been building to it.</p>
   <p class="standfirst">Germany's day-ahead peak read 720 EUR/MWh and made the news, and two hours later its imbalance price read 14,483, a number the auction market has never printed. The gap is the story of 7 December, which unfolded as a forecast error arrived against a reserve stack already priced at its cap.</p>
   <div class="hero-actions">
-    <a class="btn btn-solid" href="../dashboard/index.html">Full ten-chart dashboard</a>
+    <a class="btn btn-solid" href="../index.html">Full ten-chart dashboard</a>
     <a class="btn" href="../Imbalance_event_2026-12-07_charts.xlsx">Excel workbook</a>
     <a class="btn" href="../sources.md">29 sources</a>
   </div>
@@ -142,15 +138,17 @@ table th{color:#FFB020}
         <p>Four systems, one shared ceiling, and two prices answering different questions, which is why they can tear apart. A day-ahead price is what a planned megawatt-hour costs, while an imbalance price is what the unplanned one costs, and on 7 December the unplanned kind became the only kind left to buy.</p>
         <figure><div class="fig-card">
           <h3>The Netherlands hit the 15,000 cap while France settled at 8,186</h3>
-          <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock. The dashed line marks the Dutch technical cap.</p>
+        <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
           <div id="f1" class="chart"></div>
-          <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices.</p>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices</p>
+        <p class="noteline">Note: The dashed line marks the Dutch technical cap.</p>
         </div></figure>
         <figure><div class="fig-card">
           <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
-          <p class="unitline">EUR/MWh, 96 quarter-hours, peaks between 08:00 and 09:00 Berlin.</p>
+        <p class="unitline">EUR/MWh, 96 quarter-hours</p>
           <div id="f2" class="chart"></div>
-          <p class="srcline">Source: energy-charts, Fraunhofer ISE, day-ahead prices.</p>
+        <p class="srcline">Source: energy-charts, Fraunhofer ISE, day-ahead prices</p>
+        <p class="noteline">Note: Peaks fall between 08:00 and 09:00 Berlin.</p>
         </div></figure>
       </div>
     </div>
@@ -167,27 +165,29 @@ table th{color:#FFB020}
         <p>A 100 MW position left short through that quarter paid 353,441 EUR, and the next quarter paid almost as much. That is the arithmetic. Set the four series side by side and the settlement designs do the talking. Germany and France peaked in the same quarter-hour, at 14:30, at 14,483 and 8,186 EUR/MWh, which is what two settlement designs do with one physical shortfall. The Netherlands ran to its ceiling at 17:15 and Belgium printed 14,400 at 16:15, one shortfall, four rulebooks and four different prices.</p>
         <figure><div class="fig-card">
           <h3>Germany settled at 14,483 EUR/MWh while the auction held 345</h3>
-          <p class="unitline">EUR/MWh, Germany, same quarter-hours. The shaded band marks the afternoon spike.</p>
+        <p class="unitline">EUR/MWh, Germany, 96 quarter-hours</p>
           <div id="f4" class="chart"></div>
-          <p class="srcline">Sources: energy-charts, Fraunhofer ISE (day-ahead); ENTSO-E Transparency Platform (imbalance).</p>
+        <p class="srcline">Source: energy-charts (day-ahead), ENTSO-E (imbalance)</p>
+        <p class="noteline">Note: The shaded band marks the afternoon spike.</p>
         </div></figure>
                 <figure><div class="fig-card">
           <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
-          <p class="unitline">EUR/MWh, activated balancing energy, German control areas, 15-minute, 7 December.</p>
+        <p class="unitline">EUR/MWh, 15-minute, German control areas</p>
           <div id="f12" class="chart"></div>
-          <p class="srcline">Source: ENTSO-E Transparency Platform, prices of activated balancing energy (A96).</p>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
         </div></figure>
         <figure><div class="fig-card">
           <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
-          <p class="unitline">EUR per 100 MW held short for one 15-minute interval, German bidding zone, 7 December. Two consecutive quarters carry 704,228 EUR of it.</p>
+        <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
           <div id="f13" class="chart"></div>
-          <p class="srcline">Sources: ENTSO-E Transparency Platform (imbalance prices), energy-charts, Fraunhofer ISE (day-ahead prices).</p>
+        <p class="srcline">Source: ENTSO-E (imbalance), energy-charts (day-ahead)</p>
         </div></figure>
         <figure><div class="fig-card">
           <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
-          <p class="unitline">MW, Germany, 7 December. Dashed lines are the day-ahead forecast, solid lines the published actuals.</p>
+        <p class="unitline">MW, Germany</p>
           <div id="f11" class="chart"></div>
-          <p class="srcline">Source: ENTSO-E Transparency Platform (forecast and generation by type).</p>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
+        <p class="noteline">Note: Dashed lines are the day-ahead forecast; solid lines the published actuals.</p>
         </div></figure>
       </div>
     </div>
@@ -203,9 +203,10 @@ table th{color:#FFB020}
         <p>That number is arbitrage only, because reserve revenue is missing from it. That understates the day. German activation prices are in the file now, at a peak of 14,546 EUR/MWh and two quarters above 14,000, and on a day like this the reserve half of a battery's stack would have carried most of the earnings. Only the German control areas publish that series on the platform interface used here.</p>
         <figure><div class="fig-card">
           <h3>The battery charged at 237 EUR/MWh and sold at 842</h3>
-          <p class="unitline">EUR/MWh day-ahead with the 2-cycle schedule marks, 88% round-trip.</p>
+        <p class="unitline">EUR/MWh, hourly, with charge and discharge marks</p>
           <div id="f7" class="chart"></div>
-          <p class="srcline">Source: day-ahead auction series, Germany; two-cycle schedule at 88% round-trip efficiency.</p>
+        <p class="srcline">Source: energy-charts, Fraunhofer ISE, day-ahead prices</p>
+        <p class="noteline">Note: Schedule runs two cycles at 88% round-trip efficiency.</p>
         </div></figure>
       </div>
     </div>
@@ -220,9 +221,9 @@ table th{color:#FFB020}
         <p>The cheap hours piled up too, and Spain alone accumulated 1,075 hour-equivalents at or below zero by the end of November, almost three times the Belgian total and more than any other zone tracked here. By December the market had spent a year learning to be two things at once, the cheap midday and the dear evening pulling further apart every month, and the 7 December peak was the violent end of that widening.</p>
         <figure><div class="fig-card">
           <h3>Belgium held the tightest monthly spread, 179 EUR/MWh in October</h3>
-          <p class="unitline">EUR/MWh, mean of daily max-minus-min day-ahead prices per month, Jan to Nov 2026.</p>
+        <p class="unitline">EUR/MWh, mean of daily max minus min, Jan to Nov 2026</p>
           <div id="f5" class="chart"></div>
-          <p class="srcline">Source: energy-charts, Fraunhofer ISE, annual price series.</p>
+        <p class="srcline">Source: energy-charts, Fraunhofer ISE, annual prices</p>
         </div></figure>
       </div>
     </div>
@@ -237,9 +238,9 @@ table th{color:#FFB020}
         <p>Solar sat at 6.5 GW, its December midday ceiling. Load peaked at 82.3 GW at 17:00, a 28.7 GW climb from the quietest hour of the night. By the afternoon the reserve stack was covering a system already running on its fossil floor. Carbon tells the same story, with 442 gCO2/kWh in the Netherlands, 314 in Germany and 44 in nuclear-heavy France.</p>
         <figure><div class="fig-card">
           <h3>Fossil carried 36 GW at noon against 6.5 GW of solar</h3>
-          <p class="unitline">MW by fuel, snapshot at 13:00 Berlin (12:00 UTC), 7 December.</p>
+        <p class="unitline">GW by fuel, 13:00 Berlin</p>
           <div id="f8" class="chart"></div>
-          <p class="srcline">Source: energy-charts, Fraunhofer ISE, generation by type.</p>
+        <p class="srcline">Source: energy-charts, Fraunhofer ISE, generation by type</p>
         </div></figure>
       </div>
     </div>
@@ -254,8 +255,8 @@ table th{color:#FFB020}
 </main>
 
 <footer style="border-top:1px solid var(--line);background:var(--surface)"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;padding:20px 28px;font-size:13px;color:var(--muted);flex-wrap:wrap">
-  <span>Series: ENTSO-E Transparency Platform (imbalance), Fraunhofer ISE energy-charts (day-ahead, load, public power, intraday), Netztransparenz (carbon, battery schedule). <a href="../sources.html">Twenty-nine references, APA 7th edition</a>.</span>
-  <span></span>
+  <span>Sources: ENTSO-E Transparency Platform, Fraunhofer ISE energy-charts, Netztransparenz. <a href="../sources.html">References, APA 7th edition</a>.</span>
+  
 </div></footer>
 
 <script src="../data.js?v=13"></script>
@@ -283,6 +284,31 @@ table th{color:#FFB020}
     var g = (o.grid && o.grid[0]) ? o.grid[0] : {};
     c.setOption({legend:{show:false}, grid:{bottom: (g.top===34? 30 : 34)}}, false);
   });
+})();
+</script>
+<script>
+(function(){
+  var KEY='imb-theme';
+  function apply(t,restyle){
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem(KEY,t)}catch(e){}
+    if(restyle===false) return;
+    var dark = t==='dark';
+    var axc = dark?'#9fb6c4':'#5a6b7b', sp = dark?'#1f3a4a':'#e8edf2', tx = dark?'#eef4f8':'#0f172a';
+    document.querySelectorAll('.chart').forEach(function(el){
+      var c = window.echarts && echarts.getInstanceByDom(el); if(!c) return;
+      var o=c.getOption();
+      c.setOption({
+        xAxis:(o.xAxis||[]).map(function(){return {axisLabel:{color:axc},axisLine:{lineStyle:{color:sp}},axisTick:{lineStyle:{color:sp}}}}),
+        yAxis:(o.yAxis||[]).map(function(){return {axisLabel:{color:axc},splitLine:{lineStyle:{color:sp}}}}),
+        legend:{textStyle:{color:axc}}
+      });
+    });
+  }
+  var t0; try{t0=localStorage.getItem(KEY)}catch(e){}
+  apply(t0||'light');
+  var b=document.getElementById('theme');
+  if(b){ b.onclick=function(){ var n=document.documentElement.dataset.theme==='dark'?'light':'dark'; apply(n); b.textContent = n==='dark'?'☀':'☾'; }; }
 })();
 </script>
 </body>

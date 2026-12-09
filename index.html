@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 December 2026: a 20x gap between settlement and day-ahead</title>
+<meta name="description" content="Twelve charts on the 7 December 2026 European balancing event: settlement, day-ahead, intraday, reserve and forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<script src="assets/echarts.min.js"></script>
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
+  --blue:#0073ab;--blue-deep:#0b5f86;--accent:#f3913a;--radius:16px;--wrap:1180px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 18px 44px -24px rgba(15,23,42,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.site-header{position:sticky;top:0;z-index:60;background:rgba(245,247,250,.92);border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(16px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.014em}
+.brand__mark{width:21px;height:30px;flex:none;
+  background:linear-gradient(#0073ab 0 0) 0 0/100% 46% no-repeat,
+             linear-gradient(#00a3ca 0 0) 0 54%/100% 20% no-repeat,
+             linear-gradient(#f1d64b 0 0) 0 100%/100% 20% no-repeat}
+.hd span.date{font-size:12.5px;font-weight:550;color:var(--muted)}
+.hero{background:linear-gradient(160deg,#08131f 0%,#0b2233 55%,#0e3550 100%);color:#fff;padding:64px 0 52px}
+.hero h1{color:#fff;font-size:clamp(34px,4.6vw,58px);letter-spacing:-.038em;line-height:.98;max-width:18ch}
+.eyebrow{color:#ffd889;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 14px}
+.hero p{color:rgba(255,255,255,.84);max-width:62ch;font-size:17.5px;margin:16px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;color:#fff;line-height:1.1}
+.kpi span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:5px;line-height:1.35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px 0 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 26px 18px;min-width:0}
+.card.wide{grid-column:1 / -1}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:0 0 8px}
+.card h3{font-size:20px;font-weight:700;margin:0 0 4px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.chart{width:100%;height:340px}
+.card.wide .chart{height:380px}
+.foot{font-size:12.5px;color:var(--muted);margin:8px 0 0;border-top:1px solid #eef2f6;padding-top:8px}
+.foot b{color:var(--ink-2)}
+.notes{padding:6px 0 30px}
+.notes .card{padding:22px 26px}
+.notes h3{font-size:16px;margin:0 0 10px}
+.section-band{grid-column:1 / -1;font-size:clamp(22px,2.2vw,28px);font-weight:750;letter-spacing:-.02em;margin:6px 0 -6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:0 0 8px;max-width:90ch}
+.site-footer{border-top:1px solid var(--line);background:var(--surface)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:22px 28px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.chart{height:300px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap hd">
+  <div class="brand"><div class="brand__mark"></div>Imbalance event dashboard</div>
+  <span class="date">7 December 2026 &middot; data as pulled 9 December 2026</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">European balancing event &middot; chart dashboard</p>
+  <h1>7 December 2026: a 20x gap between settlement and day-ahead</h1>
+  <p>Records fell in the Netherlands, Belgium, Germany and France within five hours of each other. The Netherlands touched its 15,000 EUR/MWh ceiling. The auction, the trade floor, the reserve stack and the forecast error each tell a different part of the same afternoon.</p>
+  <div class="kpis">
+    <div class="kpi"><b>15,000</b><span>NL imbalance price cap, hit at 17:15</span></div>
+    <div class="kpi"><b>14,483</b><span>DE imbalance peak EUR/MWh, 14:30</span></div>
+    <div class="kpi"><b>14,400</b><span>BE imbalance peak EUR/MWh, 16:15</span></div>
+    <div class="kpi"><b>720</b><span>DE day-ahead peak EUR/MWh, 08:15</span></div>
+    <div class="kpi"><b>1,170</b><span>BESS arbitrage revenue, EUR/MW-day</span></div>
+  </div>
+</div></section>
+
+<main class="wrap grid">
+
+  <h2 class="section-band">Four rulebooks, one afternoon: settlement ran 20x the auction by 14:30</h2>
+
+  <div class="card wide">
+    <p class="kicker">Chart 01 &middot; imbalance prices</p>
+    <h3>15,000 EUR/MWh in NL, 14,400 in Belgium, 8,186 in France</h3>
+    <p class="sub">EUR/MWh &middot; 96 quarter-hours, Europe/Berlin clock &middot; source: ENTSO-E Transparency Platform</p>
+    <div id="c1" class="chart"></div>
+    <p class="foot">ENTSO-E returns two records per quarter-hour for some zones; where the pair differs the <b>higher value</b> is plotted. DE and BE records are identical duplicates, so the rule only moves FR and NL.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 02 &middot; day-ahead</p>
+    <h3>The auction topped out at 720 EUR/MWh before 08:15</h3>
+    <p class="sub">EUR/MWh &middot; 96 quarter-hours &middot; source: energy-charts, Fraunhofer ISE</p>
+    <div id="c2" class="chart"></div>
+    <p class="foot">Peaks land in the morning ramp (08:00 to 09:00 Berlin), hours before the imbalance spike.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 03 &middot; intraday</p>
+    <h3>Trade floor reached 842 EUR/MWh, above every auction hour</h3>
+    <p class="sub">EUR/MWh &middot; per quarter-hour: min to max of the trade observations in the slot, with day-ahead &middot; source: ENTSO-E Transparency Platform, 382 records over 96 quarters</p>
+    <div id="c3" class="chart"></div>
+    <p class="foot">This feed carries up to four trade observations per quarter-hour (382 in total), which samples the continuous tape without replaying its extremes. Treated as a floor of the market.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 04 &middot; spot</p>
+    <h3>Germany ran to 14,483 EUR/MWh while the auction held 720</h3>
+    <p class="sub">EUR/MWh &middot; Germany, same quarter-hours &middot; sources: energy-charts (spot), ENTSO-E (imbalance)</p>
+    <div id="c4" class="chart"></div>
+    <p class="foot">The gap is what made the event: forecast error met a reserve stack already priced at the cap.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 05 &middot; spreads</p>
+    <h3>Belgium held the narrowest spread at 179 EUR/MWh in October</h3>
+    <p class="sub">EUR/MWh &middot; mean of daily max-minus-min prices per month, Jan to Nov 2026 &middot; source: energy-charts, Fraunhofer ISE</p>
+    <div id="c5" class="chart"></div>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 06 &middot; negative prices</p>
+    <h3>Spain logged 1,075 negative hour-equivalents, against 359 in Belgium</h3>
+    <p class="sub">Hours (quarter-hour records divided by four) with price at or below zero, per month, Jan to Nov &middot; source: energy-charts, Fraunhofer ISE</p>
+    <div id="c6" class="chart"></div>
+    <p class="foot">Counting quarter-hours over four approximates hours because resolutions differ across the year; treat as hour-equivalents.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 07 &middot; battery arbitrage</p>
+    <h3>Charged at 154 EUR/MWh, discharged at 843</h3>
+    <p class="sub">EUR/MWh with charge/discharge marks &middot; 2-cycle schedule, 88% round-trip &middot; source: day-ahead series, 2-cycle schedule at 88% round-trip</p>
+    <div id="c7" class="chart"></div>
+    <p class="foot">Arbitrage only. Reserve revenue could not be pulled on the day: the Luminus ancillary-price tools failed upstream for 7 and 8 December, so this understates the full stack.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 08 &middot; generation mix</p>
+    <h3>36 GW of fossil at noon against 6.5 GW of solar</h3>
+    <p class="sub">MW by fuel, snapshot at 13:00 Berlin (12:00 UTC), 7 December &middot; source: energy-charts, Fraunhofer ISE</p>
+    <div id="c8" class="chart"></div>
+    <p class="foot">Solar at 6.5 GW at midday in December, wind onshore at 2.5 GW: the scarcity backdrop behind the forecast error.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 09 &middot; carbon intensity</p>
+    <h3>Emissions ran at 314 gCO2/kWh in Germany, 7x France</h3>
+    <p class="sub">gCO2/kWh daily mean, split by fuel contribution &middot; 7 December &middot; source: ENTSO-E Transparency Platform</p>
+    <div id="c9" class="chart"></div>
+    <p class="foot">Stacks show the top five contributing fuels per zone; small residual contributions are not plotted.</p>
+  </div>
+
+  <div class="card">
+    <p class="kicker">Chart 10 &middot; load</p>
+    <h3>Load peaked at 82.3 GW at 17:00, 28.7 GW above the floor</h3>
+    <p class="sub">MW, hourly &middot; 7 December &middot; source: energy-charts, Fraunhofer ISE</p>
+    <div id="c10" class="chart"></div>
+  </div>
+
+  <div class="card wide">
+    <p class="kicker">Chart 11 &middot; forecast error</p>
+    <h3>Wind arrived 3.7 GW below forecast by 21:00</h3>
+    <p class="sub">MW, Germany, 7 December &middot; day-ahead wind and solar forecast against actual generation, 96 quarter-hours</p>
+    <div id="c11" class="chart"></div>
+    <p class="foot">Forecast from the day-ahead wind and solar series; actuals from published generation by type. Solar plots daylight quarters only.</p>
+  </div>
+
+  <div class="card wide">
+    <p class="kicker">Chart 12 &middot; activation price</p>
+    <h3>Activation peaked at 14,546 EUR/MWh at 15:15</h3>
+    <p class="sub">EUR/MWh, activated balancing energy, German control areas, 15-minute &middot; 7 December, 94 published quarters</p>
+    <div id="c12" class="chart"></div>
+    <p class="foot">50Hertz, TenneT and TransnetBW publish the same German series. The price never reached the 15,000 ceiling; the two highest quarters are 15:15 and 15:30 Berlin.</p>
+  </div>
+
+  <div class="card wide notes">
+    <p class="kicker">Method</p>
+    <ul>
+      <li><b>Clock.</b> All stamps converted to Europe/Berlin before plotting; the Berlin day starts at 23:00 UTC the evening before.</li>
+      <li><b>Imbalance series.</b> ENTSO-E payload carries two records per quarter-hour on every zone. Where the pair is identical (DE, BE fully; most NL) the value is unambiguous. Where it differs (FR pairs differ by a constant factor of about 1.11) the higher of the pair is used, which matches the extremes the published coverage quotes.</li>
+      <li><b>Intraday.</b> The Luminus intraday feed carries up to four trade observations per quarter-hour (382 records over 96 quarters), not the continuous trade tape. The published 9,999 EUR/MWh trade is outside it. The chart is a floor, not a ceiling.</li>
+      <li><b>Not rebuilt.</b> aFRR/PICASSO 4-second prices (balancing.services only), continental frequency series (the Luminus EU frequency tool fails upstream; only a GB snapshot exists), and per-country system imbalance outside Germany (the German tool returned an empty payload for the date).</li>
+      <li><b>Verification.</b> Maxima were re-checked against the event narrative: NL 15,000 cap, DE 14,483, BE 14,400, FR 8,186, intraday proxy max 842.51, day-ahead peak 720 EUR/MWh at 08:15.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>Sources: ENTSO-E Transparency Platform and Fraunhofer ISE energy-charts. Full register in <a href="sources.html">Sources</a>.</span>
+  <span>Twelve charts &middot; Europe/Berlin clock</span>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+const ZC={DE:"#0073ab",FR:"#f3913a",NL:"#0b7c7f",BE:"#8a6d10",ES:"#b3567e"};
+const ZS={DE:"Germany",FR:"France",NL:"Netherlands",BE:"Belgium",ES:"Spain"};
+const ax={color:"#5a6b7b",fontSize:11.5};
+const split={lineStyle:{color:"#e8edf2"}};
+function mk(id,opt){const el=document.getElementById(id);if(!el)return;const c=echarts.init(el,null,{renderer:"canvas"});
+  c.setOption(opt);window.addEventListener("resize",()=>c.resize());}
+const tip={trigger:"axis",backgroundColor:"#fff",borderColor:"#e2e8f0",textStyle:{color:"#0f172a",fontSize:12.5},
+  axisPointer:{type:"cross",label:{backgroundColor:"#334155"}}};
+function legend(zones){return{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},
+  data:zones.map(z=>ZS[z])}}
+function lineSeries(zones){return zones.map(z=>({name:ZS[z],type:"line",data:P.imbSeries?null:null}))}
+// 1 imbalance
+mk("c1",{grid:{left:64,right:58,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
+  legend:legend(["DE","FR","NL","BE"]),xAxis:{type:"category",data:P.imbLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,max:16000,axisLabel:ax,splitLine:split},
+  series:[
+    {name:"Germany",type:"line",data:P.imbSeries.DE,showSymbol:false,lineStyle:{width:2,color:ZC.DE},itemStyle:{color:ZC.DE},
+     markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#b3567e"},label:{formatter:"15,000 cap",position:"insideEndTop",color:"#b3567e",fontSize:11},data:[{yAxis:15000}]}},
+    {name:"France",type:"line",data:P.imbSeries.FR,showSymbol:false,lineStyle:{width:1.6,color:ZC.FR},itemStyle:{color:ZC.FR}},
+    {name:"Netherlands",type:"line",data:P.imbSeries.NL,showSymbol:false,lineStyle:{width:1.6,color:ZC.NL},itemStyle:{color:ZC.NL}},
+    {name:"Belgium",type:"line",data:P.imbSeries.BE,showSymbol:false,lineStyle:{width:1.6,color:ZC.BE},itemStyle:{color:ZC.BE}}]});
+// 2 day-ahead
+mk("c2",{grid:{left:58,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
+  legend:legend(["DE","FR","NL","BE"]),
+  xAxis:{type:"category",data:P.daLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:["DE","FR","NL","BE"].map(z=>({name:ZS[z],type:"line",data:P.daSeries[z],showSymbol:false,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
+// 3 intraday band
+mk("c3",{grid:{left:58,right:22,top:20,bottom:56},legend:{bottom:0,left:0,itemWidth:14,itemHeight:8,itemGap:14,textStyle:{color:"#334155",fontSize:11.5},data:["Trade range (min-max)","Day-ahead auction"]},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toFixed(0)}),
+  xAxis:{type:"category",data:P.intraLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:[
+    {name:"Trade range (min-max)",type:"line",data:P.intraMin,showSymbol:false,lineStyle:{width:0,color:"#94a7b8"},stack:"band",areaStyle:{color:"rgba(0,0,0,0)"},itemStyle:{color:"#94a7b8"}},
+    {name:"_band",type:"line",data:P.intraMax.map((v,i)=>v-P.intraMin[i]),showSymbol:false,stack:"band",
+     lineStyle:{width:0},itemStyle:{color:"#c6d4e0"},areaStyle:{color:"rgba(150,170,190,.35)"}},
+    {name:"Day-ahead auction",type:"line",data:P.intraDA,showSymbol:false,lineStyle:{width:2,color:ZC.DE,type:"dashed"},itemStyle:{color:ZC.DE}}]});
+// 4 spot vs imbalance
+mk("c4",{grid:{left:64,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")}),
+  legend:legend(["DE"])?{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Day-ahead","Imbalance"]}:null,
+  xAxis:{type:"category",data:P.sibLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:[
+    {name:"Day-ahead",type:"line",data:P.sibSpot,showSymbol:false,lineStyle:{width:1.8,color:ZC.DE},itemStyle:{color:ZC.DE}},
+    {name:"Imbalance",type:"line",data:P.sibImb,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
+     markArea:{silent:true,itemStyle:{color:"rgba(179,86,126,.08)"},label:{color:"#b3567e",fontSize:11,position:"insideTop"},
+       data:[[{name:"imbalance spike",xAxis:"14:00"},{xAxis:"19:00"}]]}}]});
+// 5 spreads
+mk("c5",{grid:{left:58,right:22,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
+  legend:legend(["DE","FR","NL","BE","ES"]),
+  xAxis:{type:"category",data:P.months,axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:["DE","FR","NL","BE","ES"].map(z=>({name:ZS[z],type:"line",data:P.spreadSeries[z],showSymbol:true,symbolSize:4,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
+// 6 negatives
+mk("c6",{grid:{left:58,right:30,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(1)+" h"}),
+  legend:legend(["DE","FR","NL","BE","ES"]),
+  xAxis:{type:"category",data:P.months,axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"hours",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:["DE","FR","NL","BE","ES"].map(z=>({name:ZS[z],type:"bar",data:P.negSeries[z],barMaxWidth:16,itemStyle:{color:ZC[z],borderRadius:[2,2,0,0]}}))});
+// 7 bess
+mk("c7",{grid:{left:58,right:22,top:34,bottom:34},tooltip:Object.assign({},tip,{formatter:ps=>{
+    const i=ps[0].dataIndex;return P.bessLabels[i]+"<br>"+ps[0].value+" EUR/MWh &middot; "+P.bessAct[i];}}),
+  xAxis:{type:"category",data:P.bessLabels,axisLabel:Object.assign({},ax,{interval:3}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:[
+    {name:"Price",type:"line",data:P.bessPrice,showSymbol:false,lineStyle:{width:1.8,color:"#5a6b7b"},itemStyle:{color:"#5a6b7b"}},
+    {name:"Charge",type:"bar",data:P.bessAct.map((a,i)=>a==="charge"?P.bessPrice[i]:null),itemStyle:{color:"#f3913a"},barMaxWidth:18},
+    {name:"Discharge",type:"bar",data:P.bessAct.map((a,i)=>a==="discharge"?P.bessPrice[i]:null),itemStyle:{color:"#0b7c7f"},barMaxWidth:18}]});
+// 8 mix
+mk("c8",{grid:{left:10,right:34,top:14,bottom:26,containLabel:true},tooltip:Object.assign({},tip,{axisPointer:{type:"shadow"},valueFormatter:v=>(+v).toLocaleString("en-US")+" MW"}),
+  xAxis:{type:"value",axisLabel:ax,splitLine:split},
+  yAxis:{type:"category",data:P.mixFuel.slice().reverse(),axisLabel:Object.assign({},ax,{fontSize:11.5})},
+  series:[{type:"bar",data:P.mixMw.slice().reverse(),barMaxWidth:18,itemStyle:{color:"#0073ab",borderRadius:[0,3,3,0]}}]});
+// 9 carbon stacked
+const FUELC={"Fossil Brown coal/Lignite":"#7c5a3a","Fossil Gas":"#f3913a","Fossil Hard coal":"#5a6b7b","Biomass":"#4d6b1f","Fossil Oil":"#8a6d10","Waste":"#a08a5a","Other":"#94a7b8","B25":"#c6d4e0"};
+mk("c9",{grid:{left:56,right:22,top:26,bottom:76},tooltip:Object.assign({},tip,{axisPointer:{type:"shadow"},
+    formatter:ps=>ZS[ps[0].axisValue]+"<br>"+ps.filter(s=>s.value).map(s=>s.marker+s.seriesName+" "+s.value+" g").join("<br>")+`<br><b>Total ${P.carbTot[ps[0].axisValue]} g</b>`}),
+  legend:{left:0,bottom:0,itemWidth:12,itemHeight:9,itemGap:12,textStyle:{color:"#334155",fontSize:10.5},data:P.carbFuels},
+  xAxis:{type:"category",data:P.carbZones.map(z=>ZS[z]),axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}}},
+  yAxis:{type:"value",name:"gCO2/kWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:P.carbFuels.map(f=>({name:f,type:"bar",stack:"c",barMaxWidth:46,
+    data:P.carbZones.map(z=>{const r=(P.carbData[z]||[]).find(r=>r.f===f);return r?r.g:0}),
+    itemStyle:{color:FUELC[f]||"#94a7b8"}}))});
+// 10 load
+mk("c10",{grid:{left:64,right:30,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")+" MW"}),
+  xAxis:{type:"category",data:P.loadLabels,axisLabel:Object.assign({},ax,{interval:3}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"MW",nameTextStyle:ax,min:40000,axisLabel:ax,splitLine:split},
+  series:[{type:"line",data:P.loadMw,showSymbol:false,lineStyle:{width:2.2,color:ZC.DE},itemStyle:{color:ZC.DE},
+    areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(0,115,171,.28)"},{offset:1,color:"rgba(0,115,171,.02)"}]}},
+    markPoint:{symbolSize:1,label:{formatter:"82.3 GW",position:"top",distance:6,color:"#0b5f86",fontSize:11.5,fontWeight:600},
+      data:[{coord:["17:00",82337]}]}}]});
+// 11 forecast error
+mk("c11",{grid:{left:64,right:26,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" MW"}),
+  legend:{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Wind forecast","Wind actual","Solar forecast","Solar actual"]},
+  xAxis:{type:"category",data:P.fcLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"MW",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  series:[
+    {name:"Wind forecast",type:"line",data:P.fcWindFc,showSymbol:false,lineStyle:{width:1.8,color:"#0b7c7f",type:"dashed"},itemStyle:{color:"#0b7c7f"}},
+    {name:"Wind actual",type:"line",data:P.fcWindAct,showSymbol:false,lineStyle:{width:2.2,color:"#0b7c7f"},itemStyle:{color:"#0b7c7f"},
+     areaStyle:{color:"rgba(11,124,127,.10)"}},
+    {name:"Solar forecast",type:"line",data:P.fcSolarFc,showSymbol:false,connectNulls:false,lineStyle:{width:1.6,color:"#f3913a",type:"dashed"},itemStyle:{color:"#f3913a"}},
+    {name:"Solar actual",type:"line",data:P.fcSolarAct,showSymbol:false,connectNulls:false,lineStyle:{width:2,color:"#f3913a"},itemStyle:{color:"#f3913a"}}]});
+// 12 activation price (Germany)
+mk("c12",{grid:{left:64,right:40,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
+  xAxis:{type:"category",data:P.actLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,max:16000,axisLabel:ax,splitLine:split},
+  series:[{name:"Activated balancing energy",type:"line",data:P.actPrice,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
+    areaStyle:{color:"rgba(179,86,126,.10)"},
+    markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#94a3b8"},label:{formatter:"15,000 cap",position:"insideStartTop",color:"#5a6b7b",fontSize:11},data:[{yAxis:15000}]},
+    markPoint:{symbolSize:1,label:{formatter:"14,546",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["15:15",14545.91]}]}}]});
+</script>
+</body>
+</html>

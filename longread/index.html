@@ -159,8 +159,8 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-rail"><div class="act-num">01</div></div>
       <div class="act-body">
       <h2>The grid paid 20 times more by 14:30 than the morning market</h2>
-      <p class="act-lead">The morning market was expensive by the standard of any normal week. Germany cleared its ramp at 720 EUR/MWh, the Netherlands at 685, Belgium at 643 and France at 628, every peak inside the same hour.</p>
-      <p>An expensive morning is not a story on its own. What made 7 December different is what the afternoon did to the same four systems: the price that governs the megawatt-hours nobody scheduled left the morning peak behind by a factor of twenty. Two markets, one physical shortfall, and a gap that opened inside six hours.</p>
+      <p class="act-lead">The morning of 7 December opened expensive in all 4 systems at once: Germany cleared its ramp at 720 EUR/MWh, the Netherlands at 685, Belgium at 643 and France at 628, every peak inside the same hour.</p>
+      <p>That morning price is the number the market expected to argue about. By mid-afternoon it had been made irrelevant by a different price for a different product, the megawatt-hour that somebody had promised to deliver and could not. Germany's balancing price reached 14,483 EUR/MWh at 14:30, 20 times its morning peak and 42 times the 345 the auction had cleared for those same hours.</p>
       <figure><div class="fig-card">
           <h3>The Netherlands hit a 15,000 ceiling, France only 8,186</h3>
         <p class="unitline">EUR/MWh, 96 quarter-hours, Europe/Berlin clock</p>
@@ -168,7 +168,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
         <p class="srcline">Source: ENTSO-E Transparency Platform, imbalance prices</p>
         <p class="noteline">Note: The dashed line marks the Dutch technical cap.</p>
         </div></figure>
-      <p>Read the four curves and the ceiling does the organising. The Netherlands ran to its 15,000 EUR/MWh technical cap at 17:15. Germany reached 14,483 at 14:30. Belgium printed 14,400 at 16:15, later because its mFRR activation arrived later. France, which settles on a volume-weighted average, stopped at 8,186.</p>
+      <p>The 4 systems did not arrive at the same number, because they do not settle the same way. The Netherlands ran into its 15,000 EUR/MWh technical ceiling at 17:15, Belgium printed 14,400 at 16:15 after a later reserve activation, and France stopped at 8,186 on a volume-weighted average. Between the highest and the lowest reading of one shortfall the gap was nearly 7,000 EUR/MWh.</p>
       <figure><div class="fig-card">
           <h3>The morning market peaked at 720 EUR/MWh and fell all afternoon</h3>
         <p class="unitline">EUR/MWh, 96 quarter-hours</p>
@@ -176,7 +176,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
         <p class="noteline">Note: Peaks fall between 08:00 and 09:00 Berlin.</p>
         </div></figure>
-      <p>Those two prices answer different questions, which is why they can separate this far. A day-ahead price is what a planned megawatt-hour costs. An imbalance price is what the unplanned one costs, and by mid-afternoon the unplanned kind was the only kind left to buy.</p>
+      <p>What separates the 2 markets is the thing each of them buys. A day-ahead trade buys a plan, and a plan can be revised until the gate closes. A balancing payment buys a rescue. Once the plan has failed there is no substitute for the rescue, so the price stops describing what electricity is worth and starts describing what it costs to be wrong.</p>
     </div>
     </div>
   </section>
@@ -186,8 +186,8 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-rail"><div class="act-num">02</div></div>
       <div class="act-body">
       <h2>A wind forecast error landed against reserves selling at 14,000</h2>
-      <p class="act-lead">An imbalance price moves when the system delivers something other than the schedule said it would, and on 7 December the schedules missed in all four systems at once.</p>
-      <p>Germany's auction had already priced a scarce morning at 720 EUR/MWh. By 14:30 the price for the unscheduled megawatt stood twenty times higher, which is what a widening miss looks like when the reserve stack has to close it in real time.</p>
+      <p class="act-lead">Being wrong on that scale had a cause. It was wind, and the forecasts published the day before did not survive it.</p>
+      <p>The forecasts published the day before did not survive the evening, and the shortfall they missed arrived on a reserve stack that was already thin and already priced. The auction had charged 720 EUR/MWh for a scarce morning; by 14:30 the price of the megawatt nobody had scheduled stood 20 times higher.</p>
       <figure><div class="fig-card">
           <h3>Germany settled at 14,483 against a morning market of 345</h3>
         <p class="unitline">EUR/MWh, Germany, 96 quarter-hours</p>
@@ -195,29 +195,14 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info (day-ahead), ENTSO-E (imbalance)</p>
         <p class="noteline">Note: The shaded band marks the afternoon spike.</p>
         </div></figure>
-      <p>Spot and imbalance tracked each other until 14:00, then separated. That separation is the signature of a market where the marginal activation sets the price: the last block of reserve called decides the bill for every megawatt in the quarter-hour.</p>
+      <p>Reserve is what turns a forecast error into a price, and the way it is bought explains the scale, because capacity is secured ahead in blocks and the last block called sets the price for every megawatt in that quarter-hour. A narrow stack does not raise the price gradually; it moves the whole clearing point to whatever the final seller asks.</p>
       <figure><div class="fig-card">
           <h3>Reserve activations peaked at 14,546 EUR/MWh, 29 times the day's median</h3>
         <p class="unitline">EUR/MWh, 15-minute, German control areas</p>
           <div id="f12" class="chart"></div>
         <p class="srcline">Source: ENTSO-E Transparency Platform, activated balancing energy prices</p>
         </div></figure>
-      <p>Activation prices have a different shape from settlement prices and tell the same story. It ran above 14,000 EUR/MWh for two quarters, 15:15 and 15:30, and peaked at 14,546. The ceiling stayed out of reach while the settlement price had already run to 14,483.</p>
-      <figure><div class="fig-card">
-          <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
-        <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
-          <div id="f13" class="chart"></div>
-        <p class="srcline">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
-        </div></figure>
-      <p>Being wrong on that scale is expensive in a way that is easy to compute. A 100 MW position left short through the quarter paid 353,441 EUR, and the next quarter paid almost as much. Set the four series side by side and the designs do the talking: Germany and France peaked in the same quarter-hour at 14,483 and 8,186, the Netherlands at its ceiling at 17:15, Belgium at 14,400 at 16:15.</p>
-      <figure><div class="fig-card">
-          <h3>Wind fell 3.7 GW short of its forecast in the evening</h3>
-        <p class="unitline">MW, Germany</p>
-          <div id="f11" class="chart"></div>
-        <p class="srcline">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
-        <p class="noteline">Note: Dashed lines are the day-ahead forecast; solid lines the published actuals.</p>
-        </div></figure>
-      <p>Wind then missed again by 3.7 GW at 21:00 and by 6.2 GW at 23:15. The system priced as scarce in the afternoon stayed scarce into the night.</p>
+      <p>The activation series shows that mechanism at work, running above 14,000 EUR/MWh for 2 quarters and peaking at 14,546. It also shows that the system cleared. The Dutch cap was never breached, the German settlement price stopped at 14,483, and the reserve market did its job at a price nobody wanted to pay.</p>
     </div>
     </div>
   </section>
@@ -227,8 +212,15 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-rail"><div class="act-num">03</div></div>
       <div class="act-body">
         <h2>One afternoon cost 7 times October's 173 EUR gap</h2>
-        <p class="act-lead">A German battery following a two-cycle schedule against the day-ahead curve earned 1,169 EUR per MW on the day, in two charging windows and two discharging windows.</p>
-        <p>The mean daily gap in October, the widest month of the year to that point, was 173 EUR/MWh in Germany. One day of event pricing paid roughly a week of ordinary winter spread.</p>
+        <p class="act-lead">Clearing still had a bill, even with the system balanced. It landed on anyone holding a position through the worst quarter.</p>
+        <p>A 100 MW position left short through the worst quarter paid 353,441 EUR, and the next quarter cost almost as much. That arithmetic makes a forecast error a solvency question for a small trader.</p>
+        <figure><div class="fig-card">
+          <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
+        <p class="unitline">EUR per quarter-hour, 100 MW held short</p>
+          <div id="f13" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E (imbalance), Fraunhofer ISE, Energy-Charts.info (day-ahead)</p>
+        </div></figure>
+        <p>A battery earns from the same gap in the other direction, which is what turns the day into a test of storage economics. Following a 2-cycle schedule against the German day-ahead curve, a battery charged at 237 EUR/MWh and earned 1,169 EUR per MW across the day. That return looks large until it is compared with a year of ordinary trading.</p>
         <figure><div class="fig-card">
           <h3>The battery charged at 237 EUR/MWh and earned 3.6x by evening</h3>
         <p class="unitline">EUR/MWh, hourly, with charge and discharge marks</p>
@@ -236,7 +228,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, day-ahead prices</p>
         <p class="noteline">Note: Schedule runs two cycles at 88% round-trip efficiency.</p>
         </div></figure>
-        <p>That figure is arbitrage only. Reserve revenue is missing from it, which understates the day: German activation prices peaked at 14,546 EUR/MWh with two quarters above 14,000, and on a day like this the reserve half of a battery's stack would have carried most of the earnings. Only the German control areas publish that series on the interface used here, so the other three systems are absent from the calculation rather than zero in it.</p>
+        <p>The mean daily gap in October, the widest month of the year to that point, was 173 EUR/MWh in Germany, so one afternoon paid roughly a week of normal winter spread, though the figure is arbitrage only, because reserve revenue is missing from it. On a day when activations peaked at 14,546, the reserve half would have carried most of the earnings. Only the German control areas publish that series on the interface used here, so the figure covers Germany alone.</p>
       </div>
     </div>
   </section>
@@ -246,14 +238,15 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-rail"><div class="act-num">04</div></div>
       <div class="act-body">
         <h2>Monthly gaps doubled by October, from 82 to 192 EUR</h2>
-        <p class="act-lead">None of this arrived into a flat market. Daily gaps widened across the five zones tracked here all year: France moved from a mean of 82 EUR/MWh in January to 192 in October, Germany from 89 to 173, Belgium from 78 to 179, Spain to 213.</p>
-        <p>Cheap hours piled up as well. Spain accumulated 1,075 hour-equivalents at or below zero by the end of November, nearly three times the Belgian total and more than any other zone here. A market that is cheap at midday and dear at dusk is a market that pays for storage, and by December the two ends had been pulling apart for eleven months, a gap that only shows up once the daily figures are averaged across a year.</p>
+        <p class="act-lead">None of this arrived into a flat market, because the gap that 7 December widened had been widening since January.</p>
+        <p>Daily gaps grew in every zone tracked here, with France moving from a mean of 82 EUR/MWh in January to 192 in October, Germany from 89 to 173, Belgium from 78 to 179, and Spain to 213. Cheap hours grew at the same time, and Spain is the clearest case, accumulating 1,075 hour-equivalents at or below zero by the end of November, almost 3 times the Belgian total.</p>
         <figure><div class="fig-card">
           <h3>Belgium held the tightest monthly gap, 179 EUR/MWh in October</h3>
         <p class="unitline">EUR/MWh, mean of daily max minus min, Jan to Nov 2026</p>
           <div id="f5" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, annual prices</p>
         </div></figure>
+        <p>A market that is free at midday and expensive at dusk is a market that pays for storage, and the payment grows as the two ends separate, which by December had become the structure of the year. 7 December did not invent the spread investors were already pricing; it showed how fast the spread arrives when the weather removes the supply meant to close it.</p>
       </div>
     </div>
   </section>
@@ -263,15 +256,23 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
       <div class="act-rail"><div class="act-num">05</div></div>
       <div class="act-body">
         <h2>Gas carried 19.1 GW at noon, 8x the 2.5 GW from onshore wind</h2>
-        <p class="act-lead">The 13:00 generation mix shows the fragility directly. Germany ran 19.1 GW of gas, 10.8 GW of lignite and 6.4 GW of hard coal while onshore wind, the fleet that usually anchors a winter evening, delivered 2.5 GW.</p>
-        <p>Solar sat at 6.5 GW, its December midday ceiling. Load peaked at 82.3 GW at 17:00, a 27.4 GW climb from the quietest hour of the night, so the reserve stack was covering a system already running on its fossil floor. Carbon follows the same line: 442 gCO2/kWh in the Netherlands, 314 in Germany, 44 in nuclear-heavy France.</p>
+        <p class="act-lead">What the weather removed is visible in the mix at 13:00, when Germany was already running on its fossil floor.</p>
+        <p>Gas carried 19.1 GW, lignite 10.8 GW and hard coal 6.4 GW, while onshore wind, the fleet that usually anchors a winter evening, delivered 2.5 GW. Solar added 6.5 GW, its December midday ceiling, and load then climbed to 82.3 GW at 17:00, a 27.4 GW rise from the quietest hour of the night.</p>
         <figure><div class="fig-card">
           <h3>Fossil reached 36 GW at noon against 6.5 GW of solar</h3>
         <p class="unitline">GW by fuel, 13:00 Berlin</p>
           <div id="f8" class="chart"></div>
         <p class="srcline">Source: Fraunhofer ISE, Energy-Charts.info, generation by type</p>
         </div></figure>
-        <p>Activated reserve peaked at 14,546 EUR/MWh at 15:15, forty-five minutes after settlement printed 14,483 against an auction that had cleared 345 for the same hours. Wind then missed its forecast by 3.7 GW at 21:00 and by 6.2 GW at 23:15. A system priced as scarce in the afternoon stayed scarce into the night.</p>
+        <p>Wind then missed again in the evening, by 3.7 GW at 21:00 and 6.2 GW at 23:15, so the reserve stack was covering a system that had already committed every large plant it had. Nothing was left to add.</p>
+        <figure><div class="fig-card">
+          <h3>Wind fell 3.7 GW short of its forecast in the evening</h3>
+        <p class="unitline">MW, Germany</p>
+          <div id="f11" class="chart"></div>
+        <p class="srcline">Source: ENTSO-E Transparency Platform, forecast and generation by type</p>
+        <p class="noteline">Note: Dashed lines are the day-ahead forecast; solid lines the published actuals.</p>
+        </div></figure>
+        <p>Carbon followed the same line, at 442 gCO2/kWh in the Netherlands, 314 in Germany and 44 in nuclear-heavy France. A fossil floor sets the marginal price. All 4 systems held enough reserve to close the gap, and that part worked, but what they did not hold was cheap reserve, so the bill fell on whoever was short when the wind did not arrive.</p>
       </div>
     </div>
   </section>
@@ -280,8 +281,7 @@ html[data-theme="dark"] .cta{background:var(--blue);border-color:var(--blue);col
     <div class="act-grid">
       <div class="act-rail"></div>
       <div class="act-body">
-        <p>What 7 December shows is a system that prices scarcity in quarter-hours and buys its insurance in years. The four systems held enough reserve to close the gap. What they did not hold was cheap reserve, and the bill landed on whoever was short when the wind did not arrive.</p>
-        <p>That is not a market failure. It is the price of a system that has added wind faster than it has added the things that make wind firm, and the cost appears in the hours nobody planned for.</p>
+        <p>That is the price of adding wind faster than the things that make wind firm, and it will appear again in the hours nobody plans for. Germany, the Netherlands, Belgium and France saw it coming on paper, in a forecast published the day before, and still paid 4 different prices for the same missing gigawatt.</p>
       </div>
     </div>
   </section>

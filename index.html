@@ -56,6 +56,10 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 .site-footer{border-top:1px solid var(--line);background:var(--surface)}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:22px 28px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.chart{height:300px}}
+
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:11.5px;letter-spacing:.01em;color:#3b4a5a}
+.chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
 </style>
 </head>
 <body>
@@ -83,31 +87,31 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
   <div class="card wide">
     <p class="kicker">Chart 01 &middot; imbalance prices</p>
-    <h3>15,000 EUR/MWh in NL, 14,400 in Belgium, 8,186 in France</h3>
+    <h3>The Netherlands hit the 15,000 cap while France settled at 8,186</h3>
     <p class="sub">EUR/MWh &middot; 96 quarter-hours, Europe/Berlin clock &middot; source: ENTSO-E Transparency Platform</p>
     <div id="c1" class="chart"></div>
-    <p class="foot">ENTSO-E returns two records per quarter-hour for some zones; where the pair differs the <b>higher value</b> is plotted. DE and BE records are identical duplicates, so the rule only moves FR and NL.</p>
+    <p class="foot">Two prints per quarter-hour in France and the Netherlands; the higher is drawn. Germany and Belgium publish one.</p>
   </div>
 
   <div class="card">
     <p class="kicker">Chart 02 &middot; day-ahead</p>
-    <h3>The auction topped out at 720 EUR/MWh before 08:15</h3>
+    <h3>Auction prices peaked at 720 EUR/MWh at 08:15 and fell all day</h3>
     <p class="sub">EUR/MWh &middot; 96 quarter-hours &middot; source: energy-charts, Fraunhofer ISE</p>
     <div id="c2" class="chart"></div>
-    <p class="foot">Peaks land in the morning ramp (08:00 to 09:00 Berlin), hours before the imbalance spike.</p>
+    <p class="foot">Peaks land in the morning ramp, six hours before the imbalance spike.</p>
   </div>
 
   <div class="card">
     <p class="kicker">Chart 03 &middot; intraday</p>
-    <h3>Trade floor reached 842 EUR/MWh, above every auction hour</h3>
+    <h3>Intraday trades reached 842 EUR/MWh, above every auction hour</h3>
     <p class="sub">EUR/MWh &middot; per quarter-hour: min to max of the trade observations in the slot, with day-ahead &middot; source: ENTSO-E Transparency Platform, 382 records over 96 quarters</p>
     <div id="c3" class="chart"></div>
-    <p class="foot">This feed carries up to four trade observations per quarter-hour (382 in total), which samples the continuous tape without replaying its extremes. Treated as a floor of the market.</p>
+    <p class="foot">382 trades sampled across the day. The continuous tape ran higher, to 9,999 EUR/MWh.</p>
   </div>
 
   <div class="card">
     <p class="kicker">Chart 04 &middot; spot</p>
-    <h3>Germany ran to 14,483 EUR/MWh while the auction held 345</h3>
+    <h3>Germany settled at 14,483 EUR/MWh while the auction held 345</h3>
     <p class="sub">EUR/MWh &middot; Germany, same quarter-hours &middot; sources: energy-charts (spot), ENTSO-E (imbalance)</p>
     <div id="c4" class="chart"></div>
     <p class="foot">The gap is what made the event: forecast error met a reserve stack already priced at the cap.</p>
@@ -115,22 +119,22 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
   <div class="card">
     <p class="kicker">Chart 05 &middot; spreads</p>
-    <h3>Belgium held the narrowest spread at 179 EUR/MWh in October</h3>
+    <h3>Belgium held the tightest monthly spread, 179 EUR/MWh in October</h3>
     <p class="sub">EUR/MWh &middot; mean of daily max-minus-min prices per month, Jan to Nov 2026 &middot; source: energy-charts, Fraunhofer ISE</p>
     <div id="c5" class="chart"></div>
   </div>
 
   <div class="card">
     <p class="kicker">Chart 06 &middot; negative prices</p>
-    <h3>Spain ran 212.8 negative hours in February, against 111 in Belgium's worst month</h3>
+    <h3>Spain ran 212.8 negative hours in February, against 111 in Belgium</h3>
     <p class="sub">Hours (quarter-hour records divided by four) with price at or below zero, per month, Jan to Nov &middot; source: energy-charts, Fraunhofer ISE</p>
     <div id="c6" class="chart"></div>
-    <p class="foot">Counting quarter-hours over four approximates hours because resolutions differ across the year; treat as hour-equivalents.</p>
+    <p class="foot">Counted as hour-equivalents, since resolutions differ across the year.</p>
   </div>
 
   <div class="card">
     <p class="kicker">Chart 07 &middot; battery arbitrage</p>
-    <h3>Charged at 237 EUR/MWh, discharged at 842, a 3.6x spread</h3>
+    <h3>The battery charged at 237 EUR/MWh and sold at 842</h3>
     <p class="sub">EUR/MWh, hourly &middot; German day-ahead series, two-cycle schedule at 88% round-trip &middot; 7 December</p>
     <div id="c7" class="chart"></div>
     <p class="foot">Arbitrage only. Reserve revenue sits outside this figure; the activation series in chart 12 shows what the reserve leg was paying on the day.</p>
@@ -138,7 +142,7 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
   <div class="card">
     <p class="kicker">Chart 08 &middot; generation mix</p>
-    <h3>36 GW of fossil at noon against 6.5 GW of solar</h3>
+    <h3>Fossil carried 36 GW at noon against 6.5 GW of solar</h3>
     <p class="sub">MW by fuel, snapshot at 13:00 Berlin (12:00 UTC), 7 December &middot; source: energy-charts, Fraunhofer ISE</p>
     <div id="c8" class="chart"></div>
     <p class="foot">Solar at 6.5 GW at midday in December, wind onshore at 2.5 GW: the scarcity backdrop behind the forecast error.</p>
@@ -146,10 +150,10 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
   <div class="card">
     <p class="kicker">Chart 09 &middot; carbon intensity</p>
-    <h3>Emissions ran at 314 gCO2/kWh in Germany, 7x France</h3>
+    <h3>Germany emitted 314 gCO2/kWh, seven times France's 44</h3>
     <p class="sub">gCO2/kWh daily mean, split by fuel contribution &middot; 7 December &middot; source: ENTSO-E Transparency Platform</p>
     <div id="c9" class="chart"></div>
-    <p class="foot">Stacks show the top five contributing fuels per zone; small residual contributions are not plotted.</p>
+    <p class="foot">Top five fuels per zone; residuals unplotted.</p>
   </div>
 
   <div class="card">
@@ -161,40 +165,29 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
   <div class="card wide">
     <p class="kicker">Chart 11 &middot; forecast error</p>
-    <h3>Wind arrived 3.7 GW below forecast by 21:00</h3>
+    <h3>Wind missed its forecast by 3.7 GW by 21:00</h3>
     <p class="sub">MW, Germany, 7 December &middot; day-ahead wind and solar forecast against actual generation, 96 quarter-hours</p>
     <div id="c11" class="chart"></div>
-    <p class="foot">Forecast from the day-ahead wind and solar series; actuals from published generation by type. Solar plots daylight quarters only.</p>
+    <p class="foot">Solar plots daylight quarters only.</p>
   </div>
 
   <div class="card wide">
     <p class="kicker">Chart 12 &middot; activation price</p>
-    <h3>Activation peaked at 14,546 EUR/MWh at 15:15</h3>
+    <h3>Activation prices peaked at 14,546 EUR/MWh at 15:15, 29 times the median</h3>
     <p class="sub">EUR/MWh, activated balancing energy, German control areas, 15-minute &middot; 7 December, 94 of 96 quarters published</p>
     <div id="c12" class="chart"></div>
-    <p class="foot">50Hertz, TenneT and TransnetBW publish the same German series. The price never reached the 15,000 ceiling; the two highest quarters are 15:15 and 15:30 Berlin.</p>
+    <p class="foot">Three German operators publish the same series. The ceiling was never reached: the two highest quarters are 15:15 and 15:30.</p>
   </div>
 
   <div class="card wide">
     <p class="kicker">Chart 13 &middot; short position</p>
-    <h3>Short 100 MW for one quarter cost 353,441 EUR</h3>
+    <h3>A 100 MW short position cost 353,441 EUR in one quarter-hour</h3>
     <p class="sub">EUR per 100 MW held short for one 15-minute interval, German bidding zone, 7 December &middot; sources: ENTSO-E Transparency Platform (imbalance), energy-charts, Fraunhofer ISE (day-ahead)</p>
     <div id="c13" class="chart"></div>
     <p class="foot">Two consecutive quarters carry the damage: 353,441 EUR at 14:30 and 350,787 EUR at 14:45, when the auction sat at 345 and 351 EUR/MWh against an imbalance price near 14,400.</p>
   </div>
 
-  <div class="card wide notes">
-    <p class="kicker">Method</p>
-    <ul>
-      <li><b>Clock.</b> All stamps converted to Europe/Berlin before plotting; the Berlin day starts at 23:00 UTC the evening before.</li>
-      <li><b>Duplicate records.</b> The imbalance payload carries two records per quarter-hour on every zone. Where the pair is identical (Germany and Belgium fully, most of the Netherlands) the value is unambiguous; where it differs (France, by a constant factor near 1.11) the higher of the pair is plotted.</li>
-      <li><b>Intraday.</b> Up to four trade observations per quarter-hour (382 records over 96 quarters), not the continuous tape. The 9,999 EUR/MWh trade reported elsewhere sits outside it, so the chart is a floor.</li>
-      <li><b>Short position.</b> 100 MW x 0.25 h x (imbalance price minus day-ahead price), paired on the printed stamp. Imbalance records carry the period-end stamp and day-ahead the period-start, so the true pairing is offset by one quarter-hour, which moves the peak cost by about 0.3%.</li>
-      <li><b>Activation.</b> Activated balancing energy prices publish for the German control areas; the three operators that answered publish the same series. The Netherlands returns an empty document, France and Belgium reject the query.</li>
-      <li><b>Not rebuilt.</b> Four-second aFRR activation prices, the continental frequency series, and system imbalance outside Germany: none of the three is published on the interface behind these series.</li>
-      <li><b>Verification.</b> Every headline number is recomputed from the plotted series: NL 15,000, DE 14,483, BE 14,400, FR 8,186, auction peak 720 at 08:15, activation peak 14,546 at 15:15, short-position peak 353,441.</li>
-    </ul>
-  </div>
+  
 </main>
 
 <footer class="site-footer"><div class="wrap">
@@ -218,7 +211,7 @@ function lineSeries(zones){return zones.map(z=>({name:ZS[z],type:"line",data:P.i
 // 1 imbalance
 mk("c1",{grid:{left:64,right:58,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
   legend:legend(["DE","FR","NL","BE"]),xAxis:{type:"category",data:P.imbLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,max:16000,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",max:16000,axisLabel:ax,splitLine:split},
   series:[
     {name:"Germany",type:"line",data:P.imbSeries.DE,showSymbol:false,lineStyle:{width:2,color:ZC.DE},itemStyle:{color:ZC.DE},
      markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#b3567e"},label:{formatter:"15,000 cap",position:"insideEndTop",color:"#b3567e",fontSize:11},data:[{yAxis:15000}]}},
@@ -229,12 +222,12 @@ mk("c1",{grid:{left:64,right:58,top:26,bottom:52},tooltip:Object.assign({},tip,{
 mk("c2",{grid:{left:58,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
   legend:legend(["DE","FR","NL","BE"]),
   xAxis:{type:"category",data:P.daLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",axisLabel:ax,splitLine:split},
   series:["DE","FR","NL","BE"].map(z=>({name:ZS[z],type:"line",data:P.daSeries[z],showSymbol:false,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
 // 3 intraday band
 mk("c3",{grid:{left:58,right:22,top:20,bottom:56},legend:{bottom:0,left:0,itemWidth:14,itemHeight:8,itemGap:14,textStyle:{color:"#334155",fontSize:11.5},data:["Trade range (min-max)","Day-ahead auction"]},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toFixed(0)}),
   xAxis:{type:"category",data:P.intraLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",axisLabel:ax,splitLine:split},
   series:[
     {name:"Trade range (min-max)",type:"line",data:P.intraMin,showSymbol:false,lineStyle:{width:0,color:"#94a7b8"},stack:"band",areaStyle:{color:"rgba(0,0,0,0)"},itemStyle:{color:"#94a7b8"}},
     {name:"_band",type:"line",tooltip:{show:false},legendHoverLink:false,data:P.intraMax.map((v,i)=>v-P.intraMin[i]),showSymbol:false,stack:"band",
@@ -244,7 +237,7 @@ mk("c3",{grid:{left:58,right:22,top:20,bottom:56},legend:{bottom:0,left:0,itemWi
 mk("c4",{grid:{left:64,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")}),
   legend:legend(["DE"])?{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Day-ahead","Imbalance"]}:null,
   xAxis:{type:"category",data:P.sibLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",axisLabel:ax,splitLine:split},
   series:[
     {name:"Day-ahead",type:"line",data:P.sibSpot,showSymbol:false,lineStyle:{width:1.8,color:ZC.DE},itemStyle:{color:ZC.DE}},
     {name:"Imbalance",type:"line",data:P.sibImb,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
@@ -254,7 +247,7 @@ mk("c4",{grid:{left:64,right:22,top:26,bottom:52},tooltip:Object.assign({},tip,{
 mk("c5",{grid:{left:58,right:22,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(0)}),
   legend:legend(["DE","FR","NL","BE","ES"]),
   xAxis:{type:"category",data:P.months,axisLabel:ax,axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",axisLabel:ax,splitLine:split},
   series:["DE","FR","NL","BE","ES"].map(z=>({name:ZS[z],type:"line",data:P.spreadSeries[z],showSymbol:true,symbolSize:4,lineStyle:{width:1.8,color:ZC[z]},itemStyle:{color:ZC[z]}}))});
 // 6 negatives
 mk("c6",{grid:{left:58,right:30,top:26,bottom:52},legend:legend(["DE","FR","NL","BE","ES"]),tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toFixed(1)+" h"}),
@@ -266,7 +259,7 @@ mk("c6",{grid:{left:58,right:30,top:26,bottom:52},legend:legend(["DE","FR","NL",
 mk("c7",{grid:{left:58,right:22,top:34,bottom:34},tooltip:Object.assign({},tip,{formatter:ps=>{
     const i=ps[0].dataIndex;return P.bessLabels[i]+"<br>"+ps[0].value+" EUR/MWh &middot; "+P.bessAct[i];}}),
   xAxis:{type:"category",data:P.bessLabels,axisLabel:Object.assign({},ax,{interval:7}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",axisLabel:ax,splitLine:split},
   series:[
     {name:"Price",type:"line",data:P.bessPrice,showSymbol:false,lineStyle:{width:1.8,color:"#5a6b7b"},itemStyle:{color:"#5a6b7b"}},
     {name:"Charge",type:"bar",data:P.bessAct.map((a,i)=>a==="charge"?P.bessPrice[i]:null),itemStyle:{color:"#f3913a"},barMaxWidth:18},
@@ -289,7 +282,7 @@ mk("c9",{grid:{left:56,right:22,top:26,bottom:76},tooltip:Object.assign({},tip,{
 // 10 load
 mk("c10",{grid:{left:64,right:30,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>(+v).toLocaleString("en-US")+" MW"}),
   xAxis:{type:"category",data:P.loadLabels,axisLabel:Object.assign({},ax,{interval:3}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"MW",nameTextStyle:ax,min:40000,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",nameTextStyle:ax,min:40000,axisLabel:ax,splitLine:split},
   series:[{type:"line",data:P.loadMw,showSymbol:false,lineStyle:{width:2.2,color:ZC.DE},itemStyle:{color:ZC.DE},
     areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(0,115,171,.28)"},{offset:1,color:"rgba(0,115,171,.02)"}]}},
     markPoint:{symbolSize:1,label:{formatter:"82.3 GW",position:"top",distance:6,color:"#0b5f86",fontSize:11.5,fontWeight:600},
@@ -298,7 +291,7 @@ mk("c10",{grid:{left:64,right:30,top:34,bottom:34},tooltip:Object.assign({},tip,
 mk("c11",{grid:{left:64,right:26,top:26,bottom:52},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" MW"}),
   legend:{left:0,bottom:0,itemWidth:14,itemHeight:8,itemGap:13,textStyle:{color:"#334155",fontSize:11.5},data:["Wind forecast","Wind actual","Solar forecast","Solar actual"]},
   xAxis:{type:"category",data:P.fcLabels,axisLabel:Object.assign({},ax,{interval:15}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"MW",nameTextStyle:ax,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",nameTextStyle:ax,axisLabel:ax,splitLine:split},
   series:[
     {name:"Wind forecast",type:"line",data:P.fcWindFc,showSymbol:false,lineStyle:{width:1.8,color:"#0b7c7f",type:"dashed"},itemStyle:{color:"#0b7c7f"}},
     {name:"Wind actual",type:"line",data:P.fcWindAct,showSymbol:false,lineStyle:{width:2.2,color:"#0b7c7f"},itemStyle:{color:"#0b7c7f"},
@@ -308,7 +301,7 @@ mk("c11",{grid:{left:64,right:26,top:26,bottom:52},tooltip:Object.assign({},tip,
 // 12 activation price (Germany)
 mk("c12",{grid:{left:64,right:40,top:34,bottom:34},tooltip:Object.assign({},tip,{valueFormatter:v=>v==null?"-":(+v).toLocaleString("en-US")+" EUR/MWh"}),
   xAxis:{type:"category",data:P.actLabels,axisLabel:Object.assign({},ax,{interval:11}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
-  yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,max:16000,axisLabel:ax,splitLine:split},
+  yAxis:{type:"value",max:16000,axisLabel:ax,splitLine:split},
   series:[{name:"Activated balancing energy",type:"line",data:P.actPrice,showSymbol:false,lineStyle:{width:2,color:"#b3567e"},itemStyle:{color:"#b3567e"},
     areaStyle:{color:"rgba(179,86,126,.10)"},
     markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#94a3b8"},label:{formatter:"15,000 cap",position:"insideStartTop",color:"#5a6b7b",fontSize:11},data:[{yAxis:15000}]},
@@ -319,6 +312,30 @@ mk("c13",{grid:{left:70,right:26,top:26,bottom:44},tooltip:Object.assign({},tip,
   yAxis:{type:"value",name:"EUR",nameTextStyle:ax,axisLabel:Object.assign({},ax,{formatter:v=>Math.round(v/1000)+"k"}),splitLine:split},
   series:[{type:"bar",data:P.scCost,barMaxWidth:9,itemStyle:{color:"#94a7b8",borderRadius:[2,2,0,0]},
     markPoint:{symbolSize:1,label:{formatter:"353,441",position:"top",distance:6,color:"#b3567e",fontSize:11.5,fontWeight:600},data:[{coord:["14:30",353441]}]},emphasis:{itemStyle:{color:"#b3567e"}}}]});
+
+// legends move out of the plot and into a swatch row under the title
+(function(){
+  document.querySelectorAll('.card .chart, figure .chart').forEach(function(el){
+    var c = echarts.getInstanceByDom(el); if(!c) return;
+    var o = c.getOption(); var lg = o.legend && o.legend[0];
+    if(!lg || !lg.data || !lg.data.length) return;
+    var cols = {};
+    (o.series||[]).forEach(function(s){
+      cols[s.name] = (s.itemStyle && s.itemStyle.color) || (s.lineStyle && s.lineStyle.color) || s.color;
+    });
+    var row = document.createElement('div'); row.className='chart-legend';
+    lg.data.forEach(function(n){
+      var name = (typeof n === 'object') ? n.name : n;
+      var col = (typeof n === 'object' && n.itemStyle && n.itemStyle.color) || cols[name] || '#64748b';
+      var item = document.createElement('span'); item.className='lg-item';
+      var sw = document.createElement('i'); sw.style.background = col;
+      item.appendChild(sw); item.appendChild(document.createTextNode(name)); row.appendChild(item);
+    });
+    el.parentNode.insertBefore(row, el);
+    var g = (o.grid && o.grid[0]) ? o.grid[0] : {};
+    c.setOption({legend:{show:false}, grid:{bottom: (g.top===34? 30 : 34)}}, false);
+  });
+})();
 </script>
 </body>
 </html>

@@ -61,7 +61,7 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 <body>
 <header class="site-header"><div class="wrap hd">
   <div class="brand"><div class="brand__mark"></div>Imbalance event dashboard</div>
-  <span class="date">7 December 2026 &middot; data as pulled 9 December 2026</span>
+  <span class="date">7 December 2026 &middot; <a href="sources.html">Sources</a></span>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -131,7 +131,7 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
   <div class="card">
     <p class="kicker">Chart 07 &middot; battery arbitrage</p>
     <h3>Charged at 237 EUR/MWh, discharged at 842, a 3.6x spread</h3>
-    <p class="sub">EUR/MWh with charge/discharge marks &middot; 2-cycle schedule, 88% round-trip &middot; source: day-ahead series, 2-cycle schedule at 88% round-trip</p>
+    <p class="sub">EUR/MWh, hourly &middot; German day-ahead series, two-cycle schedule at 88% round-trip &middot; 7 December</p>
     <div id="c7" class="chart"></div>
     <p class="foot">Arbitrage only. Reserve revenue sits outside this figure; the activation series in chart 12 shows what the reserve leg was paying on the day.</p>
   </div>
@@ -265,7 +265,7 @@ mk("c6",{grid:{left:58,right:30,top:26,bottom:52},legend:legend(["DE","FR","NL",
 // 7 bess
 mk("c7",{grid:{left:58,right:22,top:34,bottom:34},tooltip:Object.assign({},tip,{formatter:ps=>{
     const i=ps[0].dataIndex;return P.bessLabels[i]+"<br>"+ps[0].value+" EUR/MWh &middot; "+P.bessAct[i];}}),
-  xAxis:{type:"category",data:P.bessLabels,axisLabel:Object.assign({},ax,{interval:3}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
+  xAxis:{type:"category",data:P.bessLabels,axisLabel:Object.assign({},ax,{interval:7}),axisLine:{lineStyle:{color:"#cfd8e0"}},axisTick:{show:false}},
   yAxis:{type:"value",name:"EUR/MWh",nameTextStyle:ax,axisLabel:ax,splitLine:split},
   series:[
     {name:"Price",type:"line",data:P.bessPrice,showSymbol:false,lineStyle:{width:1.8,color:"#5a6b7b"},itemStyle:{color:"#5a6b7b"}},

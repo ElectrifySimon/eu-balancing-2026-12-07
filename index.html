@@ -7,7 +7,7 @@
 <meta name="description" content="Thirteen charts on the 7 December 2026 European balancing event: settlement, day-ahead, intraday, reserve and forecast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <script src="assets/echarts.min.js"></script>
 <style>
 :root{--bg:#f5f7fa;--surface:#fff;--ink:#0f172a;--ink-2:#334155;--muted:#5a6b7b;--line:#e2e8f0;
@@ -61,10 +61,35 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 .chart-legend .lg-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chart-legend .lg-item i{width:15px;height:3px;border-radius:2px;display:inline-block}
 </style>
+<style>
+/* brand kit: graphite ground, amber accent, Space Grotesk + Inter */
+:root{
+  --bg:#0E1116; --surface:#151A21; --ink:#F4F5F2; --muted:#9AA3AD; --line:#232A33;
+  --blue:#FFB020; --blue-deep:#E09A18; --accent:#FFB020; --panel:#151A21;
+}
+html,body{background:#0E1116;color:#F4F5F2}
+body{font-family:'Inter',system-ui,sans-serif;font-weight:400}
+h1,h2,h3,h4,.brand,.kicker,.stat__v,.stat__k,.num{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:#F4F5F2}
+p,li,td,.foot,.src,.date,.chart-legend{color:#D7DDE5}
+.card,figure,.stat,.tablewrap{background:#151A21;border:1px solid #2A323C;box-shadow:none}
+.kicker{color:#FFB020;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.foot,.src,.date,.source{color:#9AA3AD}
+a{color:#FFB020;text-decoration:none;border-bottom:1px solid rgba(255,176,32,.35)}
+a:hover{border-bottom-color:#FFB020}
+.site-header,header{background:#0E1116;border-bottom:1px solid #232A33}
+.site-footer,footer{background:#0E1116;border-top:1px solid #232A33;color:#9AA3AD}
+.brand__mark{background:#FFB020}
+hr,table th,table td{border-color:#232A33}
+table th{color:#FFB020}
+.chart-legend .lg-item{color:#D7DDE5}
+::selection{background:#FFB020;color:#0E1116}
+</style>
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/favicon-48.png">
 </head>
 <body>
 <header class="site-header"><div class="wrap hd">
-  <div class="brand"><div class="brand__mark"></div>Imbalance event dashboard</div>
+  <div class="brand"><img class="mark" src="assets/mark.svg" alt="" width="20" height="20" style="vertical-align:-3px;margin-right:9px">Imbalance event dashboard</div>
   <span class="date">7 December 2026 &middot; <a href="sources.html">Sources</a></span>
 </div></header>
 
@@ -197,10 +222,10 @@ h1,h2,h3{color:var(--ink);margin:0;line-height:1.12;letter-spacing:-.022em}
 
 <script src="data.js"></script>
 <script>
-const ZC={DE:"#0073ab",FR:"#f3913a",NL:"#0b7c7f",BE:"#8a6d10",ES:"#b3567e"};
+const ZC={DE:"#FFB020",FR:"#F4F5F2",NL:"#9AA3AD",BE:"#7D8895",ES:"#C7CED6"};
 const ZS={DE:"Germany",FR:"France",NL:"Netherlands",BE:"Belgium",ES:"Spain"};
-const ax={color:"#5a6b7b",fontSize:11.5};
-const split={lineStyle:{color:"#e8edf2"}};
+const ax={color:"#9AA3AD",fontSize:11.5};
+const split={lineStyle:{color:"#232A33"}};
 function mk(id,opt){const el=document.getElementById(id);if(!el)return;const c=echarts.init(el,null,{renderer:"canvas"});
   c.setOption(opt);window.addEventListener("resize",()=>c.resize());}
 const tip={trigger:"axis",backgroundColor:"#fff",borderColor:"#e2e8f0",textStyle:{color:"#0f172a",fontSize:12.5},
@@ -270,7 +295,7 @@ mk("c8",{grid:{left:10,right:34,top:14,bottom:26,containLabel:true},tooltip:Obje
   yAxis:{type:"category",data:P.mixFuel.slice().reverse(),axisLabel:Object.assign({},ax,{fontSize:11.5})},
   series:[{type:"bar",data:P.mixMw.slice().reverse(),barMaxWidth:18,itemStyle:{color:"#0073ab",borderRadius:[0,3,3,0]}}]});
 // 9 carbon stacked
-const FUELC={"Fossil Brown coal/Lignite":"#7c5a3a","Fossil Gas":"#f3913a","Fossil Hard coal":"#5a6b7b","Biomass":"#4d6b1f","Fossil Oil":"#8a6d10","Waste":"#a08a5a","Other":"#94a7b8","B25":"#c6d4e0"};
+const FUELC={"Fossil Brown coal/Lignite":"#FFB020","Fossil Gas":"#F4F5F2","Fossil Hard coal":"#9AA3AD","Biomass":"#6E7B89","Fossil Oil":"#4E5A66","Waste":"#3C4652","Other":"#2E3742"};
 mk("c9",{grid:{left:56,right:22,top:26,bottom:76},tooltip:Object.assign({},tip,{axisPointer:{type:"shadow"},
     formatter:ps=>ZS[ps[0].axisValue]+"<br>"+ps.filter(s=>s.value).map(s=>s.marker+s.seriesName+" "+s.value+" g").join("<br>")+`<br><b>Total ${P.carbTot[ps[0].axisValue]} g</b>`}),
   legend:{left:0,bottom:0,itemWidth:12,itemHeight:9,itemGap:12,textStyle:{color:"#334155",fontSize:10.5},data:P.carbFuels},

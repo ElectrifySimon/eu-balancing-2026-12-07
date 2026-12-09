@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="assets/logo.png" alt="" width="72" height="72">
+</p>
+<h1 align="center">European imbalance event, 7 December 2026</h1>
+<p align="center">Thirteen charts, a long read and a workbook on the day settlement ran 20x the auction.</p>
+
+<p align="center">
+  <a href="https://electrifysimon.github.io/eu-balancing-2026-12-07/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="stack" src="https://img.shields.io/badge/HTML-ECharts-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/eu-balancing-2026-12-07?style=flat-square&color=9AA3AD&labelColor=0E1116">
+</p>
+
 # The 20x gap: 7 December 2026 European imbalance event
 
 A twelve-chart dashboard, a long read and a native Excel workbook on one afternoon of European balancing, when settlement prices in four markets ran up to twenty times the day-ahead auction that preceded them.
